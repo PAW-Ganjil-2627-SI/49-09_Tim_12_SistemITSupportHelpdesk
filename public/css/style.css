@@ -1,0 +1,227 @@
+:root {
+    --navy: #1E3A5F;
+    --blue: #2563EB;
+    --light-blue: #DBEAFE;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+    --text: #1E293B;
+    --border: #D1D5DB;
+    --edit: #F59E0B;
+    --delete: #DC2626;
+    --success-bg: #DCFCE7;
+    --success-text: #166534;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+header {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 20px 30px;
+    text-align: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+main {
+    margin: 30px;
+}
+
+/* JUDUL HALAMAN */
+
+.judul-halaman {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.judul-halaman h1 {
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+.judul-halaman p {
+    margin-top: 0;
+}
+
+/* CARD FORM */
+
+.card {
+    background-color: var(--white);
+    width: 450px;
+    max-width: 100%;
+    margin: 0 auto 40px auto;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.card h2 {
+    color: var(--navy);
+    margin-top: 0;
+}
+
+label {
+    font-weight: normal;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+.card button {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.card button:hover {
+    background-color: var(--navy);
+}
+
+/* SUCCESS MESSAGE */
+
+.success {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* TABLE */
+
+.table-card {
+    width: 90%;
+    margin: auto;
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.table-header h2 {
+    color: var(--blue);
+    margin: 0;
+}
+
+.tambah,
+.edit,
+.hapus {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.tambah {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.tambah:hover {
+    background-color: var(--navy);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: var(--light-blue);
+    text-align: left;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-kosong {
+    text-align: center;
+}
+
+.edit {
+    background-color: var(--edit);
+    color: var(--white);
+    margin-right: 5px;
+}
+
+.hapus {
+    background-color: var(--delete);
+    color: var(--white);
+    font-size: 14px;
+}
+
+.edit:hover {
+    background-color: #D97706;
+}
+
+.hapus:hover {
+    background-color: #B91C1C;
+}
+
+.info-box {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background-color: #F1F5F9;
+    color: var(--text);
+}
+
+.phone-input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: var(--white);
+}
+
+.phone-input span {
+    padding: 9px 12px;
+    background-color: #F1F5F9;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.phone-input input {
+    flex: 1;
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 0;
+}
+
+.phone-input input:focus {
+    outline: none;
+}
