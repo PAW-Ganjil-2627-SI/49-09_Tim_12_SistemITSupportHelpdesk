@@ -7,24 +7,34 @@ use Illuminate\Http\Request;
 
 class ArtikelController extends Controller
 {
-    public function index(Request $request)
-    {
-        $cari = $request->input('cari');
-        $kategori = $request->input('kategori');
 
-        $artikels = Artikel::query()
-            ->when($cari, function ($query, $cari) {
-                return $query->where('judul', 'like', "%$cari%")
-                            ->orWhere('deskripsi', 'like', "%$cari%");
-            })
-            ->when($kategori && $kategori !== 'SEMUA', function ($query, $kategori) {
-                return $query->where('kategori', $kategori);
-            })
-            ->orderBy('id', 'desc')
-            ->get();
 
-        return view('artikel.index', compact('artikels', 'cari', 'kategori'));
-    }
+public function index(Request $request)
+{
+    $cari = $request->input('cari');
+    $kategori = $request->input('kategori');
+
+    $artikels = Artikel::query()
+
+        ->when($cari, function ($query, $cari) {
+            $query->where(function ($q) use ($cari) {
+                $q->where('judul', 'like', "%{$cari}%")
+                ->orWhere('deskripsi', 'like', "%{$cari}%");
+            });
+        })
+
+        ->when($kategori && strtoupper($kategori) !== 'SEMUA', function ($query) use ($kategori) {
+            $query->whereRaw(
+                'UPPER(TRIM(kategori)) = ?',
+                [strtoupper(trim($kategori))]
+            );
+        })
+
+        ->orderBy('id', 'desc')
+        ->get();
+
+    return view('artikel.index', compact('artikels', 'cari', 'kategori'));
+}
 
     public function create()
     {

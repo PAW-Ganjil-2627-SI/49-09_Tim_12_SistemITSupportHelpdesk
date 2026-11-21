@@ -1,0 +1,456 @@
+diff --git a/app/Http/Controllers/AuthController.php b/app/Http/Controllers/AuthController.php
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/app/Http/Middleware/AdminMiddleware.php b/app/Http/Middleware/AdminMiddleware.php
+deleted file mode 100644
+index c0451de..0000000
+--- a/app/Http/Middleware/AdminMiddleware.php
++++ /dev/null
+@@ -1,24 +0,0 @@
+-
+-<?php
+-
+-namespace App\Http\Middleware;
+-
+-use Closure;
+-use Illuminate\Http\Request;
+-use Symfony\Component\HttpFoundation\Response;
+-
+-class AdminMiddleware
+-{
+-    public function handle(Request $request, Closure $next): Response
+-    {
+-        if (!auth()->check()) {
+-            return redirect('/login');
+-        }
+-
+-        if (auth()->user()->role !== 'admin') {
+-            abort(403, 'Anda tidak memiliki akses sebagai Admin.');
+-        }
+-
+-        return $next($request);
+-    }
+-}
+diff --git a/app/Http/Middleware/RoleMiddleware.php b/app/Http/Middleware/RoleMiddleware.php
+deleted file mode 100644
+index eeb9cc8..0000000
+--- a/app/Http/Middleware/RoleMiddleware.php
++++ /dev/null
+@@ -1,30 +0,0 @@
+-
+-<?php
+-
+-namespace App\Http\Middleware;
+-
+-use Closure;
+-use Illuminate\Http\Request;
+-use Symfony\Component\HttpFoundation\Response;
+-
+-class RoleMiddleware
+-{
+-    public function handle(
+-        Request $request,
+-        Closure $next,
+-        string $role
+-    ): Response {
+-
+-        // Memastikan pengguna sudah login
+-        if (!$request->user()) {
+-            return redirect()->route('login');
+-        }
+-
+-        // Memeriksa role pengguna
+-        if ($request->user()->role !== $role) {
+-            abort(403, 'Kamu tidak memiliki akses ke halaman ini.');
+-        }
+-
+-        return $next($request);
+-    }
+-}
+diff --git a/app/Http/Middleware/TampilkanNamaUser.php b/app/Http/Middleware/TampilkanNamaUser.php
+deleted file mode 100644
+index a46c28b..0000000
+--- a/app/Http/Middleware/TampilkanNamaUser.php
++++ /dev/null
+@@ -1,20 +0,0 @@
+-<?php
+-
+-namespace App\Http\Middleware;
+-
+-use Closure;
+-use Illuminate\Http\Request;
+-use Symfony\Component\HttpFoundation\Response;
+-
+-class TampilkanNamaUser
+-{
+-    /**
+-     * Handle an incoming request.
+-     *
+-     * @param  Closure(Request): (Response)  $next
+-     */
+-    public function handle(Request $request, Closure $next): Response
+-    {
+-        return $next($request);
+-    }
+-}
+diff --git a/app/Models/User.php b/app/Models/User.php
+index 3fcef08..f6ba1d2 100644
+--- a/app/Models/User.php
++++ b/app/Models/User.php
+@@ -10,7 +10,7 @@
+ use Illuminate\Foundation\Auth\User as Authenticatable;
+ use Illuminate\Notifications\Notifiable;
+ 
+-#[Fillable(['name', 'email', 'password','role'])]
++#[Fillable(['name', 'email', 'password'])]
+ #[Hidden(['password', 'remember_token'])]
+ class User extends Authenticatable
+ {
+diff --git a/bootstrap/app.php b/bootstrap/app.php
+index 4030ba3..1085719 100644
+--- a/bootstrap/app.php
++++ b/bootstrap/app.php
+@@ -1,4 +1,3 @@
+-
+ <?php
+ 
+ use Illuminate\Foundation\Application;
+@@ -13,9 +12,7 @@
+         health: '/up',
+     )
+     ->withMiddleware(function (Middleware $middleware): void {
+-        $middleware->alias([
+-            'role' => \App\Http\Middleware\RoleMiddleware::class,
+-        ]);
++        //
+     })
+     ->withExceptions(function (Exceptions $exceptions): void {
+         $exceptions->shouldRenderJsonWhen(
+diff --git a/database/seeders/DatabaseSeeder.php b/database/seeders/DatabaseSeeder.php
+index cfa942d..6b901f8 100644
+--- a/database/seeders/DatabaseSeeder.php
++++ b/database/seeders/DatabaseSeeder.php
+@@ -2,29 +2,24 @@
+ 
+ namespace Database\Seeders;
+ 
+-use Illuminate\Database\Seeder;
+ use App\Models\User;
++use Illuminate\Database\Console\Seeds\WithoutModelEvents;
++use Illuminate\Database\Seeder;
+ 
+ class DatabaseSeeder extends Seeder
+ {
++    use WithoutModelEvents;
++
++    /**
++     * Seed the application's database.
++     */
+     public function run(): void
+     {
+-        User::updateOrCreate(
+-            ['email' => 'admin@helpdesk.com'],
+-            [
+-                'name' => 'Admin Helpdesk',
+-                'password' => 'password123',
+-                'role' => 'admin',
+-            ]
+-        );
++        // User::factory(10)->create();
+ 
+-        User::updateOrCreate(
+-            ['email' => 'user@helpdesk.com'],
+-            [
+-                'name' => 'User Helpdesk',
+-                'password' => 'password123',
+-                'role' => 'user',
+-            ]
+-        );
++        User::factory()->create([
++            'name' => 'Test User',
++            'email' => 'test@example.com',
++        ]);
+     }
+ }
+diff --git a/resources/views/artikel/index.blade.php b/resources/views/artikel/index.blade.php
+index fa498c1..09b8cac 100644
+--- a/resources/views/artikel/index.blade.php
++++ b/resources/views/artikel/index.blade.php
+@@ -89,11 +89,9 @@ class="category-card category-software">
+     <div class="top-actions">
+         <h2>Daftar Artikel</h2>
+ 
+-        @if(auth()->user()->role === 'admin')
+             <a href="{{ route('artikel.create') }}" class="btn">
+                 + Tambah Artikel
+             </a>
+-        @endif
+     </div>
+ 
+ 
+@@ -127,7 +125,6 @@ class="btn btn-secondary">
+                             Lihat
+                         </a>
+ 
+-                        @if(auth()->user()->role === 'admin')
+ 
+                             <a href="{{ route('artikel.edit', $artikel->id) }}"
+                                class="btn">
+@@ -147,7 +144,6 @@ class="btn">
+                                 </button>
+                             </form>
+ 
+-                        @endif
+ 
+                     </div>
+                 </div>
+diff --git a/resources/views/auth/login.blade.php b/resources/views/auth/login.blade.php
+deleted file mode 100644
+index ea07196..0000000
+--- a/resources/views/auth/login.blade.php
++++ /dev/null
+@@ -1,48 +0,0 @@
+-
+-@extends('layouts.app')
+-
+-@section('title', 'Login - IT Helpdesk')
+-
+-@section('content')
+-
+-<div class="login-container">
+-    <h2>Login Knowledge Base</h2>
+-    <p>Silakan masuk menggunakan akun Admin atau User.</p>
+-
+-    @if ($errors->any())
+-        <div class="alert">
+-            {{ $errors->first() }}
+-        </div>
+-    @endif
+-
+-    <form action="{{ route('login.process') }}" method="POST">
+-        @csrf
+-
+-        <div class="form-group">
+-            <label for="email">Email</label>
+-            <input
+-                type="email"
+-                id="email"
+-                name="email"
+-                value="{{ old('email') }}"
+-                placeholder="Masukkan email"
+-                required
+-            >
+-        </div>
+-
+-        <div class="form-group">
+-            <label for="password">Password</label>
+-            <input
+-                type="password"
+-                id="password"
+-                name="password"
+-                placeholder="Masukkan password"
+-                required
+-            >
+-        </div>
+-
+-        <button type="submit">Masuk</button>
+-    </form>
+-</div>
+-
+-@endsection
+diff --git a/resources/views/layouts/app.blade.php b/resources/views/layouts/app.blade.php
+index fe37709..1d18906 100644
+--- a/resources/views/layouts/app.blade.php
++++ b/resources/views/layouts/app.blade.php
+@@ -24,33 +24,6 @@
+     </header>
+ 
+ 
+-    <!-- INFORMASI AKUN -->
+-    @auth
+-        <div class="account-bar">
+-            <div class="account-info">
+-
+-                <div class="account-avatar">
+-                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+-                </div>
+-
+-                <div class="account-details">
+-                    <strong>{{ auth()->user()->name }}</strong>
+-                    <span>{{ ucfirst(auth()->user()->role) }}</span>
+-                </div>
+-
+-                <form action="{{ route('logout') }}" method="POST">
+-                    @csrf
+-
+-                    <button type="submit" class="logout-button">
+-                        Keluar
+-                    </button>
+-                </form>
+-
+-            </div>
+-        </div>
+-    @endauth
+-
+-
+     <!-- KONTEN UTAMA -->
+     <main class="container">
+ 
+diff --git a/routes/web.php b/routes/web.php
+index ae95683..6f52ddb 100644
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -1,149 +1,10 @@
+-
+ <?php
+ 
+-use Illuminate\Support\Facades\Route;
+-use Illuminate\Support\Facades\Auth;
+-use App\Models\User;
+ use App\Http\Controllers\ArtikelController;
+-use App\Http\Controllers\AuthController;
+-
+-
+-// =====================================
+-// HALAMAN AWAL
+-// =====================================
++use Illuminate\Support\Facades\Route;
+ 
+ Route::get('/', function () {
+-
+-    if (!auth()->check()) {
+-        return redirect()->route('login');
+-    }
+-
+-    if (auth()->user()->role === 'admin') {
+-        return redirect()->route('admin.dashboard');
+-    }
+-
+-    return redirect()->route('user.dashboard');
+-});
+-
+-
+-// =====================================
+-// LOGIN
+-// =====================================
+-
+-Route::middleware('guest')->group(function () {
+-
+-    Route::get('/login', [AuthController::class, 'showLogin'])
+-        ->name('login');
+-
+-    Route::post('/login', [AuthController::class, 'login'])
+-        ->middleware('throttle:20,1')
+-        ->name('login.process');
+-
+-});
+-
+-
+-// =====================================
+-// LOGOUT
+-// =====================================
+-
+-Route::post('/logout', [AuthController::class, 'logout'])
+-    ->middleware('auth')
+-    ->name('logout');
+-
+-
+-// =====================================
+-// KHUSUS ADMIN
+-// =====================================
+-
+-Route::middleware(['auth', 'role:admin'])->group(function () {
+-
+-    // Halaman utama Admin
+-    Route::get('/admin', [ArtikelController::class, 'index'])
+-        ->name('admin.dashboard');
+-
+-    // Tambah artikel
+-    Route::get('/artikel/create', [ArtikelController::class, 'create'])
+-        ->name('artikel.create');
+-
+-    Route::post('/artikel', [ArtikelController::class, 'store'])
+-        ->name('artikel.store');
+-
+-    // Edit artikel
+-    Route::get('/artikel/{id}/edit', [ArtikelController::class, 'edit'])
+-        ->name('artikel.edit');
+-
+-    Route::put('/artikel/{id}', [ArtikelController::class, 'update'])
+-        ->name('artikel.update');
+-
+-    // Hapus artikel
+-    Route::delete('/artikel/{id}', [ArtikelController::class, 'destroy'])
+-        ->name('artikel.destroy');
+-
+-});
+-
+-
+-// =====================================
+-// KHUSUS USER
+-// =====================================
+-
+-Route::middleware(['auth', 'role:user'])->group(function () {
+-
+-    // Halaman utama User
+-    Route::get('/user', [ArtikelController::class, 'index'])
+-        ->name('user.dashboard');
+-
++    return redirect()->route('artikel.index');
+ });
+ 
+-
+-// =====================================
+-// ARTIKEL YANG BISA DILIHAT ADMIN DAN USER
+-// =====================================
+-
+-Route::middleware('auth')->group(function () {
+-
+-    Route::get('/artikel', [ArtikelController::class, 'index'])
+-        ->name('artikel.index');
+-
+-    Route::get('/artikel/{id}', [ArtikelController::class, 'show'])
+-        ->name('artikel.show');
+-
+-});
+-
+-
+-// =====================================
+-// AKSES OTOMATIS UNTUK PENGUJIAN LOKAL
+-// TANPA FORM LOGIN
+-// =====================================
+-
+-if (app()->environment('local')) {
+-
+-    Route::get('/dev-access/{role}', function (string $role) {
+-
+-        $accounts = [
+-            'admin' => 'admin@helpdesk.com',
+-            'user' => 'user@helpdesk.com',
+-        ];
+-
+-        // Memastikan role yang diminta tersedia
+-        abort_unless(isset($accounts[$role]), 404);
+-
+-        // Mengambil akun dari database
+-        $account = User::where('email', $accounts[$role])
+-            ->firstOrFail();
+-
+-        // Masuk otomatis menggunakan akun tersebut
+-        Auth::login($account);
+-
+-        request()->session()->regenerate();
+-
+-        // Mengarahkan pengguna sesuai role
+-        if ($role === 'admin') {
+-            return redirect()->route('admin.dashboard');
+-        }
+-
+-        return redirect()->route('user.dashboard');
+-
+-    })->whereIn('role', ['admin', 'user'])
+-      ->name('dev.access');
+-
+-}
++Route::resource('artikel', ArtikelController::class);
+\ No newline at end of file
