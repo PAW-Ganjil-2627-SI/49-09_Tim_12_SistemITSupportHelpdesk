@@ -87,11 +87,15 @@
 
     <!-- 3. JUDUL DAFTAR ARTIKEL -->
     <div class="top-actions">
+
         <h2>Daftar Artikel</h2>
 
+        @if(auth()->check() && auth()->user()->role === 'admin')
             <a href="{{ route('artikel.create') }}" class="btn">
                 + Tambah Artikel
             </a>
+        @endif
+
     </div>
 
 
@@ -120,11 +124,15 @@
 
                     <div class="card-actions">
 
+                        <!-- TOMBOL LIHAT UNTUK SEMUA ROLE -->
                         <a href="{{ route('artikel.show', $artikel->id) }}"
                            class="btn btn-secondary">
                             Lihat
                         </a>
 
+
+                        <!-- KHUSUS ADMIN -->
+                        @if(auth()->check() && auth()->user()->role === 'admin')
 
                             <a href="{{ route('artikel.edit', $artikel->id) }}"
                                class="btn">
@@ -142,8 +150,10 @@
                                 <button type="submit" class="btn btn-danger">
                                     Hapus
                                 </button>
+
                             </form>
 
+                        @endif
 
                     </div>
                 </div>
