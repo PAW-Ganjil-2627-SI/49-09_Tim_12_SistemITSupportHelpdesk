@@ -16,21 +16,22 @@ class TeknisiController extends Controller
     }
 
     // USER: tampilkan teknisi yang sesuai kategori dan target dari Modul 1
-    public function pilih(Request $request)
-    {
-        $kategori = $request->query('kategori');
-        $target = $request->query('target');
+public function pilih(Request $request)
+{
+    $kategori = $request->query('kategori');
+    $target = $request->query('target');
 
-        $teknisis = Teknisi::where('keahlian', $kategori)
-            ->where('ketersediaan', $target)
-            ->get();
+$teknisis = Teknisi::where('keahlian', $kategori)
+    ->where('ketersediaan', '<=', $target)
+    ->orderBy('ketersediaan', 'asc')
+    ->get();
 
-        return view('teknisi.pilih', compact(
-            'teknisis',
-            'kategori',
-            'target'
-        ));
-    }
+    return view('teknisi.pilih', compact(
+        'teknisis',
+        'kategori',
+        'target'
+    ));
+}
 
     // USER: proses pilihan teknisi dan tampilkan feedback
     public function simpanPilihan(Request $request)
