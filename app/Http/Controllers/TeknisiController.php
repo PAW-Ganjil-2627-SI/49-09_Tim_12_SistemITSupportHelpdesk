@@ -17,68 +17,68 @@ class TeknisiController extends Controller
     }
 
     // USER: tampilkan teknisi yang sesuai kategori dan target dari Modul 1
-public function pilih(Request $request)
-{
-    $laporanId = $request->query('laporan_id');
+    public function pilih(Request $request)
+    {
+        $laporanId = $request->query('laporan_id');
 
-    $laporan = LaporanMasalah::with('kategoriMasalah')
-        ->findOrFail($laporanId);
+        $laporan = LaporanMasalah::with('kategoriMasalah')
+            ->findOrFail($laporanId);
 
-    $kategori = $laporan->kategoriMasalah->nama_kategori;
+        $kategori = $laporan->kategoriMasalah->nama_kategori;
 
-    $target = (int) filter_var(
-        $laporan->kategoriMasalah->prioritas,
-        FILTER_SANITIZE_NUMBER_INT
-    );
+        $target = (int) filter_var(
+            $laporan->kategoriMasalah->prioritas,
+            FILTER_SANITIZE_NUMBER_INT
+        );
 
-$mappingKeahlian = [
-    'Hardware' => 'Hardware',
-    'Network' => 'Network',
-    'Software' => 'DB',
-];
+        $mappingKeahlian = [
+            'Hardware' => 'Hardware',
+            'Network' => 'Network',
+            'Software' => 'DB',
+        ];
 
-$keahlian = $mappingKeahlian[$kategori] ?? null;
+        $keahlian = $mappingKeahlian[$kategori] ?? null;
 
-$teknisis = Teknisi::where('keahlian', $keahlian)
-    ->where('ketersediaan', '<=', $target)
-    ->orderBy('ketersediaan', 'asc')
-    ->get();
+        $teknisis = Teknisi::where('keahlian', $keahlian)
+            ->where('ketersediaan', '<=', $target)
+            ->orderBy('ketersediaan', 'asc')
+            ->get();
 
-    return view('teknisi.pilih', compact(
-        'laporan',
-        'teknisis',
-        'kategori',
-        'target'
-    ));
-}
+        return view('teknisi.pilih', compact(
+            'laporan',
+            'teknisis',
+            'kategori',
+            'target'
+        ));
+    }
 
     // USER: proses pilihan teknisi dan tampilkan feedback
-public function simpanPilihan(Request $request)
-{
-    $teknisi = Teknisi::findOrFail($request->teknisi_id);
+    public function simpanPilihan(Request $request)
+    {
+        $teknisi = Teknisi::findOrFail($request->teknisi_id);
 
-    $laporan = LaporanMasalah::with('kategoriMasalah')
-        ->findOrFail($request->laporan_id);
+        $laporan = LaporanMasalah::with('kategoriMasalah')
+            ->findOrFail($request->laporan_id);
 
-    $laporan->update([
-        'teknisi_id' => $teknisi->id,
-        'kontak_user' => '+62' . $request->kontak_user,
-    ]);
+        $laporan->update([
+            'teknisi_id' => $teknisi->id,
+            'kontak_user' => '+62' . $request->kontak_user,
+        ]);
 
-    $kategori = $laporan->kategoriMasalah->nama_kategori;
+        $kategori = $laporan->kategoriMasalah->nama_kategori;
 
-    $target = (int) filter_var(
-        $laporan->kategoriMasalah->prioritas,
-        FILTER_SANITIZE_NUMBER_INT
-    );
+        $target = (int) filter_var(
+            $laporan->kategoriMasalah->prioritas,
+            FILTER_SANITIZE_NUMBER_INT
+        );
 
-    return view('teknisi.feedback', [
-        'teknisi' => $teknisi,
-        'kontak_user' => $laporan->kontak_user,
-        'kategori' => $kategori,
-        'target' => $target,
-    ]);
-}
+        return view('teknisi.feedback', [
+            'teknisi' => $teknisi,
+            'kontak_user' => $laporan->kontak_user,
+            'kategori' => $kategori,
+            'target' => $target,
+        ]);
+    }
 
     // ADMIN: tampilkan form tambah data teknisi
     public function create()

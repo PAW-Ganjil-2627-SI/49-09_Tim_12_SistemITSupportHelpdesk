@@ -71,6 +71,12 @@
 
                     <input
                         type="hidden"
+                        name="laporan_id"
+                        value="{{ $laporan->id }}">
+
+
+                    <input
+                        type="hidden"
                         name="kategori"
                         value="{{ $kategori }}">
 
@@ -100,12 +106,13 @@
 
                             <option value="{{ $teknisi->id }}">
 
-                            {{ $teknisi->nama_teknisi }}
+                                {{ $teknisi->nama_teknisi }}
                                 -
-                            {{ $teknisi->keahlian === 'DB'
-                            ? 'Database / Software Support'
-                                : $teknisi->keahlian
-                            }}
+                                {{ $teknisi->keahlian === 'DB'
+                                    ? 'Database / Software Support'
+                                    : $teknisi->keahlian
+                                }}
+
                             </option>
 
                         @endforeach
