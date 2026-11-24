@@ -67,7 +67,7 @@
 
             <!-- HARDWARE -->
             <a href="{{ route('artikel.index', ['kategori' => 'HARDWARE']) }}"
-               class="category-card category-hardware">
+            class="category-card category-hardware">
                 <i class="fa-solid fa-laptop"></i>
                 <h3>Hardware</h3>
                 <p>Masalah komputer dan perangkat</p>
@@ -75,7 +75,7 @@
 
             <!-- SOFTWARE -->
             <a href="{{ route('artikel.index', ['kategori' => 'SOFTWARE']) }}"
-               class="category-card category-software">
+            class="category-card category-software">
                 <i class="fa-solid fa-gear"></i>
                 <h3>Software</h3>
                 <p>Masalah aplikasi dan program</p>
