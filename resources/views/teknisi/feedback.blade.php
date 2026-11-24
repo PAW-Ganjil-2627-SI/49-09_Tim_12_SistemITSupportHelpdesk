@@ -63,7 +63,10 @@
 
             <p>
                 <strong>Keahlian:</strong><br>
-                {{ $teknisi->keahlian }}
+                {{ $teknisi->keahlian === 'DB'
+                    ? 'Database / Software Support'
+                    : $teknisi->keahlian
+                }}
             </p>
 
 

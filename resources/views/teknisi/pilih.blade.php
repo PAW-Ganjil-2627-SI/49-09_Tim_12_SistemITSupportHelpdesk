@@ -100,9 +100,12 @@
 
                             <option value="{{ $teknisi->id }}">
 
-                                {{ $teknisi->nama_teknisi }}
-                                - {{ $teknisi->keahlian }}
-
+                            {{ $teknisi->nama_teknisi }}
+                                -
+                            {{ $teknisi->keahlian === 'DB'
+                            ? 'Database / Software Support'
+                                : $teknisi->keahlian
+                            }}
                             </option>
 
                         @endforeach
