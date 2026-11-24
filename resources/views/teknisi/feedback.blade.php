@@ -1,81 +1,28 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.app')
+@section('title', 'Laporan Berhasil Dikirim')
 
-<head>
-    <title>Permintaan Berhasil</title>
+@section('content')
 
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/style.css') }}">
-</head>
+<div class="feedback-wrapper">
+    <div class="feedback-icon-wrap">
+        <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <h2>Permintaan Berhasil Dikirim!</h2>
+    <p class="feedback-subtitle">Teknisi telah dipilih dan akan segera menghubungi Anda.</p>
 
-<body class="teknisi-module">
+    <div class="feedback-card">
+        <div class="feedback-row"><span>Kategori Masalah</span><strong>{{ $kategori }}</strong></div>
+        <div class="feedback-row"><span>Target Penyelesaian</span><strong>{{ $target }} Jam</strong></div>
+        <div class="feedback-row"><span>Nama Teknisi</span><strong>{{ $teknisi->nama_teknisi }}</strong></div>
+        <div class="feedback-row">
+            <span>Keahlian</span>
+            <strong>{{ $teknisi->keahlian === 'DB' ? 'Software / DB' : $teknisi->keahlian }}</strong>
+        </div>
+        <div class="feedback-row"><span>Kontak Teknisi</span><strong>{{ $teknisi->kontak_internal }}</strong></div>
+        <div class="feedback-row"><span>Kontak Anda</span><strong>{{ $kontak_user }}</strong></div>
+    </div>
 
-    <header>
-        <h2>IT Support & Helpdesk</h2>
-    </header>
+    <a href="{{ route('user.dashboard') }}" class="btn" style="margin-top:20px;">Kembali ke Dashboard</a>
+</div>
 
-    <main>
-
-        <section class="judul-halaman">
-
-            <h1>
-                Permintaan Berhasil
-            </h1>
-
-            <p>
-                Teknisi berhasil dipilih.
-            </p>
-
-        </section>
-
-        <section class="card">
-
-            <div class="success">
-                Permintaan Anda berhasil dikirim.
-            </div>
-
-            <h2>
-                Detail Permintaan
-            </h2>
-
-            <p>
-                <strong>Kategori Masalah:</strong><br>
-                {{ $kategori }}
-            </p>
-
-            <p>
-                <strong>Target Penyelesaian:</strong><br>
-                {{ $target }} Jam
-            </p>
-
-            <p>
-                <strong>Nama Teknisi:</strong><br>
-                {{ $teknisi->nama_teknisi }}
-            </p>
-
-            <p>
-                <strong>Keahlian:</strong><br>
-                {{ $teknisi->keahlian === 'DB'
-                    ? 'Database/Software Support'
-                    : $teknisi->keahlian
-                }}
-            </p>
-
-            <p>
-                <strong>Kontak Internal Teknisi:</strong><br>
-                {{ $teknisi->kontak_internal }}
-            </p>
-
-            <p>
-                <strong>Kontak Anda:</strong><br>
-                {{ $kontak_user }}
-            </p>
-
-        </section>
-
-    </main>
-
-</body>
-
-</html>
+@endsection

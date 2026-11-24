@@ -6,14 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class KategoriMasalah extends Model
 {
-    protected $table = 'kategori_masalah';
+    protected $table      = 'kategori_masalah';
+    public    $timestamps = false;
 
-    protected $fillable = [
-        'nama_kategori',
-        'deskripsi',
-        'prioritas'
-    ];
-
-    // Mematikan fitur timestamps Laravel
-    public $timestamps = false;
+    protected $fillable = ['nama_kategori', 'deskripsi', 'prioritas'];
 }

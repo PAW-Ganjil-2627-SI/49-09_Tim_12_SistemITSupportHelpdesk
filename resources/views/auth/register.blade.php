@@ -1,109 +1,47 @@
 @extends('layouts.auth')
-
-@section('title', 'Daftar Akun - IT Support & Helpdesk')
+@section('title', 'Daftar — IT Helpdesk')
 
 @section('content')
+<div class="auth-card">
+    <h2 class="auth-title">Buat Akun Baru</h2>
+    <p class="auth-subtitle">Bergabung dengan IT Helpdesk</p>
 
-<div class="login-card">
+    @if($errors->any())
+        <div class="auth-alert">{{ $errors->first() }}</div>
+    @endif
 
-    <div class="login-card-head">
-        <h2>Buat Akun Baru</h2>
-        <p>Daftar untuk mulai menggunakan layanan IT Support &amp; Helpdesk.</p>
-    </div>
-
-    <div class="login-card-body">
-
-        <form action="{{ route('register.process') }}" method="POST">
-            @csrf
-
-            <!-- Nama Lengkap -->
-            <div class="form-group">
-                <label for="name">
-                    Nama Lengkap <span class="required">*</span>
-                </label>
-                <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value="{{ old('name') }}"
-                    placeholder="Masukkan nama lengkap"
-                    required
-                    autofocus
-                >
+    <form action="{{ route('register.process') }}" method="POST" class="auth-form">
+        @csrf
+        <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Nama Anda" required autofocus>
             </div>
-
-            <!-- Email -->
-            <div class="form-group">
-                <label for="email">
-                    Email <span class="required">*</span>
-                </label>
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    placeholder="contoh@email.com"
-                    required
-                >
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="email@contoh.com" required>
             </div>
-
-            <!-- Password -->
-            <div class="form-group">
-                <label for="password">
-                    Password <span class="required">*</span>
-                </label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Buat password"
-                    minlength="8"
-                    required
-                >
-
-                <div class="password-requirements">
-                    <p>Ketentuan password:</p>
-                    <ul>
-                        <li>Minimal 8 karakter</li>
-                        <li>Mengandung huruf kapital (A-Z)</li>
-                        <li>Mengandung huruf kecil (a-z)</li>
-                        <li>Mengandung angka (0-9)</li>
-                        <li>Mengandung simbol (!, @, #, dll.)</li>
-                    </ul>
-                </div>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Min. 6 karakter" required>
             </div>
-
-            <!-- Konfirmasi Password -->
-            <div class="form-group">
-                <label for="password_confirmation">
-                    Konfirmasi Password <span class="required">*</span>
-                </label>
-                <input
-                    type="password"
-                    id="password_confirmation"
-                    name="password_confirmation"
-                    placeholder="Masukkan ulang password"
-                    minlength="8"
-                    required
-                >
+        </div>
+        <div class="form-group">
+            <label for="password_confirmation">Konfirmasi Password</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password" required>
             </div>
-
-            <p class="required-note">
-                <span class="required">*</span> Wajib diisi
-            </p>
-
-            <button type="submit" class="btn btn-primary btn-block">
-                Daftar Sekarang
-            </button>
-        </form>
-
-        <p class="login-note">
-            Sudah punya akun?
-            <a href="{{ route('login') }}">Login di sini</a>
-        </p>
-
-    </div>
-
+        </div>
+        <button type="submit" class="auth-btn">Daftar</button>
+    </form>
+    <p class="auth-footer-text">Sudah punya akun? <a href="{{ route('login') }}">Masuk di sini</a></p>
 </div>
-
 @endsection

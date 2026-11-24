@@ -15,8 +15,7 @@
 
         <form action="{{ route('kategori.store') }}" method="post">
             @csrf
-            <!-- Hidden ID untuk edit -->
-            <input type="hidden" name="id" value="{{ $kategoriEdit ? $kategoriEdit->id : 0 }}">
+                        <input type="hidden" name="id" value="{{ $kategoriEdit ? $kategoriEdit->id : 0 }}">
 
             <div class="form-group">
                 <label for="nama">Nama Kategori</label>

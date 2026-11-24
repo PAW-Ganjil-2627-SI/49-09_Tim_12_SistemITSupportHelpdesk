@@ -1,169 +1,51 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.app')
+@section('title', 'Pilih Teknisi')
 
-<head>
-    <title>Pilih Teknisi</title>
+@section('content')
 
-    <link
-        rel="stylesheet"
-        href="{{ asset('css/style.css') }}">
-</head>
+<div class="form-container">
+    <h2>Pilih Teknisi untuk Laporan Anda</h2>
+    <p style="color:#64748b; margin-bottom:20px;">
+        Kategori: <strong>{{ $kategori }}</strong> &mdash; Target selesai: <strong>{{ $target }} Jam</strong>
+    </p>
 
-<body class="teknisi-module">
+    @if($teknisis->count() > 0)
+        <form action="{{ route('user.teknisi.pilih.store') }}" method="POST" class="data-form">
+            @csrf
+            <input type="hidden" name="laporan_id" value="{{ $laporan->id }}">
 
-    <header>
-        <h2>IT Support & Helpdesk</h2>
-    </header>
-
-    <main>
-
-        <section class="judul-halaman">
-
-            <h1>
-                Pilih Teknisi
-            </h1>
-
-            <p>
-                Pilih teknisi yang tersedia sesuai kebutuhan Anda.
-            </p>
-
-        </section>
-
-        <section class="card">
-
-            <h2>
-                Teknisi Tersedia
-            </h2>
-
-            <label>
-                Kategori Masalah
-            </label>
-
-            <div class="info-box">
-                {{ $kategori }}
+            <div class="teknisi-list">
+                @foreach($teknisis as $t)
+                    <label class="teknisi-option">
+                        <input type="radio" name="teknisi_id" value="{{ $t->id }}" required>
+                        <div class="teknisi-card">
+                            <div class="teknisi-avatar">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                            <div>
+                                <strong>{{ $t->nama_teknisi }}</strong>
+                                <span class="badge badge-keahlian">{{ $t->keahlian === 'DB' ? 'Software/DB' : $t->keahlian }}</span>
+                                <p style="font-size:13px;color:#64748b;">Ketersediaan: {{ $t->ketersediaan }} Jam</p>
+                            </div>
+                        </div>
+                    </label>
+                @endforeach
             </div>
 
-            <br>
-
-            <label>
-                Target Penyelesaian
-            </label>
-
-            <div class="info-box">
-                {{ $target }} Jam
+            <div class="form-group" style="margin-top:20px;">
+                <label for="kontak_user">Nomor Kontak Anda (tanpa +62)</label>
+                <input type="text" name="kontak_user" id="kontak_user" placeholder="Contoh: 81234567890" maxlength="20" required>
             </div>
 
-            <br>
+            <button type="submit" class="btn">Konfirmasi Pilihan Teknisi</button>
+        </form>
+    @else
+        <div class="empty-state">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <p>Tidak ada teknisi {{ $kategori }} yang tersedia untuk target {{ $target }} jam.</p>
+            <a href="{{ route('user.laporan.create') }}" class="btn btn-secondary">Kembali</a>
+        </div>
+    @endif
+</div>
 
-            @if ($teknisis->count() > 0)
-
-                <form
-                    action="{{ route('teknisi.pilih.store') }}"
-                    method="POST">
-
-                    @csrf
-
-                    <input
-                        type="hidden"
-                        name="laporan_id"
-                        value="{{ $laporan->id }}">
-
-                    <input
-                        type="hidden"
-                        name="kategori"
-                        value="{{ $kategori }}">
-
-                    <input
-                        type="hidden"
-                        name="target"
-                        value="{{ $target }}">
-
-                    <label>
-                        Pilih Teknisi
-                    </label>
-
-                    <br>
-
-                    <select
-                        name="teknisi_id"
-                        required>
-
-                        <option value="">
-                            -- Pilih Teknisi --
-                        </option>
-
-                        @foreach ($teknisis as $teknisi)
-
-                            <option value="{{ $teknisi->id }}">
-
-                                {{ $teknisi->nama_teknisi }}
-                                -
-                                {{ $teknisi->keahlian === 'DB'
-                                    ? 'Database/Software Support'
-                                    : $teknisi->keahlian
-                                }}
-
-                            </option>
-
-                        @endforeach
-
-                    </select>
-
-                    <br><br>
-
-                    <label>
-                        Nomor Telepon
-                    </label>
-
-                    <br>
-
-                    <div class="phone-input">
-
-                        <span>
-                            +62
-                        </span>
-
-                        <input
-                            type="tel"
-                            name="kontak_user"
-                            placeholder="81234567890"
-                            pattern="[0-9]{9,13}"
-                            minlength="9"
-                            maxlength="13"
-                            required>
-
-                    </div>
-
-                    <br><br>
-
-                    <button type="submit">
-                        Pilih Teknisi
-                    </button>
-
-                </form>
-
-            @else
-
-                <div class="success">
-
-                    Tidak ada teknisi
-                    {{ $kategori }}
-                    yang tersedia untuk target
-                    {{ $target }} jam.
-
-                    <br><br>
-
-                    Silakan kembali dan pilih
-                    target penyelesaian lainnya.
-
-                </div>
-
-            @endif
-
-        </section>
-
-    </main>
-
-</body>
-
-</html>
+@endsection

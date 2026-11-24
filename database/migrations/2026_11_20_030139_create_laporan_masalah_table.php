@@ -11,21 +11,17 @@ return new class extends Migration
         Schema::create('laporan_masalah', function (Blueprint $table) {
             $table->id();
 
-            // Relasi dengan tabel users
             $table->foreignId('user_id')
                 ->constrained('users')
                 ->cascadeOnDelete();
 
-            // Relasi dengan tabel kategori_masalah
             $table->foreignId('kategori_masalah_id')
                 ->constrained('kategori_masalah')
                 ->restrictOnDelete();
 
-            // Data laporan
             $table->string('judul', 150);
             $table->text('deskripsi');
 
-            // Status laporan
             $table->enum('status', [
                 'Menunggu',
                 'Sedang Diproses',

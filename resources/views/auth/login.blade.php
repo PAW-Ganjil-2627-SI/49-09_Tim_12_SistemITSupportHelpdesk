@@ -1,77 +1,36 @@
 @extends('layouts.auth')
-
-@section('title', 'Login - IT Support & Helpdesk')
+@section('title', 'Login — IT Helpdesk')
 
 @section('content')
-
-<div class="login-card">
-
-    <!-- HEADER LOGIN -->
-    <div class="login-card-head">
-        <h2>Selamat Datang!</h2>
-        <p>Silakan masuk ke akun IT Support &amp; Helpdesk Anda.</p>
+<div class="auth-card">
+    <div class="auth-logo">
+        <img src="{{ asset('images/technical-support.jpg') }}" alt="IT Support" class="auth-img">
     </div>
+    <h2 class="auth-title">IT Support Helpdesk</h2>
+    <p class="auth-subtitle">Masuk ke akun Anda</p>
 
-    <!-- FORM LOGIN -->
-    <div class="login-card-body">
+    @if($errors->any())
+        <div class="auth-alert">{{ $errors->first() }}</div>
+    @endif
 
-        <form action="{{ route('login.process') }}" method="POST">
-            @csrf
-
-            <!-- EMAIL -->
-            <div class="form-group">
-                <label for="email">
-                    Email <span class="required">*</span>
-                </label>
-
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value="{{ old('email') }}"
-                    placeholder="contoh@email.com"
-                    required
-                    autofocus
-                >
+    <form action="{{ route('login.process') }}" method="POST" class="auth-form">
+        @csrf
+        <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="email@contoh.com" required autofocus>
             </div>
-
-            <!-- PASSWORD -->
-            <div class="form-group">
-                <label for="password">
-                    Password <span class="required">*</span>
-                </label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Masukkan password"
-                    required
-                >
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
             </div>
-
-            <!-- KETERANGAN WAJIB ISI -->
-            <p class="required-note">
-                <span class="required">*</span> Wajib diisi
-            </p>
-
-            <!-- TOMBOL LOGIN -->
-            <button type="submit" class="btn btn-primary btn-block">
-                Login
-            </button>
-
-        </form>
-
-        <!-- LINK REGISTER -->
-        @if (Route::has('register'))
-            <p class="login-note">
-                Belum punya akun?
-                <a href="{{ route('register') }}">Daftar di sini</a>
-            </p>
-        @endif
-
-    </div>
-
+        </div>
+        <button type="submit" class="auth-btn">Masuk</button>
+    </form>
+    <p class="auth-footer-text">Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a></p>
 </div>
-
 @endsection

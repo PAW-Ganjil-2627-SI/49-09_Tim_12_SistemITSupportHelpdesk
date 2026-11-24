@@ -1,101 +1,72 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\KategoriController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Http\Controllers\ArtikelController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LaporanMasalahController;
 use App\Http\Controllers\TeknisiController;
 
-// Halaman awal
 Route::get('/', function () {
-    return redirect()->route('login');
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+    if (auth()->user()->role === 'admin') {
+        return redirect()->route('admin.dashboard');
+    }
+    return redirect()->route('user.dashboard');
 });
 
-// Login dan Register
 Route::middleware('guest')->group(function () {
-
-    Route::get('/login', [AuthController::class, 'showLogin'])
-        ->name('login');
-
-    Route::post('/login', [AuthController::class, 'login'])
-        ->middleware('throttle:20,1')
-        ->name('login.process');
-
-    Route::get('/register', [AuthController::class, 'showRegister'])
-        ->name('register');
-
-    Route::post('/register', [AuthController::class, 'register'])
-        ->middleware('throttle:10,1')
-        ->name('register.process');
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:20,1')->name('login.process');
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('register.process');
 });
 
-// Logout
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// ROUTE ADMIN
-Route::middleware(['auth', 'role:admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [ArtikelController::class, 'index'])->name('dashboard');
 
-        // Menampilkan kategori
-        Route::get('/kategori', [KategoriController::class, 'index'])
-            ->name('kategori.index');
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+    Route::post('/kategori/simpan', [KategoriController::class, 'store'])->name('kategori.store');
+    Route::post('/kategori/hapus/{id}', [KategoriController::class, 'destroy'])->name('kategori.destroy');
 
-        // Menyimpan kategori
-        Route::post('/kategori/simpan', [KategoriController::class, 'store'])
-            ->name('kategori.store');
+    Route::get('/laporan', [LaporanMasalahController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/{id}/edit', [LaporanMasalahController::class, 'edit'])->name('laporan.edit');
+    Route::put('/laporan/{id}', [LaporanMasalahController::class, 'update'])->name('laporan.update');
+    Route::delete('/laporan/{id}', [LaporanMasalahController::class, 'destroy'])->name('laporan.destroy');
+    Route::put('/laporan/{id}/status', [LaporanMasalahController::class, 'updateStatus'])->name('laporan.updateStatus');
 
-        // Menghapus kategori
-        Route::post('/kategori/hapus/{id}', [KategoriController::class, 'destroy'])
-            ->name('kategori.destroy');
+    Route::get('/teknisi', [TeknisiController::class, 'index'])->name('teknisi.index');
+    Route::get('/teknisi/tambah', [TeknisiController::class, 'create'])->name('teknisi.create');
+    Route::post('/teknisi/simpan', [TeknisiController::class, 'store'])->name('teknisi.store');
+    Route::get('/teknisi/{id}/edit', [TeknisiController::class, 'edit'])->name('teknisi.edit');
+    Route::put('/teknisi/{id}', [TeknisiController::class, 'update'])->name('teknisi.update');
+    Route::delete('/teknisi/{id}', [TeknisiController::class, 'destroy'])->name('teknisi.destroy');
 
-        // Menampilkan daftar laporan
-        Route::get('/laporan', [LaporanMasalahController::class, 'index'])
-            ->name('laporan.index');
+    Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel.index');
+    Route::get('/artikel/tambah', [ArtikelController::class, 'create'])->name('artikel.create');
+    Route::post('/artikel/simpan', [ArtikelController::class, 'store'])->name('artikel.store');
+    Route::get('/artikel/{id}/edit', [ArtikelController::class, 'edit'])->name('artikel.edit');
+    Route::put('/artikel/{id}', [ArtikelController::class, 'update'])->name('artikel.update');
+    Route::delete('/artikel/{id}', [ArtikelController::class, 'destroy'])->name('artikel.destroy');
+    Route::get('/artikel/{id}', [ArtikelController::class, 'show'])->name('artikel.show');
+});
 
-        // Menampilkan halaman edit laporan
-        Route::get('/laporan/{id}/edit', [LaporanMasalahController::class, 'edit'])
-            ->name('laporan.edit');
+Route::middleware(['auth', 'role:user'])->prefix('user')->name('user.')->group(function () {
+    Route::get('/dashboard', [ArtikelController::class, 'index'])->name('dashboard');
 
-        // Menyimpan perubahan laporan
-        Route::put('/laporan/{id}', [LaporanMasalahController::class, 'update'])
-            ->name('laporan.update');
+    Route::get('/laporan/tambah', [LaporanMasalahController::class, 'create'])->name('laporan.create');
+    Route::post('/laporan/simpan', [LaporanMasalahController::class, 'store'])->name('laporan.store');
 
-        // Menghapus laporan
-        Route::delete('/laporan/{id}', [LaporanMasalahController::class, 'destroy'])
-            ->name('laporan.destroy');
+    Route::get('/teknisi/pilih', [TeknisiController::class, 'pilih'])->name('teknisi.pilih');
+    Route::post('/teknisi/pilih', [TeknisiController::class, 'simpanPilihan'])->name('teknisi.pilih.store');
 
-        // Mengubah status laporan
-        Route::put('/laporan/{id}/status', [LaporanMasalahController::class, 'updateStatus'])
-            ->name('laporan.updateStatus');
-    });
-
-// ROUTE USER
-Route::middleware(['auth', 'role:user'])
-    ->prefix('user')
-    ->name('user.')
-    ->group(function () {
-
-        // Menampilkan formulir pelaporan
-        Route::get('/laporan/tambah', [LaporanMasalahController::class, 'create'])
-            ->name('laporan.create');
-
-        // Menyimpan laporan
-        Route::post('/laporan/simpan', [LaporanMasalahController::class, 'store'])
-            ->name('laporan.store');
-    });
-
-// ROUTE TEKNISI - MYTHA
-
-// Memilih teknisi untuk laporan
-Route::get('/teknisi/pilih', [TeknisiController::class, 'pilih'])
-    ->name('teknisi.pilih');
-
-Route::post('/teknisi/pilih', [TeknisiController::class, 'simpanPilihan'])
-    ->name('teknisi.pilih.store');
-
-// CRUD Teknisi
-Route::resource('teknisi', TeknisiController::class);
+    Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel.index');
+    Route::get('/artikel/{id}', [ArtikelController::class, 'show'])->name('artikel.show');
+});

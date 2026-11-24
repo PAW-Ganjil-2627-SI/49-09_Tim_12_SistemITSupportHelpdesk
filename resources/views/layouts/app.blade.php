@@ -3,175 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'IT Support & Helpdesk')</title>
-
+    <title>@yield('title', 'IT Helpdesk')</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+<body>
 
-<body class="{{ Auth::check() ? 'dashboard-body' : '' }}">
-
-    @if (Auth::check())
-
-        @php
-            $role = Auth::user()->role;
-
-            // Menu untuk Admin
-            if ($role === 'admin') {
-                $menu = [
-                    [
-                        'label' => 'Laporan Masalah',
-                        'route' => 'admin.laporan.index',
-                    ],
-                    [
-                        'label' => 'Data Teknisi',
-                        'route' => 'admin.teknisi.index',
-                    ],
-                    [
-                        'label' => 'Kelola Panduan',
-                        'route' => 'admin.panduan.index',
-                    ],
-                ];
-            }
-
-            // Menu untuk User
-            else {
-                $menu = [
-                    [
-                        'label' => 'Laporkan Masalah',
-                        'route' => 'user.laporan.create',
-                    ],
-                    [
-                        'label' => 'Panduan Pelaporan',
-                        'route' => 'user.panduan.index',
-                    ],
-                ];
-            }
-        @endphp
-
-        <div class="app-shell">
-
-            <!-- SIDEBAR -->
-            <aside class="sidebar">
-
-                <!-- BRAND -->
-                <div class="sidebar-brand">
-                    <div>
-                        <h2>IT SUPPORT</h2>
-                        <span>HELPDESK SYSTEM</span>
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <h1>IT Support &amp; Helpdesk</h1>
+                    <p>Sistem Manajemen Layanan IT</p>
+                </div>
+            </div>
+            <nav class="header-nav">
+                @auth
+                    @if(auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                            <i class="fa-solid fa-book-open"></i> Knowledge Base
+                        </a>
+                        <a href="{{ route('admin.kategori.index') }}" class="nav-link {{ request()->routeIs('admin.kategori*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-tags"></i> Kategori
+                        </a>
+                        <a href="{{ route('admin.laporan.index') }}" class="nav-link {{ request()->routeIs('admin.laporan*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-clipboard-list"></i> Laporan
+                        </a>
+                        <a href="{{ route('admin.teknisi.index') }}" class="nav-link {{ request()->routeIs('admin.teknisi*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-wrench"></i> Teknisi
+                        </a>
+                    @else
+                        <a href="{{ route('user.dashboard') }}" class="nav-link {{ request()->routeIs('user.dashboard') ? 'active' : '' }}">
+                            <i class="fa-solid fa-book-open"></i> Knowledge Base
+                        </a>
+                        <a href="{{ route('user.laporan.create') }}" class="nav-link {{ request()->routeIs('user.laporan*') ? 'active' : '' }}">
+                            <i class="fa-solid fa-plus-circle"></i> Laporkan Masalah
+                        </a>
+                    @endif
+                    <div class="account-bar">
+                        <span class="account-name">
+                            <i class="fa-solid fa-circle-user"></i>
+                            {{ auth()->user()->name }}
+                            <span class="role-badge role-{{ auth()->user()->role }}">{{ ucfirst(auth()->user()->role) }}</span>
+                        </span>
+                        <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <button type="submit" class="btn-logout">
+                                <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                            </button>
+                        </form>
                     </div>
-                </div>
-
-                <!-- MENU NAVIGASI -->
-                <nav class="sidebar-menu">
-
-                    <p class="menu-label">MENU UTAMA</p>
-
-                    @foreach ($menu as $item)
-
-                        @php
-                            $namaRoute = $item['route'];
-                            $routeTersedia = Route::has($namaRoute);
-                        @endphp
-
-                        @if ($routeTersedia)
-
-                            <a href="{{ route($namaRoute) }}"
-                            class="{{ request()->routeIs($namaRoute) ? 'active' : '' }}">
-
-                                {{ $item['label'] }}
-
-                            </a>
-
-                        @else
-
-                            <a href="#"
-                            class="menu-disabled"
-                            style="opacity: 0.65; cursor: not-allowed;"
-                            onclick="return false;">
-
-                                {{ $item['label'] }}
-
-                            </a>
-
-                        @endif
-
-                    @endforeach
-
-                </nav>
-
-                <!-- PROFIL DAN LOGOUT -->
-                <div class="sidebar-bottom">
-
-                    <div class="sidebar-profile">
-                        <strong>{{ Auth::user()->name }}</strong>
-                        <span>{{ ucfirst($role) }}</span>
-                    </div>
-
-                    <form action="{{ route('logout') }}"
-                        method="POST"
-                        class="logout-form">
-
-                        @csrf
-
-                        <button type="submit" class="logout-button">
-                            Logout
-                        </button>
-
-                    </form>
-
-                </div>
-
-            </aside>
-
-            <!-- KONTEN UTAMA -->
-            <main class="main-area">
-
-                <div class="main-content">
-
-                    @if (!request()->routeIs('user.laporan.create'))
-                        <div class="page-heading">
-                        <h1>@yield('title', 'IT Support & Helpdesk')</h1>
-                </div>
-                        @endif
-                @else
-
-        <!-- LAYOUT HALAMAN PUBLIK -->
-        <div class="container">
-
-            <header class="top-banner">
-                <h1>IT SUPPORT &amp; HELPDESK</h1>
-            </header>
-
-    @endif
-
-    <!-- NOTIFIKASI SUKSES -->
-    @if (session('success'))
-        <div class="alert success">
-            {{ session('success') }}
+                @endauth
+            </nav>
         </div>
-    @endif
+    </header>
 
-    <!-- NOTIFIKASI ERROR -->
-    @if ($errors->any())
-        <div class="alert error">
-            <ul style="margin: 0; padding-left: 20px;">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    <main class="container">
+        @if(session('success'))
+            <div class="alert alert-success">
+                <i class="fa-solid fa-circle-check"></i> {{ session('success') }}
+            </div>
+        @endif
+        @if(session('error'))
+            <div class="alert alert-error">
+                <i class="fa-solid fa-circle-exclamation"></i> {{ session('error') }}
+            </div>
+        @endif
 
-    <!-- KONTEN HALAMAN -->
-    @yield('content')
+        @yield('content')
+    </main>
 
-    @if (Auth::check())
-                </div>
-            </main>
-        </div>
-    @else
-        </div>
-    @endif
+    <footer class="footer">
+        &copy; {{ date('Y') }} IT Helpdesk — Sistem IT Support
+    </footer>
 
 </body>
 </html>

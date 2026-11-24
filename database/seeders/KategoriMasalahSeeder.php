@@ -7,35 +7,19 @@ use Illuminate\Database\Seeder;
 
 class KategoriMasalahSeeder extends Seeder
 {
-    /**
-     * Mengisi data awal kategori masalah IT.
-     */
     public function run(): void
     {
-        // Kalau tabel sudah ada isinya, berhenti supaya data tidak dobel
         if (KategoriMasalah::query()->exists()) {
             return;
         }
 
-        $kategori = [
-            [
-                'nama_kategori' => 'Hardware',
-                'deskripsi' => 'Masalah perangkat keras seperti PC, printer, atau monitor.',
-                'prioritas' => 'High',
-            ],
-            [
-                'nama_kategori' => 'Software',
-                'deskripsi' => 'Masalah aplikasi, instalasi, atau sistem operasi.',
-                'prioritas' => 'Medium',
-            ],
-            [
-                'nama_kategori' => 'Network',
-                'deskripsi' => 'Masalah jaringan, WiFi, atau koneksi internet.',
-                'prioritas' => 'High',
-            ],
+        $data = [
+            ['nama_kategori' => 'Hardware', 'deskripsi' => 'Masalah perangkat keras seperti PC, printer, atau monitor.', 'prioritas' => '24 Jam'],
+            ['nama_kategori' => 'Software', 'deskripsi' => 'Masalah aplikasi, instalasi, atau sistem operasi.', 'prioritas' => '48 Jam'],
+            ['nama_kategori' => 'Network',  'deskripsi' => 'Masalah jaringan, WiFi, atau koneksi internet.', 'prioritas' => '6 Jam'],
         ];
 
-        foreach ($kategori as $item) {
+        foreach ($data as $item) {
             KategoriMasalah::create($item);
         }
     }

@@ -3,55 +3,32 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use App\Models\Teknisi;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\KategoriMasalah;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // Data awal User (Meli)
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if (!User::where('email', 'admin@helpdesk.com')->exists()) {
+            User::create([
+                'name'     => 'Admin',
+                'email'    => 'admin@helpdesk.com',
+                'password' => Hash::make('password'),
+                'role'     => 'admin',
+            ]);
+        }
 
-        // Data awal Teknisi (Mytha)
+        if (!User::where('email', 'user@helpdesk.com')->exists()) {
+            User::create([
+                'name'     => 'User Demo',
+                'email'    => 'user@helpdesk.com',
+                'password' => Hash::make('password'),
+                'role'     => 'user',
+            ]);
+        }
 
-        // Teknisi Network
-        Teknisi::firstOrCreate(
-            ['nama_teknisi' => 'Mytha Ananda'],
-            [
-                'keahlian' => 'Network',
-                'kontak_internal' => '@mythaans',
-                'ketersediaan' => 24,
-            ]
-        );
-
-        // Teknisi Hardware
-        Teknisi::firstOrCreate(
-            ['nama_teknisi' => 'Budi Santoso'],
-            [
-                'keahlian' => 'Hardware',
-                'kontak_internal' => '@budi',
-                'ketersediaan' => 6,
-            ]
-        );
-
-        // Teknisi DB (untuk kategori Software)
-        Teknisi::firstOrCreate(
-            ['nama_teknisi' => 'Husnul'],
-            [
-                'keahlian' => 'DB',
-                'kontak_internal' => '081234567890',
-                'ketersediaan' => 24,
-            ]
-        );
+        $this->call(KategoriMasalahSeeder::class);
     }
 }

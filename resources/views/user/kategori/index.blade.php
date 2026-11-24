@@ -5,8 +5,7 @@
 
 @section('content')
 
-    <!-- Form Tambah Kategori -->
-    <section class="panel">
+        <section class="panel">
         <div class="panel-heading">
             <div>
                 <h2>Tambah Kategori</h2>
@@ -54,8 +53,7 @@
         </form>
     </section>
 
-    <!-- Daftar Kategori -->
-    <section class="panel">
+        <section class="panel">
         <div class="panel-heading">
             <div>
                 <h2>Daftar Kategori Masalah IT</h2>
@@ -65,8 +63,7 @@
             </div>
         </div>
 
-        <!-- Form Pencarian -->
-        <form action="{{ route('user.kategori.index') }}" method="get" class="search-form">
+                <form action="{{ route('user.kategori.index') }}" method="get" class="search-form">
             <input
                 type="text"
                 name="cari"
@@ -83,8 +80,7 @@
             @endif
         </form>
 
-        <!-- Tabel Daftar Kategori -->
-        <div class="table-wrapper">
+                <div class="table-wrapper">
             <table>
                 <thead>
                     <tr>

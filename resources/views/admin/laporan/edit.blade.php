@@ -1,115 +1,38 @@
 @extends('layouts.app')
-
 @section('title', 'Edit Laporan')
 
 @section('content')
+<div class="form-container">
+    <a href="{{ route('admin.laporan.index') }}" class="back">← Kembali ke daftar laporan</a>
+    <h2>Edit Laporan Masalah</h2>
 
-<div class="page-heading">
-    <h1>Edit Laporan Masalah</h1>
-    <p>Perbarui informasi laporan masalah yang dipilih.</p>
-</div>
+    <form action="{{ route('admin.laporan.update', $laporan->id) }}" method="POST" class="data-form">
+        @csrf @method('PUT')
 
-<section class="panel">
+        <label>Pelapor</label>
+        <input type="text" value="{{ $laporan->user?->name }}" disabled>
 
-    <div class="panel-heading">
-        <div>
-            <h2>Form Edit Laporan</h2>
-            <p class="panel-description">
-                Ubah kategori, judul, atau deskripsi laporan.
-            </p>
-        </div>
-    </div>
+        <label for="kategori_masalah_id">Kategori</label>
+        <select name="kategori_masalah_id" id="kategori_masalah_id" required>
+            @foreach($kategori as $k)
+                <option value="{{ $k->id }}" {{ $laporan->kategori_masalah_id == $k->id ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
+            @endforeach
+        </select>
 
-    <form action="{{ route('admin.laporan.update', $laporan->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+        <label for="judul">Judul</label>
+        <input type="text" name="judul" id="judul" value="{{ old('judul', $laporan->judul) }}" required>
 
-        {{-- INFORMASI TAMBAHAN --}}
-        <div class="form-group">
-            <label>Kontak Pengguna</label>
-            <input
-                type="text"
-                value="{{ $laporan->kontak_user ?? 'Belum tersedia' }}"
-                readonly
-            >
-        </div>
+        <label for="deskripsi">Deskripsi</label>
+        <textarea name="deskripsi" id="deskripsi" rows="5" required>{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
 
-        <div class="form-group">
-            <label>ID Teknisi</label>
-            <input
-                type="text"
-                value="{{ $laporan->teknisi_id ?? 'Belum ditugaskan' }}"
-                readonly
-            >
-        </div>
+        <label for="status">Status</label>
+        <select name="status" id="status" required>
+            @foreach(['Menunggu', 'Sedang Diproses', 'Selesai'] as $s)
+                <option value="{{ $s }}" {{ old('status', $laporan->status) === $s ? 'selected' : '' }}>{{ $s }}</option>
+            @endforeach
+        </select>
 
-        {{-- KATEGORI MASALAH --}}
-        <div class="form-group">
-            <label for="kategori_masalah_id">Kategori Masalah</label>
-
-            <select name="kategori_masalah_id" id="kategori_masalah_id" required>
-                <option value="">Pilih Kategori</option>
-
-                @foreach ($kategori as $item)
-                    <option value="{{ $item->id }}"
-                        {{ old('kategori_masalah_id', $laporan->kategori_masalah_id) == $item->id ? 'selected' : '' }}>
-                        {{ $item->nama_kategori }}
-                    </option>
-                @endforeach
-            </select>
-
-            @error('kategori_masalah_id')
-                <small class="error-message">{{ $message }}</small>
-            @enderror
-        </div>
-
-        {{-- JUDUL MASALAH --}}
-        <div class="form-group">
-            <label for="judul">Judul Masalah</label>
-
-            <input
-                type="text"
-                name="judul"
-                id="judul"
-                value="{{ old('judul', $laporan->judul) }}"
-                maxlength="150"
-                required
-            >
-
-            @error('judul')
-                <small class="error-message">{{ $message }}</small>
-            @enderror
-        </div>
-
-        {{-- DESKRIPSI MASALAH --}}
-        <div class="form-group">
-            <label for="deskripsi">Deskripsi Masalah</label>
-
-            <textarea
-                name="deskripsi"
-                id="deskripsi"
-                rows="5"
-                required
-            >{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
-
-            @error('deskripsi')
-                <small class="error-message">{{ $message }}</small>
-            @enderror
-        </div>
-
-        {{-- TOMBOL AKSI --}}
-        <div class="form-actions">
-            <a href="{{ route('admin.laporan.index') }}" class="btn btn-secondary">
-                Batal
-            </a>
-
-            <button type="submit" class="btn btn-primary">
-                Simpan Perubahan
-            </button>
-        </div>
-
+        <button type="submit" class="btn">Simpan Perubahan</button>
     </form>
-
-</section>
-
+</div>
 @endsection
