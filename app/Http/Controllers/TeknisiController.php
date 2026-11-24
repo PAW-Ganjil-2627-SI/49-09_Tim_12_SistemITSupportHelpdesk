@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Teknisi;
+use App\Models\LaporanMasalah;
 
 class TeknisiController extends Controller
 {
@@ -18,15 +19,25 @@ class TeknisiController extends Controller
     // USER: tampilkan teknisi yang sesuai kategori dan target dari Modul 1
 public function pilih(Request $request)
 {
-    $kategori = $request->query('kategori');
-    $target = $request->query('target');
+    $laporanId = $request->query('laporan_id');
 
-$teknisis = Teknisi::where('keahlian', $kategori)
-    ->where('ketersediaan', '<=', $target)
-    ->orderBy('ketersediaan', 'asc')
-    ->get();
+    $laporan = LaporanMasalah::with('kategoriMasalah')
+        ->findOrFail($laporanId);
+
+    $kategori = $laporan->kategoriMasalah->nama_kategori;
+
+    $target = (int) filter_var(
+        $laporan->kategoriMasalah->prioritas,
+        FILTER_SANITIZE_NUMBER_INT
+    );
+
+    $teknisis = Teknisi::where('keahlian', $kategori)
+        ->where('ketersediaan', '<=', $target)
+        ->orderBy('ketersediaan', 'asc')
+        ->get();
 
     return view('teknisi.pilih', compact(
+        'laporan',
         'teknisis',
         'kategori',
         'target'
