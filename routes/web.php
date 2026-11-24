@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LaporanMasalahController;
+use App\Http\Controllers\TeknisiController;
 
 // Halaman awal
 Route::get('/', function () {
@@ -86,3 +87,15 @@ Route::middleware(['auth', 'role:user'])
         Route::post('/laporan/simpan', [LaporanMasalahController::class, 'store'])
             ->name('laporan.store');
     });
+
+// ROUTE TEKNISI - MYTHA
+
+// Memilih teknisi untuk laporan
+Route::get('/teknisi/pilih', [TeknisiController::class, 'pilih'])
+    ->name('teknisi.pilih');
+
+Route::post('/teknisi/pilih', [TeknisiController::class, 'simpanPilihan'])
+    ->name('teknisi.pilih.store');
+
+// CRUD Teknisi
+Route::resource('teknisi', TeknisiController::class);

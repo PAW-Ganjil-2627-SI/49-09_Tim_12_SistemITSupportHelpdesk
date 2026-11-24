@@ -1259,3 +1259,218 @@ body.dashboard-body {
     }
 }
 
+
+/* ========================================
+   CSS MODUL TEKNISI - MYTHA
+   Diisolasi agar tidak mengganggu CSS Meli
+======================================== */
+
+.teknisi-module {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F8FAFC;
+    color: #1E293B;
+}
+
+.teknisi-module *,
+.teknisi-module *::before,
+.teknisi-module *::after {
+    box-sizing: border-box;
+}
+
+.teknisi-module header {
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+.teknisi-module header h2 {
+    margin: 0;
+}
+
+.teknisi-module main {
+    margin: 30px;
+}
+
+.teknisi-module .judul-halaman {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.teknisi-module .judul-halaman h1 {
+    color: #2563EB;
+    margin-bottom: 5px;
+}
+
+.teknisi-module .judul-halaman p {
+    margin-top: 0;
+}
+
+.teknisi-module .card {
+    background-color: #FFFFFF;
+    width: 450px;
+    max-width: 100%;
+    margin: 0 auto 40px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.teknisi-module .card h2 {
+    color: #1E3A5F;
+    margin-top: 0;
+}
+
+.teknisi-module label {
+    font-weight: normal;
+}
+
+.teknisi-module input,
+.teknisi-module select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+}
+
+.teknisi-module button {
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 10px 20px;
+}
+
+.teknisi-module .card button {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.teknisi-module .card button:hover {
+    background-color: #1E3A5F;
+}
+
+.teknisi-module .success {
+    background-color: #DCFCE7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.teknisi-module .table-card {
+    width: 90%;
+    margin: auto;
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.teknisi-module .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.teknisi-module .table-header h2 {
+    color: #2563EB;
+    margin: 0;
+}
+
+.teknisi-module .tambah,
+.teknisi-module .edit,
+.teknisi-module .hapus {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+.teknisi-module .tambah {
+    background-color: #2563EB;
+    color: #FFFFFF;
+}
+
+.teknisi-module .tambah:hover {
+    background-color: #1E3A5F;
+}
+
+.teknisi-module table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.teknisi-module th {
+    background-color: #DBEAFE;
+    text-align: left;
+    padding: 12px;
+}
+
+.teknisi-module td {
+    padding: 12px;
+    border-bottom: 1px solid #D1D5DB;
+}
+
+.teknisi-module .data-kosong {
+    text-align: center;
+}
+
+.teknisi-module .edit {
+    background-color: #F59E0B;
+    color: #FFFFFF;
+    margin-right: 5px;
+}
+
+.teknisi-module .hapus {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+.teknisi-module .edit:hover {
+    background-color: #D97706;
+}
+
+.teknisi-module .hapus:hover {
+    background-color: #B91C1C;
+}
+
+.teknisi-module .info-box {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    background-color: #F1F5F9;
+    color: #1E293B;
+}
+
+.teknisi-module .phone-input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+}
+
+.teknisi-module .phone-input span {
+    padding: 9px 12px;
+    background-color: #F1F5F9;
+    border-right: 1px solid #D1D5DB;
+    white-space: nowrap;
+}
+
+.teknisi-module .phone-input input {
+    flex: 1;
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 0;
+}
+
+.teknisi-module .phone-input input:focus {
+    outline: none;
+}

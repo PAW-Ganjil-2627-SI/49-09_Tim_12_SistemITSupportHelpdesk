@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('laporan_masalah', function (Blueprint $table) {
-            // Kolom sudah tersedia di database.
-            // Tidak perlu menambahkan kolom kembali.
+            $table->unsignedBigInteger('teknisi_id')->nullable();
+            $table->string('kontak_user')->nullable();
         });
     }
 
@@ -22,7 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Tidak menghapus kolom karena kolom sudah ada
-        // sebelum migration ini dijalankan.
+        Schema::table('laporan_masalah', function (Blueprint $table) {
+            $table->dropColumn(['teknisi_id', 'kontak_user']);
+        });
     }
 };
