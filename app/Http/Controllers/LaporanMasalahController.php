@@ -6,26 +6,63 @@ use App\Models\LaporanMasalah;
 use App\Models\KategoriMasalah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class LaporanMasalahController extends Controller
 {
+    // Daftar kategori masalah yang digunakan sistem
+    private function daftarKategori()
+    {
+        return KategoriMasalah::whereIn('nama_kategori', [
+            'Hardware',
+            'Network',
+            'Software'
+        ])
+        ->orderByRaw("FIELD(nama_kategori, 'Hardware', 'Network', 'Software')")
+        ->get();
+    }
+
+    // Menampilkan seluruh laporan untuk admin
     public function index(Request $request)
     {
         $totalLaporan = LaporanMasalah::count();
-        $menunggu = LaporanMasalah::where('status', 'Menunggu')->count();
-        $diproses = LaporanMasalah::where('status', 'Sedang Diproses')->count();
-        $selesai = LaporanMasalah::where('status', 'Selesai')->count();
 
-        $query = LaporanMasalah::with(['user', 'kategori'])->latest();
+        $onProgress = LaporanMasalah::where(
+            'status',
+            'On Progress'
+        )->count();
 
+        $selesai = LaporanMasalah::where(
+            'status',
+            'Selesai'
+        )->count();
+
+        $query = LaporanMasalah::with([
+            'user',
+            'kategori',
+            'teknisi'
+        ])->latest();
+
+        // Pencarian laporan
         if ($request->filled('search')) {
-            $query->whereHas('user', function ($q) use ($request) {
-                $q->where('name', 'like', '%' . $request->search . '%');
-            })->orWhereHas('kategori', function ($q) use ($request) {
-                $q->where('nama_kategori', 'like', '%' . $request->search . '%');
-            })->orWhere('judul', 'like', '%' . $request->search . '%');
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('user', function ($user) use ($search) {
+                    $user->where('name', 'like', "%{$search}%");
+                })
+                ->orWhereHas('kategori', function ($kategori) use ($search) {
+                    $kategori->where(
+                        'nama_kategori',
+                        'like',
+                        "%{$search}%"
+                    );
+                })
+                ->orWhere('judul', 'like', "%{$search}%");
+            });
         }
 
+        // Filter berdasarkan status
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
@@ -33,75 +70,143 @@ class LaporanMasalahController extends Controller
         $laporan = $query->paginate(10)->withQueryString();
 
         return view('admin.laporan.index', compact(
-            'laporan', 'totalLaporan', 'menunggu', 'diproses', 'selesai'
+            'laporan',
+            'totalLaporan',
+            'onProgress',
+            'selesai'
         ));
     }
 
+    // Menampilkan formulir laporan untuk user
     public function create()
     {
-        $kategori = KategoriMasalah::all();
+        $kategori = $this->daftarKategori();
+
         return view('user.laporan.create', compact('kategori'));
     }
 
+    // Menyimpan laporan baru
     public function store(Request $request)
     {
         $request->validate([
-            'kategori_masalah_id' => 'required|exists:kategori_masalah,id',
+            'kategori_masalah_id' => [
+                'required',
+                Rule::exists('kategori_masalah', 'id')
+                    ->whereIn('nama_kategori', [
+                        'Hardware',
+                        'Network',
+                        'Software'
+                    ]),
+            ],
+
+            'prioritas' => [
+                'required',
+                Rule::in(['6 Jam', '24 Jam', '48 Jam']),
+            ],
+
             'deskripsi' => 'required|string|min:10',
             'kontak_user' => 'required|string|max:255',
         ]);
 
-        $kategori = KategoriMasalah::findOrFail($request->kategori_masalah_id);
+        // Memastikan kategori yang dipilih termasuk kategori resmi
+        $kategori = KategoriMasalah::whereIn('nama_kategori', [
+            'Hardware',
+            'Network',
+            'Software'
+        ])->findOrFail($request->kategori_masalah_id);
 
+        // Membuat laporan baru dengan prioritas pilihan user
         $laporan = LaporanMasalah::create([
             'user_id' => Auth::id(),
-            'kategori_masalah_id' => $request->kategori_masalah_id,
+            'kategori_masalah_id' => $kategori->id,
+            'prioritas' => $request->prioritas,
             'judul' => 'Laporan: ' . $kategori->nama_kategori,
             'deskripsi' => $request->deskripsi,
             'kontak_user' => $request->kontak_user,
-            'status' => 'Menunggu',
+            'status' => 'On Progress',
         ]);
 
-        return redirect()->route('user.teknisi.pilih', ['laporan_id' => $laporan->id]);
+        // Setelah laporan dibuat, user diarahkan untuk memilih teknisi
+        return redirect()->route(
+            'user.teknisi.pilih',
+            ['laporan_id' => $laporan->id]
+        );
     }
 
+    // Menampilkan halaman detail/edit laporan untuk admin
     public function edit($id)
     {
-        $laporan = LaporanMasalah::with(['user', 'kategori'])->findOrFail($id);
-        $kategori = KategoriMasalah::all();
-        return view('admin.laporan.edit', compact('laporan', 'kategori'));
+        $laporan = LaporanMasalah::with([
+            'user',
+            'kategori',
+            'teknisi'
+        ])->findOrFail($id);
+
+        $kategori = $this->daftarKategori();
+
+        return view('admin.laporan.edit', compact(
+            'laporan',
+            'kategori'
+        ));
     }
 
+    // Memperbarui informasi laporan oleh admin
     public function update(Request $request, $id)
     {
         $request->validate([
-            'kategori_masalah_id' => 'required|exists:kategori_masalah,id',
+            'kategori_masalah_id' => [
+                'required',
+                Rule::exists('kategori_masalah', 'id')
+                    ->whereIn('nama_kategori', [
+                        'Hardware',
+                        'Network',
+                        'Software'
+                    ]),
+            ],
             'judul' => 'required|string|max:255',
             'deskripsi' => 'required|string',
-            'status' => 'required|in:Menunggu,Sedang Diproses,Selesai',
+            'status' => 'required|in:On Progress,Selesai',
         ]);
 
-        LaporanMasalah::findOrFail($id)->update($request->only(
-            'kategori_masalah_id', 'judul', 'deskripsi', 'status'
+        $laporan = LaporanMasalah::findOrFail($id);
+
+        $laporan->update($request->only(
+            'kategori_masalah_id',
+            'judul',
+            'deskripsi',
+            'status'
         ));
 
-        return redirect()->route('admin.laporan.index')->with('success', 'Laporan berhasil diperbarui.');
+        return redirect()
+            ->route('admin.laporan.index')
+            ->with('success', 'Laporan berhasil diperbarui.');
     }
 
+    // Menghapus laporan
     public function destroy($id)
     {
         LaporanMasalah::findOrFail($id)->delete();
-        return redirect()->route('admin.laporan.index')->with('success', 'Laporan berhasil dihapus.');
+
+        return redirect()
+            ->route('admin.laporan.index')
+            ->with('success', 'Laporan berhasil dihapus.');
     }
 
+    // Mengubah status laporan oleh admin
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
-            'status' => 'required|in:Menunggu,Sedang Diproses,Selesai',
+            'status' => 'required|in:On Progress,Selesai',
         ]);
 
-        LaporanMasalah::findOrFail($id)->update(['status' => $request->status]);
+        $laporan = LaporanMasalah::findOrFail($id);
 
-        return redirect()->route('admin.laporan.index')->with('success', 'Status laporan berhasil diperbarui.');
+        $laporan->update([
+            'status' => $request->status
+        ]);
+
+        return redirect()
+            ->route('admin.laporan.index')
+            ->with('success', 'Status laporan berhasil diperbarui.');
     }
 }

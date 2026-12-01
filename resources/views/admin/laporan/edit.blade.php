@@ -1,38 +1,131 @@
 @extends('layouts.app')
-@section('title', 'Edit Laporan')
+@section('title', 'Detail Laporan')
 
 @section('content')
-<div class="form-container">
-    <a href="{{ route('admin.laporan.index') }}" class="back">← Kembali ke daftar laporan</a>
-    <h2>Edit Laporan Masalah</h2>
 
-    <form action="{{ route('admin.laporan.update', $laporan->id) }}" method="POST" class="data-form">
-        @csrf @method('PUT')
+<div class="report-detail-wrapper">
 
-        <label>Pelapor</label>
-        <input type="text" value="{{ $laporan->user?->name }}" disabled>
+    {{-- Header halaman --}}
+    <div class="report-detail-header">
+        <div>
+            <a href="{{ route('admin.laporan.index') }}" class="back">
+                ← Kembali ke daftar laporan
+            </a>
 
-        <label for="kategori_masalah_id">Kategori</label>
-        <select name="kategori_masalah_id" id="kategori_masalah_id" required>
-            @foreach($kategori as $k)
-                <option value="{{ $k->id }}" {{ $laporan->kategori_masalah_id == $k->id ? 'selected' : '' }}>{{ $k->nama_kategori }}</option>
-            @endforeach
-        </select>
+            <h2>Detail Laporan Masalah</h2>
+            <p>Informasi lengkap mengenai laporan kendala IT yang disampaikan pengguna.</p>
+        </div>
 
-        <label for="judul">Judul</label>
-        <input type="text" name="judul" id="judul" value="{{ old('judul', $laporan->judul) }}" required>
+        <div class="report-detail-number">
+            <span>ID Laporan</span>
+            <strong>#{{ $laporan->id }}</strong>
+        </div>
+    </div>
 
-        <label for="deskripsi">Deskripsi</label>
-        <textarea name="deskripsi" id="deskripsi" rows="5" required>{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
+    {{-- Informasi utama laporan --}}
+    <div class="report-detail-card">
 
-        <label for="status">Status</label>
-        <select name="status" id="status" required>
-            @foreach(['Menunggu', 'Sedang Diproses', 'Selesai'] as $s)
-                <option value="{{ $s }}" {{ old('status', $laporan->status) === $s ? 'selected' : '' }}>{{ $s }}</option>
-            @endforeach
-        </select>
+        <div class="report-detail-card-header">
+            <h3>Informasi Laporan</h3>
 
-        <button type="submit" class="btn">Simpan Perubahan</button>
-    </form>
+            <span class="status-badge {{ $laporan->status === 'Selesai' ? 'status-selesai' : 'status-on-progress' }}">
+                {{ $laporan->status }}
+            </span>
+        </div>
+
+        <div class="report-detail-grid">
+
+            <div class="report-detail-item">
+                <span class="report-detail-label">Nama Pelapor</span>
+                <span class="report-detail-value">
+                    {{ $laporan->user?->name ?? '-' }}
+                </span>
+            </div>
+
+            <div class="report-detail-item">
+                <span class="report-detail-label">Tanggal Laporan</span>
+                <span class="report-detail-value">
+                    {{ $laporan->created_at?->format('d F Y, H:i') ?? '-' }}
+                </span>
+            </div>
+
+            <div class="report-detail-item">
+                <span class="report-detail-label">Kategori Masalah</span>
+                <span class="report-detail-value">
+                    {{ $laporan->kategori?->nama_kategori ?? '-' }}
+                </span>
+            </div>
+
+            <div class="report-detail-item">
+                <span class="report-detail-label">Kontak User</span>
+                <span class="report-detail-value">
+                    {{ $laporan->kontak_user ?? '-' }}
+                </span>
+            </div>
+
+        </div>
+
+        <div class="report-description-section">
+            <span class="report-detail-label">Judul Laporan</span>
+            <p class="report-detail-value">
+                {{ $laporan->judul ?? '-' }}
+            </p>
+
+            <span class="report-detail-label">Deskripsi Masalah</span>
+            <div class="report-description-box">
+                {{ $laporan->deskripsi ?? '-' }}
+            </div>
+        </div>
+
+    </div>
+
+    {{-- Informasi teknisi --}}
+    <div class="report-detail-card">
+
+        <div class="report-detail-card-header">
+            <h3>Informasi Teknisi</h3>
+        </div>
+
+        @if($laporan->teknisi)
+            <div class="report-detail-grid">
+
+                <div class="report-detail-item">
+                    <span class="report-detail-label">Nama Teknisi</span>
+                    <span class="report-detail-value">
+                        {{ $laporan->teknisi->nama_teknisi }}
+                    </span>
+                </div>
+
+                <div class="report-detail-item">
+                    <span class="report-detail-label">Keahlian</span>
+                    <span class="report-detail-value">
+                        {{ $laporan->teknisi->keahlian }}
+                    </span>
+                </div>
+
+                <div class="report-detail-item">
+                    <span class="report-detail-label">Kontak Teknisi</span>
+                    <span class="report-detail-value">
+                        {{ $laporan->teknisi->kontak_internal ?? '-' }}
+                    </span>
+                </div>
+
+                <div class="report-detail-item">
+                    <span class="report-detail-label">Ketersediaan Teknisi</span>
+                    <span class="report-detail-value">
+                        {{ $laporan->teknisi->ketersediaan }} Jam
+                    </span>
+                </div>
+
+            </div>
+        @else
+            <div class="report-description-box">
+                Belum ada teknisi yang dipilih untuk menangani laporan ini.
+            </div>
+        @endif
+
+    </div>
+
 </div>
+
 @endsection
