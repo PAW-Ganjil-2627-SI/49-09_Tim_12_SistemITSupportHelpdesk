@@ -7,8 +7,24 @@
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
 <body class="auth-body">
+
     <div class="auth-wrapper">
-        @yield('content')
+
+        {{-- Bagian kiri: gambar ilustrasi --}}
+        <div class="auth-image-panel">
+            <img
+                src="{{ asset('images/technical-support.jpg') }}"
+                alt="IT Support Helpdesk"
+                class="auth-side-image"
+            >
+        </div>
+
+        {{-- Bagian kanan: form Login atau Daftar --}}
+        <div class="auth-form-panel">
+            @yield('content')
+        </div>
+
     </div>
+
 </body>
 </html>
