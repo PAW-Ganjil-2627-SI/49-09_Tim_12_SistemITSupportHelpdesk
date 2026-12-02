@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\KategoriMasalah;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -28,9 +29,6 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $this->call([
-            KategoriMasalahSeeder::class,
-            TeknisiSeeder::class,
-        ]);
+        $this->call(KategoriMasalahSeeder::class);
     }
 }

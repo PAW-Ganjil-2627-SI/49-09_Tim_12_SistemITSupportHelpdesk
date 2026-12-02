@@ -19,32 +19,19 @@ class AuthController extends Controller
         $request->validate([
             'email' => 'required|email',
             'password' => 'required',
-        ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'password.required' => 'Password wajib diisi.',
         ]);
 
-        if (Auth::attempt(
-            $request->only('email', 'password'),
-            $request->boolean('remember')
-        )) {
+        if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            // Admin langsung masuk ke halaman Detail Laporan
             if (Auth::user()->role === 'admin') {
-                return redirect()->route('admin.laporan.index');
+                return redirect()->route('admin.dashboard');
             }
 
-            // User langsung masuk ke halaman Laporkan Masalah
-            return redirect()->route('user.laporan.create');
+            return redirect()->route('user.dashboard');
         }
 
-        return back()
-            ->withErrors([
-                'email' => 'Email atau password salah.'
-            ])
-            ->onlyInput('email');
+        return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
     }
 
     public function showRegister()
@@ -57,21 +44,7 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users',
-            'password' => [
-                'required',
-                'min:8',
-                'confirmed',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).+$/',
-            ],
-        ], [
-            'name.required' => 'Nama lengkap wajib diisi.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email sudah terdaftar.',
-            'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal harus 8 karakter.',
-            'password.confirmed' => 'Konfirmasi password tidak cocok.',
-            'password.regex' => 'Password harus mengandung huruf besar, huruf kecil, angka, dan simbol.',
+            'password' => 'required|min:6|confirmed',
         ]);
 
         $user = User::create([
@@ -83,17 +56,14 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        // User yang baru mendaftar langsung ke halaman laporan
-        return redirect()->route('user.laporan.create');
+        return redirect()->route('user.dashboard');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
-
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
         return redirect()->route('login');
     }
 }

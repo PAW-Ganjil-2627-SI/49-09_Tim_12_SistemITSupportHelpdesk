@@ -1,106 +1,34 @@
 @extends('layouts.app')
-@section('title', 'Tambah Panduan')
+@section('title', 'Tambah Artikel')
 
 @section('content')
+<div class="form-container">
+    <a href="{{ route('admin.dashboard') }}" class="back">← Kembali ke daftar</a>
+    <h2>Form Tambah Artikel Knowledge Base</h2>
 
-<div class="guide-form-page">
+    <form action="{{ route('admin.artikel.store') }}" method="POST" class="data-form">
+        @csrf
+        <label for="kategori">Kategori</label>
+        <select name="kategori" id="kategori" required>
+            @foreach(['NETWORK', 'HARDWARE', 'SOFTWARE', 'ACCOUNT'] as $k)
+                <option value="{{ $k }}" {{ old('kategori') === $k ? 'selected' : '' }}>{{ $k }}</option>
+            @endforeach
+        </select>
+        @error('kategori') <p class="form-error">{{ $message }}</p> @enderror
 
-    <div class="guide-form-header">
-        <a href="{{ route('admin.artikel.index') }}" class="back">
-            ← Kembali ke Daftar Panduan
-        </a>
+        <label for="judul">Judul</label>
+        <input type="text" name="judul" id="judul" value="{{ old('judul') }}" required>
+        @error('judul') <p class="form-error">{{ $message }}</p> @enderror
 
-        <h2>Tambah Panduan IT Support</h2>
-        <p>Tambahkan panduan troubleshooting agar pengguna dapat mengatasi kendala IT secara mandiri.</p>
-    </div>
+        <label for="deskripsi">Deskripsi</label>
+        <textarea name="deskripsi" id="deskripsi" rows="3" required>{{ old('deskripsi') }}</textarea>
+        @error('deskripsi') <p class="form-error">{{ $message }}</p> @enderror
 
-    <section class="panel guide-form-card">
+        <label for="langkah">Langkah Penyelesaian</label>
+        <textarea name="langkah" id="langkah" rows="6" required>{{ old('langkah') }}</textarea>
+        @error('langkah') <p class="form-error">{{ $message }}</p> @enderror
 
-        <form action="{{ route('admin.artikel.store') }}" method="POST" class="data-form">
-            @csrf
-
-            <div class="form-group">
-                <label for="kategori">Kategori Panduan</label>
-
-                <select name="kategori" id="kategori" required>
-                    <option value="">Pilih kategori</option>
-
-                    @foreach(['HARDWARE', 'NETWORK', 'SOFTWARE'] as $k)
-                        <option value="{{ $k }}" {{ old('kategori') === $k ? 'selected' : '' }}>
-                            {{ $k }}
-                        </option>
-                    @endforeach
-                </select>
-
-                @error('kategori')
-                    <p class="form-error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="judul">Judul Panduan</label>
-
-                <input
-                    type="text"
-                    name="judul"
-                    id="judul"
-                    value="{{ old('judul') }}"
-                    placeholder="Contoh: Cara Mengatasi WiFi Tidak Terhubung"
-                    maxlength="255"
-                    required
-                >
-
-                @error('judul')
-                    <p class="form-error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="deskripsi">Deskripsi Panduan</label>
-
-                <textarea
-                    name="deskripsi"
-                    id="deskripsi"
-                    rows="3"
-                    placeholder="Tuliskan penjelasan singkat mengenai masalah dan tujuan panduan ini..."
-                    required
-                >{{ old('deskripsi') }}</textarea>
-
-                @error('deskripsi')
-                    <p class="form-error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="form-group">
-                <label for="langkah">Langkah Penyelesaian</label>
-
-                <textarea
-                    name="langkah"
-                    id="langkah"
-                    rows="8"
-                    placeholder="Tuliskan langkah penyelesaian secara berurutan..."
-                    required
-                >{{ old('langkah') }}</textarea>
-
-                @error('langkah')
-                    <p class="form-error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="guide-form-actions">
-                <a href="{{ route('admin.artikel.index') }}" class="btn btn-secondary">
-                    Batal
-                </a>
-
-                <button type="submit" class="btn">
-                    Simpan Panduan
-                </button>
-            </div>
-
-        </form>
-
-    </section>
-
+        <button type="submit" class="btn">Simpan Artikel</button>
+    </form>
 </div>
-
 @endsection

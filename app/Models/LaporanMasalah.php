@@ -12,7 +12,6 @@ class LaporanMasalah extends Model
     protected $fillable = [
         'user_id',
         'kategori_masalah_id',
-        'prioritas',
         'judul',
         'deskripsi',
         'status',
