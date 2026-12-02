@@ -1276,9 +1276,9 @@ a:focus-visible {
 .report-guidance {
     width: 100%;
     box-sizing: border-box;
-    background: #f0f6fc;
-    border: 1px solid #d5e4f3;
-    border-left: 4px solid var(--primary);
+    background: #fff1f5;
+    border: 1px solid #f5c2d4;
+    border-left: 4px solid #be185d;
     border-radius: 9px;
     padding: 18px 22px;
     margin-bottom: 28px;
@@ -1286,7 +1286,7 @@ a:focus-visible {
 }
 
 .guidance-heading {
-    color: var(--primary);
+    color: #9d174d;
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 9px;
