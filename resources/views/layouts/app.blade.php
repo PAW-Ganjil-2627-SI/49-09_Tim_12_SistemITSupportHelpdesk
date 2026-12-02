@@ -66,8 +66,6 @@
                 <!-- MENU NAVIGASI -->
                 <nav class="sidebar-menu">
 
-                    <p class="menu-label">MENU UTAMA</p>
-
                     @foreach ($menu as $item)
 
                         @php
