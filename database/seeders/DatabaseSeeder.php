@@ -29,6 +29,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        $this->call(KategoriMasalahSeeder::class);
+        $this->call([
+            KategoriMasalahSeeder::class,
+            TeknisiSeeder::class,
+        ]);
     }
 }
