@@ -33,7 +33,7 @@
                 <select name="kategori" id="kategori" required>
                     <option value="">Pilih kategori panduan</option>
 
-                    @foreach (['HARDWARE', 'NETWORK', 'SOFTWARE', 'ACCOUNT'] as $kategori)
+                    @foreach (['HARDWARE', 'NETWORK', 'SOFTWARE'] as $kategori)
                         <option value="{{ $kategori }}"
                             @selected(old('kategori', $artikel->kategori) === $kategori)>
                             {{ ucfirst(strtolower($kategori)) }}
