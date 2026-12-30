@@ -3,70 +3,98 @@
 
 @section('content')
 
-<div class="form-container">
-    <h2>Pilih Teknisi untuk Laporan Anda</h2>
+<link rel="stylesheet" href="{{ asset('css/teknisi.css') }}">
 
-    <p style="color:#64748b; margin-bottom:20px;">
-        Kategori: <strong>{{ $kategori }}</strong>
-        &mdash;
-        Prioritas Penanganan: <strong>{{ $target }} Jam</strong>
-    </p>
+<div class="technician-page technician-choice-page">
 
-    @if($teknisis->count() > 0)
-        <form action="{{ route('user.teknisi.pilih.store') }}" method="POST" class="data-form">
-            @csrf
+    {{-- Header dan Breadcrumb --}}
+    <div class="technician-header">
+        <nav class="technician-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ route('user.laporan.create') }}">Laporkan Masalah</a>
+            <span aria-hidden="true">&gt;</span>
+            <span aria-current="page">Pilih Teknisi</span>
+        </nav>
 
-            <input type="hidden" name="laporan_id" value="{{ $laporan->id }}">
+        <h2>Pilih Teknisi</h2>
+        <p>Pilih teknisi yang sesuai dengan kebutuhan laporanmu.</p>
+    </div>
 
-            <div class="teknisi-list">
-                @foreach($teknisis as $t)
-                    <label class="teknisi-option">
-                        <input
-                            type="radio"
-                            name="teknisi_id"
-                            value="{{ $t->id }}"
-                            required
-                        >
+    <section class="technician-choice-panel">
 
-                        <div class="teknisi-card">
-                            <div class="teknisi-avatar">
-                                <i class="fa-solid fa-user-gear"></i>
-                            </div>
-
-                            <div>
-                                <strong>{{ $t->nama_teknisi }}</strong>
-
-                                <span class="badge badge-keahlian">
-                                    {{ $t->keahlian === 'DB' ? 'Software/DB' : $t->keahlian }}
-                                </span>
-
-                                <p style="font-size:13px;color:#64748b;">
-                                    Ketersediaan: {{ $t->ketersediaan }} Jam
-                                </p>
-                            </div>
-                        </div>
-                    </label>
-                @endforeach
+        {{-- Informasi Laporan --}}
+        <div class="technician-report-info">
+            <div>
+                <p>Kategori Masalah</p>
+                <strong>{{ $kategori }}</strong>
             </div>
 
-            <button type="submit" class="btn" style="margin-top:20px;">
-                Konfirmasi Pilihan Teknisi
-            </button>
-        </form>
-    @else
-        <div class="empty-state">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-
-            <p>
-                Tidak ada teknisi {{ $kategori }}
-                yang tersedia untuk prioritas {{ $target }} jam.
-            </p>
-
-            <a href="{{ route('user.laporan.create') }}" class="btn btn-secondary">
-                Kembali
-            </a>
+            <div>
+                <p>Prioritas Penanganan</p>
+                <strong>{{ $target }} Jam</strong>
+            </div>
         </div>
-    @endif
+
+        @if ($teknisis->isNotEmpty())
+            <div class="technician-choice-header">
+                <h3>Teknisi Tersedia</h3>
+                <p>{{ $teknisis->count() }} teknisi sesuai dengan kebutuhan laporanmu</p>
+            </div>
+
+            {{-- Form Pilih Teknisi --}}
+            <form action="{{ route('user.teknisi.pilih.store') }}" method="POST">
+                @csrf
+
+                <input type="hidden" name="laporan_id" value="{{ $laporan->id }}">
+
+                <div class="technician-choice-list">
+                    @foreach ($teknisis as $teknisi)
+                        <label class="technician-choice-option">
+
+                            <input type="radio"
+                                   name="teknisi_id"
+                                   value="{{ $teknisi->id }}"
+                                   @checked(old('teknisi_id') == $teknisi->id)
+                                   required>
+
+                            <div class="technician-choice-detail">
+                                <strong>{{ $teknisi->nama_teknisi }}</strong>
+                                <p>Ketersediaan: {{ $teknisi->ketersediaan }} Jam</p>
+                            </div>
+
+                            <span class="technician-skill skill-{{ strtolower($teknisi->keahlian) }}">
+                                {{ $teknisi->keahlian === 'DB' ? 'Software / DB' : $teknisi->keahlian }}
+                            </span>
+
+                        </label>
+                    @endforeach
+                </div>
+
+                @error('teknisi_id')
+                    <p class="technician-choice-error">{{ $message }}</p>
+                @enderror
+
+                <div class="technician-choice-actions">
+                    <button type="submit" class="btn">Konfirmasi Pilihan</button>
+                </div>
+            </form>
+
+        @else
+            {{-- Jika Tidak Ada Teknisi --}}
+            <div class="technician-choice-empty">
+                <h3>Teknisi Belum Tersedia</h3>
+
+                <p>
+                    Tidak ada teknisi {{ $kategori }}
+                    yang tersedia untuk prioritas {{ $target }} jam.
+                </p>
+
+                <a href="{{ route('user.laporan.create') }}" class="btn">
+                    Kembali
+                </a>
+            </div>
+        @endif
+
+    </section>
 </div>
 
 @endsection

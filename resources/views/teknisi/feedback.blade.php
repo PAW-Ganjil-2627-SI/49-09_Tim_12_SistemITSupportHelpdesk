@@ -3,54 +3,64 @@
 
 @section('content')
 
-<div class="feedback-wrapper">
-    <div class="feedback-icon-wrap">
-        <i class="fa-solid fa-circle-check"></i>
-    </div>
+<link rel="stylesheet" href="{{ asset('css/teknisi.css') }}">
 
-    <h2>Permintaan Berhasil Dikirim!</h2>
+<div class="technician-feedback-page">
+    <section class="technician-feedback-card">
 
-    <p class="feedback-subtitle">
-        Teknisi telah dipilih dan akan segera menghubungi Anda.
-    </p>
+        {{-- Status Keberhasilan --}}
+        <div class="technician-feedback-header">
+            <div class="technician-feedback-icon" aria-hidden="true">
+                &#10003;
+            </div>
 
-    <div class="feedback-card">
-        <div class="feedback-row">
-            <span>Kategori Masalah</span>
-            <strong>{{ $kategori }}</strong>
+            <div>
+                <h2>Permintaan Berhasil Dikirim!</h2>
+                <p>Teknisi telah dipilih dan akan segera menghubungimu.</p>
+            </div>
         </div>
 
-        <div class="feedback-row">
-            <span>Prioritas Penanganan</span>
-            <strong>{{ $target }} Jam</strong>
+        {{-- Ringkasan Permintaan --}}
+        <div class="technician-feedback-summary">
+            <h3>Ringkasan Permintaan</h3>
+
+            <div class="technician-feedback-row">
+                <span>Kategori Masalah</span>
+                <strong>{{ $kategori }}</strong>
+            </div>
+
+            <div class="technician-feedback-row">
+                <span>Prioritas Penanganan</span>
+                <strong>{{ $target }} Jam</strong>
+            </div>
+
+            <div class="technician-feedback-row">
+                <span>Nama Teknisi</span>
+                <strong>{{ $teknisi->nama_teknisi }}</strong>
+            </div>
+
+            <div class="technician-feedback-row">
+                <span>Keahlian</span>
+                <strong>{{ $teknisi->keahlian === 'DB' ? 'Software / DB' : $teknisi->keahlian }}</strong>
+            </div>
+
+            <div class="technician-feedback-row">
+                <span>Kontak Teknisi</span>
+                <strong>{{ $teknisi->kontak_internal }}</strong>
+            </div>
+
+            <div class="technician-feedback-row">
+                <span>Kontak Anda</span>
+                <strong>{{ $kontak_user }}</strong>
+            </div>
         </div>
 
-        <div class="feedback-row">
-            <span>Nama Teknisi</span>
-            <strong>{{ $teknisi->nama_teknisi }}</strong>
+        {{-- Tombol Selesai --}}
+        <div class="technician-feedback-actions">
+            <a href="{{ route('user.dashboard') }}" class="btn">Selesai</a>
         </div>
 
-        <div class="feedback-row">
-            <span>Keahlian</span>
-            <strong>
-                {{ $teknisi->keahlian === 'DB' ? 'Software / DB' : $teknisi->keahlian }}
-            </strong>
-        </div>
-
-        <div class="feedback-row">
-            <span>Kontak Teknisi</span>
-            <strong>{{ $teknisi->kontak_internal }}</strong>
-        </div>
-
-        <div class="feedback-row">
-            <span>Kontak Anda</span>
-            <strong>{{ $kontak_user }}</strong>
-        </div>
-    </div>
-
-    <a href="{{ route('user.dashboard') }}" class="btn" style="margin-top:20px;">
-        Kembali ke Dashboard
-    </a>
+    </section>
 </div>
 
 @endsection

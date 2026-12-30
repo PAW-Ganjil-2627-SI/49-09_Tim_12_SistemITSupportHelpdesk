@@ -1,0 +1,686 @@
+/* 1. Pengaturan umum */
+
+.technician-page,
+.technician-form-page,
+.technician-feedback-page {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1e293b;
+}
+
+.technician-form-page,
+.technician-choice-page {
+    max-width: 960px;
+    width: 100%;
+    margin: 0;
+}
+
+.technician-feedback-page {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.technician-page .technician-header {
+    margin-bottom: 20px;
+}
+
+.technician-form-page .technician-form-header,
+.technician-choice-page .technician-header {
+    margin-bottom: 24px;
+    display: block;
+}
+
+.technician-page .technician-header h2,
+.technician-form-page .technician-form-header h2 {
+    margin: 0 0 6px;
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    text-transform: none;
+}
+
+.technician-page .technician-header p,
+.technician-form-page .technician-form-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 2. Breadcrumb */
+
+.technician-form-page .technician-breadcrumb,
+.technician-choice-page .technician-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-form-page .technician-breadcrumb a,
+.technician-choice-page .technician-breadcrumb a {
+    color: #64748b;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.technician-form-page .technician-breadcrumb a:hover,
+.technician-choice-page .technician-breadcrumb a:hover {
+    color: #1d385c;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.technician-form-page .technician-breadcrumb span,
+.technician-choice-page .technician-breadcrumb span {
+    color: #64748b;
+}
+
+.technician-form-page .technician-breadcrumb [aria-current="page"],
+.technician-choice-page .technician-breadcrumb [aria-current="page"] {
+    color: #1d385c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* 3. Data teknisi (Admin) */
+
+.technician-page .technician-panel {
+    margin-top: 0;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.technician-page .technician-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.technician-page .technician-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background: #1d385c;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.technician-page .technician-add-btn:hover {
+    background: #142b49;
+    color: #ffffff;
+}
+
+.technician-page .table-responsive {
+    overflow-x: auto;
+}
+
+.technician-page table {
+    width: 100%;
+}
+
+.technician-page table th,
+.technician-page table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: middle;
+    text-align: center;
+}
+
+.technician-page table th {
+    background: #eef2f7;
+    color: #334155;
+    font-weight: 600;
+}
+
+.technician-page table th:first-child,
+.technician-page table td:first-child {
+    width: 48px;
+}
+
+.technician-page .technician-name {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Badge keahlian dan ketersediaan */
+
+.technician-page .technician-skill,
+.technician-page .technician-availability {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.technician-page .technician-availability {
+    background: #eef2f7;
+    color: #334155;
+}
+
+.technician-page .skill-hardware {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.technician-page .skill-network {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.technician-page .skill-db,
+.technician-page .skill-software {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.technician-page .availability-6 {
+    background: #ecfccb;
+    color: #3f6212;
+}
+
+.technician-page .availability-24 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.technician-page .availability-48 {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.technician-page .technician-panel .technician-skill,
+.technician-page .technician-panel .technician-availability {
+    box-sizing: border-box;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.technician-page .technician-panel .technician-skill {
+    width: 100px;
+}
+
+.technician-page .technician-panel .technician-availability {
+    width: 60px;
+}
+
+/* Tombol aksi tabel */
+
+.technician-page .technician-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.technician-page .technician-actions form {
+    margin: 0;
+}
+
+.technician-page .technician-edit-btn,
+.technician-page .technician-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 76px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.technician-page .technician-edit-btn {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.technician-page .technician-edit-btn:hover {
+    background: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.technician-page .technician-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.technician-page .technician-delete-btn:hover {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+.technician-page button,
+.technician-page .btn {
+    font-family: inherit;
+}
+
+.technician-page .empty {
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* 4. Card dan tombol form */
+
+.technician-form-page .technician-form-card,
+.technician-choice-panel,
+.technician-feedback-card {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(29, 56, 92, 0.04);
+}
+
+.technician-form-page .technician-form-actions,
+.technician-choice-actions,
+.technician-feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 18px;
+}
+
+.technician-form-page .technician-form-actions {
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    grid-column: 1 / -1;
+}
+
+.technician-choice-actions {
+    margin-top: 20px;
+}
+
+.technician-feedback-actions {
+    margin-top: 16px;
+}
+
+.technician-form-page .technician-form-actions .btn,
+.technician-choice-page .btn,
+.technician-feedback-page .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1d385c;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.technician-form-page .technician-form-actions .btn,
+.technician-feedback-page .btn {
+    box-sizing: border-box;
+    height: 40px;
+}
+
+.technician-form-page .technician-form-actions .btn {
+    min-width: 90px;
+}
+
+.technician-feedback-page .btn {
+    min-width: 100px;
+}
+
+.technician-form-page .technician-form-actions .btn:hover,
+.technician-choice-page .btn:hover,
+.technician-feedback-page .btn:hover {
+    background: #142b49;
+}
+
+.technician-form-page .technician-form-actions .btn-cancel {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.technician-form-page .technician-form-actions .btn-cancel:hover {
+    background: #cbd5e1;
+}
+
+/* 5. Form tambah dan edit teknisi */
+
+.technician-form-page form {
+    margin: 0;
+}
+
+.technician-form-page .technician-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.technician-form-page .form-group {
+    margin: 0;
+}
+
+.technician-form-page label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d385c;
+    margin-bottom: 8px;
+}
+
+.technician-form-page input,
+.technician-form-page select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #aab9cc;
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.technician-form-page input::placeholder {
+    color: #64748b;
+}
+
+.technician-form-page input:focus,
+.technician-form-page select:focus {
+    outline: none;
+    border-color: #1d385c;
+    box-shadow: 0 0 0 3px rgba(29, 56, 92, 0.08);
+}
+
+.technician-form-page .form-hint {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.technician-form-page .form-error {
+    color: #b91c1c;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+/* 6. Halaman pilih teknisi (User) */
+
+.technician-report-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.technician-report-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 4px;
+}
+
+.technician-report-info strong {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d385c;
+}
+
+.technician-choice-header {
+    margin-bottom: 16px;
+}
+
+.technician-choice-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d385c;
+    margin: 0 0 4px;
+}
+
+.technician-choice-header p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+.technician-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.technician-choice-page .technician-choice-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.technician-choice-option:hover {
+    border-color: #1d385c;
+    background: #f8fafc;
+}
+
+.technician-choice-option input[type="radio"] {
+    display: block;
+    appearance: auto;
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #1d385c;
+    cursor: pointer;
+}
+
+.technician-choice-option:has(input:checked) {
+    border-color: #1d385c;
+    background: #eff6ff;
+}
+
+.technician-choice-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.technician-choice-page .technician-choice-detail strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d385c;
+}
+
+.technician-choice-page .technician-choice-detail p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+    margin: 4px 0 0;
+}
+
+.technician-choice-page .technician-choice-option .technician-skill {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.technician-choice-error {
+    color: #b91c1c;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.technician-choice-empty {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.technician-choice-empty h3 {
+    font-size: 18px;
+    color: #1d385c;
+    margin: 0 0 8px;
+}
+
+.technician-choice-empty p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* 7. Halaman feedback */
+
+.technician-feedback-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding-bottom: 24px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.technician-feedback-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1d385c;
+    margin: 0 0 6px;
+}
+
+.technician-feedback-header p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.technician-feedback-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background: #16a34a;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.technician-feedback-summary h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d385c;
+    margin: 0 0 12px;
+}
+
+.technician-feedback-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eaf0f5;
+}
+
+.technician-feedback-row:last-child {
+    border-bottom: none;
+}
+
+.technician-feedback-row span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-feedback-row strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d385c;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* 8. Responsive */
+
+@media (max-width: 900px) {
+    .technician-form-page .technician-form-card form {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .technician-page .technician-panel {
+        padding: 16px;
+    }
+
+    .technician-page .technician-list-header {
+        gap: 12px;
+    }
+
+    .technician-page table {
+        min-width: 760px;
+    }
+
+    .technician-form-page .technician-form-card,
+    .technician-choice-panel,
+    .technician-feedback-card {
+        padding: 18px;
+    }
+
+    .technician-report-info {
+        grid-template-columns: 1fr;
+    }
+
+    .technician-choice-option {
+        flex-wrap: wrap;
+    }
+
+    .technician-feedback-header h2 {
+        font-size: 18px;
+    }
+
+    .technician-feedback-row {
+        align-items: flex-start;
+    }
+
+}

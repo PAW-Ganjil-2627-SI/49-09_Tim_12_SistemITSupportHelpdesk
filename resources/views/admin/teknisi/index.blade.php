@@ -3,42 +3,37 @@
 
 @section('content')
 
+<link rel="stylesheet" href="{{ asset('css/teknisi.css') }}">
+
 <div class="technician-page">
 
-    {{-- Header --}}
+    {{-- Header Halaman --}}
     <div class="technician-header">
         <div>
             <h2>Data Teknisi</h2>
             <p>Kelola informasi teknisi, keahlian, dan ketersediaan untuk menangani laporan masalah IT.</p>
         </div>
-
-        <a href="{{ route('admin.teknisi.create') }}" class="btn">
-            + Tambah Teknisi
-        </a>
     </div>
 
-    {{-- Ringkasan --}}
-    <div class="technician-summary">
-        <div class="technician-summary-card">
-            <span class="summary-icon">👨‍💻</span>
-            <div>
-                <p>Total Teknisi</p>
-                <h3>{{ $teknisis->count() }}</h3>
-            </div>
+    {{-- Notifikasi Sukses --}}
+    @if (session('success'))
+        <div class="alert success">
+            {{ session('success') }}
         </div>
-    </div>
+    @endif
 
     {{-- Tabel Teknisi --}}
     <section class="panel technician-panel">
 
-        <div class="table-header">
+        <div class="table-header technician-list-header">
             <div>
-                <h3>Daftar Teknisi</h3>
-                <p>Informasi seluruh teknisi yang terdaftar dalam sistem.</p>
+                <h3>Total Teknisi</h3>
+                <p>{{ $teknisis->count() }} teknisi terdaftar</p>
             </div>
-            <span class="technician-total">
-                {{ $teknisis->count() }} Teknisi
-            </span>
+
+            <a href="{{ route('admin.teknisi.create') }}" class="btn technician-add-btn">
+                Tambah Teknisi
+            </a>
         </div>
 
         <div class="table-responsive">
@@ -48,14 +43,14 @@
                         <th>No.</th>
                         <th>Nama Teknisi</th>
                         <th>Keahlian</th>
-                        <th>Kontak Internal</th>
+                        <th>Kontak</th>
                         <th>Ketersediaan</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    @forelse($teknisis as $teknisi)
+                    @forelse ($teknisis as $teknisi)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
 
@@ -74,7 +69,7 @@
                             <td>{{ $teknisi->kontak_internal }}</td>
 
                             <td>
-                                <span class="technician-availability">
+                                <span class="technician-availability availability-{{ $teknisi->ketersediaan }}">
                                     {{ $teknisi->ketersediaan }} Jam
                                 </span>
                             </td>
@@ -82,23 +77,24 @@
                             <td>
                                 <div class="technician-actions">
                                     <a href="{{ route('admin.teknisi.edit', $teknisi->id) }}"
-                                    class="btn btn-sm btn-warning">
+                                       class="btn btn-sm technician-edit-btn">
                                         Edit
                                     </a>
 
                                     <form action="{{ route('admin.teknisi.destroy', $teknisi->id) }}"
-                                        method="POST"
-                                        onsubmit="return confirm('Apakah kamu yakin ingin menghapus teknisi ini?')">
+                                          method="POST"
+                                          onsubmit="return confirm('Apakah kamu yakin ingin menghapus teknisi ini?')">
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn btn-sm btn-danger">
+                                        <button type="submit" class="btn btn-sm technician-delete-btn">
                                             Hapus
                                         </button>
                                     </form>
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="6" class="empty">
@@ -109,9 +105,7 @@
                 </tbody>
             </table>
         </div>
-
     </section>
-
 </div>
 
 @endsection
