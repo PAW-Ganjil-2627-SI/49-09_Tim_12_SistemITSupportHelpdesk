@@ -1,24 +1,39 @@
-/* ========================================
-   MODUL TEKNISI
-   ======================================== */
+/* 1. Pengaturan umum */
 
-/* Typography */
-.technician-page {
+.technician-page,
+.technician-form-page,
+.technician-feedback-page {
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.5;
     color: #1e293b;
 }
 
-/* ========================================
-   HEADER HALAMAN
-   ======================================== */
+.technician-form-page,
+.technician-choice-page {
+    max-width: 960px;
+    width: 100%;
+    margin: 0;
+}
+
+.technician-feedback-page {
+    max-width: 760px;
+    width: 100%;
+    margin: 0 auto;
+}
 
 .technician-page .technician-header {
     margin-bottom: 20px;
 }
 
-.technician-page .technician-header h2 {
+.technician-form-page .technician-form-header,
+.technician-choice-page .technician-header {
+    margin-bottom: 24px;
+    display: block;
+}
+
+.technician-page .technician-header h2,
+.technician-form-page .technician-form-header h2 {
     margin: 0 0 6px;
     color: #1d385c;
     font-size: 26px;
@@ -28,16 +43,54 @@
     text-transform: none;
 }
 
-.technician-page .technician-header p {
+.technician-page .technician-header p,
+.technician-form-page .technician-form-header p {
     margin: 0;
     color: #64748b;
     font-size: 14px;
     line-height: 1.5;
 }
 
-/* ========================================
-   PANEL DAFTAR TEKNISI
-   ======================================== */
+/* 2. Breadcrumb */
+
+.technician-form-page .technician-breadcrumb,
+.technician-choice-page .technician-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-form-page .technician-breadcrumb a,
+.technician-choice-page .technician-breadcrumb a {
+    color: #64748b;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.technician-form-page .technician-breadcrumb a:hover,
+.technician-choice-page .technician-breadcrumb a:hover {
+    color: #1d385c;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.technician-form-page .technician-breadcrumb span,
+.technician-choice-page .technician-breadcrumb span {
+    color: #64748b;
+}
+
+.technician-form-page .technician-breadcrumb [aria-current="page"],
+.technician-choice-page .technician-breadcrumb [aria-current="page"] {
+    color: #1d385c;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* 3. Data teknisi (Admin) */
 
 .technician-page .technician-panel {
     margin-top: 0;
@@ -45,7 +98,6 @@
     border-radius: 12px;
 }
 
-/* Header tabel */
 .technician-page .technician-list-header {
     display: flex;
     align-items: center;
@@ -54,25 +106,6 @@
     gap: 16px;
     margin-bottom: 16px;
 }
-
-/* Informasi jumlah teknisi */
-.technician-page .technician-list-header .technician-count {
-    margin: 0;
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 400;
-    text-align: left;
-    line-height: 1.5;
-}
-
-.technician-page .technician-count strong {
-    color: #1d385c;
-    font-weight: 600;
-}
-
-/* ========================================
-   TOMBOL TAMBAH TEKNISI
-   ======================================== */
 
 .technician-page .technician-add-btn {
     display: inline-flex;
@@ -96,10 +129,6 @@
     color: #ffffff;
 }
 
-/* ========================================
-   TABEL TEKNISI
-   ======================================== */
-
 .technician-page .table-responsive {
     overflow-x: auto;
 }
@@ -114,32 +143,29 @@
     font-size: 13px;
     line-height: 1.5;
     vertical-align: middle;
+    text-align: center;
 }
 
-/* Header tabel */
 .technician-page table th {
     background: #eef2f7;
     color: #334155;
     font-weight: 600;
 }
 
-/* Kolom nomor */
 .technician-page table th:first-child,
 .technician-page table td:first-child {
     width: 48px;
 }
 
-/* Nama teknisi */
 .technician-page .technician-name {
     color: #1e293b;
     font-weight: 600;
 }
 
-/* ========================================
-   BADGE KEAHLIAN
-   ======================================== */
+/* Badge keahlian dan ketersediaan */
 
-.technician-page .technician-skill {
+.technician-page .technician-skill,
+.technician-page .technician-availability {
     display: inline-flex;
     align-items: center;
     padding: 5px 10px;
@@ -149,48 +175,63 @@
     line-height: 1.5;
 }
 
-/* Hardware */
+.technician-page .technician-availability {
+    background: #eef2f7;
+    color: #334155;
+}
+
 .technician-page .skill-hardware {
     background: #dbeafe;
     color: #1d4ed8;
 }
 
-/* Network */
 .technician-page .skill-network {
     background: #ccfbf1;
     color: #0f766e;
 }
 
-/* Software / Database */
 .technician-page .skill-db,
 .technician-page .skill-software {
     background: #ede9fe;
     color: #6d28d9;
 }
 
-/* ========================================
-   BADGE KETERSEDIAAN
-   ======================================== */
-
-.technician-page .technician-availability {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 10px;
-    background: #eef2f7;
-    color: #334155;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
+.technician-page .availability-6 {
+    background: #ecfccb;
+    color: #3f6212;
 }
 
-/* ========================================
-   TOMBOL AKSI
-   ======================================== */
+.technician-page .availability-24 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.technician-page .availability-48 {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.technician-page .technician-panel .technician-skill,
+.technician-page .technician-panel .technician-availability {
+    box-sizing: border-box;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.technician-page .technician-panel .technician-skill {
+    width: 100px;
+}
+
+.technician-page .technician-panel .technician-availability {
+    width: 60px;
+}
+
+/* Tombol aksi tabel */
 
 .technician-page .technician-actions {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
@@ -217,7 +258,6 @@
     transition: background 0.2s ease;
 }
 
-/* Tombol edit */
 .technician-page .technician-edit-btn {
     background: #dbeafe;
     color: #1e40af;
@@ -228,7 +268,6 @@
     color: #1e3a8a;
 }
 
-/* Tombol hapus */
 .technician-page .technician-delete-btn {
     background: #fee2e2;
     color: #b91c1c;
@@ -239,15 +278,10 @@
     color: #991b1b;
 }
 
-/* Konsistensi font tombol */
 .technician-page button,
 .technician-page .btn {
     font-family: inherit;
 }
-
-/* ========================================
-   EMPTY STATE
-   ======================================== */
 
 .technician-page .empty {
     padding: 24px;
@@ -255,77 +289,11 @@
     text-align: center;
 }
 
-/* ========================================
-   RESPONSIVE
-   ======================================== */
+/* 4. Card dan tombol form */
 
-@media (max-width: 768px) {
-    .technician-page .technician-panel {
-        padding: 16px;
-    }
-
-    .technician-page .technician-list-header {
-        gap: 12px;
-    }
-
-    .technician-page table {
-        min-width: 760px;
-    }
-}
-
-/* ===================================
-   FORM TAMBAH DAN EDIT TEKNISI
-=================================== */
-
-.technician-form-page {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 14px;
-    color: #1e293b;
-    line-height: 1.5;
-    max-width: 680px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-/* Header */
-
-.technician-form-page .technician-form-header {
-    margin-bottom: 20px;
-}
-
-.technician-form-page .back {
-    display: inline-block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #1d385c;
-    text-decoration: none;
-    margin-bottom: 18px;
-}
-
-.technician-form-page .back:hover {
-    text-decoration: underline;
-}
-
-.technician-form-page .technician-form-header h2 {
-    font-size: 26px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.4px;
-    color: #1d385c;
-    margin: 0 0 6px;
-    text-transform: none;
-}
-
-.technician-form-page .technician-form-header p {
-    font-size: 14px;
-    color: #64748b;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* Form Card */
-
-.technician-form-page .technician-form-card {
+.technician-form-page .technician-form-card,
+.technician-choice-panel,
+.technician-feedback-card {
     background: #ffffff;
     border: 1px solid #dce3ed;
     border-radius: 12px;
@@ -333,15 +301,92 @@
     box-shadow: 0 4px 12px rgba(29, 56, 92, 0.04);
 }
 
+.technician-form-page .technician-form-actions,
+.technician-choice-actions,
+.technician-feedback-actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 18px;
+}
+
+.technician-form-page .technician-form-actions {
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    grid-column: 1 / -1;
+}
+
+.technician-choice-actions {
+    margin-top: 20px;
+}
+
+.technician-feedback-actions {
+    margin-top: 16px;
+}
+
+.technician-form-page .technician-form-actions .btn,
+.technician-choice-page .btn,
+.technician-feedback-page .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1d385c;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.technician-form-page .technician-form-actions .btn,
+.technician-feedback-page .btn {
+    box-sizing: border-box;
+    height: 40px;
+}
+
+.technician-form-page .technician-form-actions .btn {
+    min-width: 90px;
+}
+
+.technician-feedback-page .btn {
+    min-width: 100px;
+}
+
+.technician-form-page .technician-form-actions .btn:hover,
+.technician-choice-page .btn:hover,
+.technician-feedback-page .btn:hover {
+    background: #142b49;
+}
+
+.technician-form-page .technician-form-actions .btn-cancel {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.technician-form-page .technician-form-actions .btn-cancel:hover {
+    background: #cbd5e1;
+}
+
+/* 5. Form tambah dan edit teknisi */
+
 .technician-form-page form {
     margin: 0;
 }
 
-.technician-form-page .form-group {
-    margin-bottom: 18px;
+.technician-form-page .technician-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
 }
 
-/* Label */
+.technician-form-page .form-group {
+    margin: 0;
+}
 
 .technician-form-page label {
     display: block;
@@ -350,8 +395,6 @@
     color: #1d385c;
     margin-bottom: 8px;
 }
-
-/* Input dan Dropdown */
 
 .technician-form-page input,
 .technician-form-page select {
@@ -378,8 +421,6 @@
     box-shadow: 0 0 0 3px rgba(29, 56, 92, 0.08);
 }
 
-/* Hint dan Error */
-
 .technician-form-page .form-hint {
     display: block;
     font-size: 12px;
@@ -393,181 +434,7 @@
     margin: 6px 0 0;
 }
 
-/* Tombol */
-
-.technician-form-page .technician-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    border-top: 1px solid #e2e8f0;
-    margin-top: 20px;
-    padding-top: 18px;
-}
-
-.technician-form-page .technician-form-actions .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    min-width: 90px;
-    height: 40px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #1d385c;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.technician-form-page .technician-form-actions .btn:hover {
-    background: #142b49;
-}
-
-.technician-form-page .technician-form-actions .btn-cancel {
-    background: #e2e8f0;
-    color: #334155;
-}
-
-.technician-form-page .technician-form-actions .btn-cancel:hover {
-    background: #cbd5e1;
-}
-
-/* Responsive */
-
-@media (max-width: 768px) {
-    .technician-form-page .technician-form-card {
-        padding: 18px;
-    }
-}
-
-/* ===================================
-   FINAL LAYOUT FORM TEKNISI
-=================================== */
-
-.technician-form-page {
-    max-width: 960px;
-    margin: 0;
-}
-
-.technician-form-page .technician-form-header {
-    display: block;
-    margin-bottom: 24px;
-}
-
-/* Breadcrumb Navigation */
-
-.technician-form-page .technician-breadcrumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    color: #64748b;
-}
-
-.technician-form-page .technician-breadcrumb a {
-    color: #1d385c;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.technician-form-page .technician-breadcrumb a:hover {
-    color: #2563eb;
-}
-
-.technician-form-page .technician-breadcrumb span {
-    color: #64748b;
-}
-
-/* Form Dua Kolom */
-
-.technician-form-page .technician-form-card form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 24px;
-}
-
-.technician-form-page .form-group {
-    margin: 0;
-}
-
-/* Posisi Tombol */
-
-.technician-form-page .technician-form-actions {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-    .technician-form-page .technician-form-card form {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ===================================
-   HALAMAN PILIH TEKNISI
-=================================== */
-
-.technician-choice-page {
-    max-width: 960px;
-    width: 100%;
-    margin: 0;
-}
-
-/* Header */
-
-.technician-choice-page .technician-header {
-    display: block;
-    margin-bottom: 24px;
-}
-
-/* Breadcrumb */
-
-.technician-choice-page .technician-breadcrumb {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 20px;
-    font-size: 14px;
-    color: #64748b;
-}
-
-.technician-choice-page .technician-breadcrumb a {
-    color: #1d385c;
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.technician-choice-page .technician-breadcrumb a:hover {
-    color: #2563eb;
-}
-
-.technician-choice-page .technician-breadcrumb span {
-    color: #64748b;
-}
-
-/* Card Utama */
-
-.technician-choice-panel {
-    background: #ffffff;
-    border: 1px solid #dce3ed;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(29, 56, 92, 0.04);
-}
-
-/* Informasi Laporan */
+/* 6. Halaman pilih teknisi (User) */
 
 .technician-report-info {
     display: grid;
@@ -590,8 +457,6 @@
     color: #1d385c;
 }
 
-/* Header Daftar Teknisi */
-
 .technician-choice-header {
     margin-bottom: 16px;
 }
@@ -608,8 +473,6 @@
     color: #64748b;
     margin: 0;
 }
-
-/* Daftar Pilihan Teknisi */
 
 .technician-choice-list {
     display: flex;
@@ -634,8 +497,6 @@
     background: #f8fafc;
 }
 
-/* Radio Button */
-
 .technician-choice-option input[type="radio"] {
     display: block;
     appearance: auto;
@@ -650,14 +511,10 @@
     cursor: pointer;
 }
 
-/* Card Ketika Dipilih */
-
 .technician-choice-option:has(input:checked) {
     border-color: #1d385c;
     background: #eff6ff;
 }
-
-/* Informasi Teknisi */
 
 .technician-choice-detail {
     flex: 1;
@@ -678,8 +535,6 @@
     margin: 4px 0 0;
 }
 
-/* Badge Keahlian */
-
 .technician-choice-page .technician-choice-option .technician-skill {
     font-size: 14px;
     font-weight: 600;
@@ -687,45 +542,11 @@
     border-radius: 6px;
 }
 
-/* Tombol Konfirmasi */
-
-.technician-choice-actions {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 18px;
-    margin-top: 20px;
-    border-top: 1px solid #e2e8f0;
-}
-
-.technician-choice-page .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #1d385c;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.technician-choice-page .btn:hover {
-    background: #142b49;
-}
-
-/* Error */
-
 .technician-choice-error {
     color: #b91c1c;
     font-size: 13px;
     margin: 8px 0 0;
 }
-
-/* Empty State */
 
 .technician-choice-empty {
     padding: 20px 0;
@@ -744,47 +565,7 @@
     margin-bottom: 18px;
 }
 
-/* Responsive */
-
-@media (max-width: 768px) {
-    .technician-choice-panel {
-        padding: 18px;
-    }
-
-    .technician-report-info {
-        grid-template-columns: 1fr;
-    }
-
-    .technician-choice-option {
-        flex-wrap: wrap;
-    }
-}
-
-/* ===================================
-   HALAMAN FEEDBACK TEKNISI
-=================================== */
-
-.technician-feedback-page {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #1e293b;
-    max-width: 760px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-/* Card Utama */
-
-.technician-feedback-card {
-    background: #ffffff;
-    border: 1px solid #dce3ed;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(29, 56, 92, 0.04);
-}
-
-/* Header Keberhasilan */
+/* 7. Halaman feedback */
 
 .technician-feedback-header {
     display: flex;
@@ -811,8 +592,6 @@
     margin: 0;
 }
 
-/* Icon Keberhasilan */
-
 .technician-feedback-icon {
     display: flex;
     justify-content: center;
@@ -826,8 +605,6 @@
     font-size: 30px;
     font-weight: 700;
 }
-
-/* Ringkasan Permintaan */
 
 .technician-feedback-summary h3 {
     font-size: 18px;
@@ -862,48 +639,40 @@
     overflow-wrap: anywhere;
 }
 
-/* Tombol Selesai */
+/* 8. Responsive */
 
-.technician-feedback-actions {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 18px;
-    margin-top: 16px;
-    border-top: 1px solid #e2e8f0;
+@media (max-width: 900px) {
+    .technician-form-page .technician-form-card form {
+        grid-template-columns: 1fr;
+    }
+
 }
-
-.technician-feedback-page .btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    box-sizing: border-box;
-    min-width: 100px;
-    height: 40px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 6px;
-    background: #1d385c;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.technician-feedback-page .btn:hover {
-    background: #142b49;
-}
-
-/* Responsive */
 
 @media (max-width: 768px) {
+    .technician-page .technician-panel {
+        padding: 16px;
+    }
+
+    .technician-page .technician-list-header {
+        gap: 12px;
+    }
+
+    .technician-page table {
+        min-width: 760px;
+    }
+
+    .technician-form-page .technician-form-card,
+    .technician-choice-panel,
     .technician-feedback-card {
         padding: 18px;
     }
 
-    .technician-feedback-header {
-        align-items: center;
+    .technician-report-info {
+        grid-template-columns: 1fr;
+    }
+
+    .technician-choice-option {
+        flex-wrap: wrap;
     }
 
     .technician-feedback-header h2 {
@@ -913,4 +682,5 @@
     .technician-feedback-row {
         align-items: flex-start;
     }
+
 }

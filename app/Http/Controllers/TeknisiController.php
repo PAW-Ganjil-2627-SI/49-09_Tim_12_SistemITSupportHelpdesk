@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class TeknisiController extends Controller
 {
-    // ADMIN - MENAMPILKAN SELURUH DATA TEKNISI
+    // ADMIN - Menampilkan data teknisi
     public function index()
     {
         $teknisis = Teknisi::all();
@@ -17,35 +17,25 @@ class TeknisiController extends Controller
         return view('admin.teknisi.index', compact('teknisis'));
     }
 
-    // ADMIN - MENAMPILKAN FORM TAMBAH TEKNISI
+    // ADMIN - Menampilkan form tambah
     public function create()
     {
         return view('admin.teknisi.create');
     }
 
-    // ADMIN - MENYIMPAN DATA TEKNISI
+    // ADMIN - Menyimpan data teknisi
     public function store(Request $request)
     {
-        $request->validate([
-            'nama_teknisi'    => 'required|string|max:255',
-            'keahlian'        => 'required|in:Hardware,Network,DB',
-            'kontak_internal' => 'required|string|max:255',
-            'ketersediaan'    => 'required|integer|in:6,24,48',
-        ]);
+        $data = $this->validasiTeknisi($request);
 
-        Teknisi::create($request->only(
-            'nama_teknisi',
-            'keahlian',
-            'kontak_internal',
-            'ketersediaan'
-        ));
+        Teknisi::create($data);
 
         return redirect()
             ->route('admin.teknisi.index')
             ->with('success', 'Data teknisi berhasil disimpan.');
     }
 
-    // ADMIN - MENAMPILKAN FORM EDIT TEKNISI
+    // ADMIN - Menampilkan form edit
     public function edit(string $id)
     {
         $teknisi = Teknisi::findOrFail($id);
@@ -53,35 +43,23 @@ class TeknisiController extends Controller
         return view('admin.teknisi.edit', compact('teknisi'));
     }
 
-    // ADMIN - MEMPERBARUI DATA TEKNISI
+    // ADMIN - Memperbarui data teknisi
     public function update(Request $request, string $id)
     {
-        $request->validate([
-            'nama_teknisi'    => 'required|string|max:255',
-            'keahlian'        => 'required|in:Hardware,Network,DB',
-            'kontak_internal' => 'required|string|max:255',
-            'ketersediaan'    => 'required|integer|in:6,24,48',
-        ]);
-
+        $data = $this->validasiTeknisi($request);
         $teknisi = Teknisi::findOrFail($id);
 
-        $teknisi->update($request->only(
-            'nama_teknisi',
-            'keahlian',
-            'kontak_internal',
-            'ketersediaan'
-        ));
+        $teknisi->update($data);
 
         return redirect()
             ->route('admin.teknisi.index')
             ->with('success', 'Data teknisi berhasil diperbarui.');
     }
 
-    // ADMIN - MENGHAPUS DATA TEKNISI
+    // ADMIN - Menghapus data teknisi
     public function destroy(string $id)
     {
         $teknisi = Teknisi::findOrFail($id);
-
         $teknisi->delete();
 
         return redirect()
@@ -89,50 +67,21 @@ class TeknisiController extends Controller
             ->with('success', 'Data teknisi berhasil dihapus.');
     }
 
-    // USER - MEMILIH TEKNISI SESUAI LAPORAN
+    // USER - Menampilkan pilihan teknisi
     public function pilih(Request $request)
     {
         $request->validate([
             'laporan_id' => 'required|integer|exists:laporan_masalah,id',
         ]);
 
-        // Mengambil laporan milik user yang sedang login
         $laporan = LaporanMasalah::with('kategori')
             ->where('id', $request->query('laporan_id'))
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
-        $kategori = $laporan->kategori->nama_kategori;
+        [$kategori, $target, $keahlian, $durasiDiizinkan] =
+            $this->kriteriaTeknisi($laporan);
 
-        // Mengambil prioritas yang dipilih user
-        // Contoh: "24 Jam" menjadi 24
-        $target = (int) filter_var(
-            $laporan->prioritas,
-            FILTER_SANITIZE_NUMBER_INT
-        );
-
-        // Pemetaan kategori dengan keahlian teknisi
-        $mappingKeahlian = [
-            'Hardware' => 'Hardware',
-            'Network'  => 'Network',
-            'Software' => 'DB',
-        ];
-
-        $keahlian = $mappingKeahlian[$kategori] ?? null;
-
-        if (!$keahlian) {
-            abort(422, 'Kategori masalah tidak memiliki pemetaan teknisi.');
-        }
-
-        // Menentukan ketersediaan teknisi berdasarkan prioritas
-        $durasiDiizinkan = match ($target) {
-            6       => [6],
-            24      => [6, 24],
-            48      => [6, 24, 48],
-            default => [],
-        };
-
-        // Mencari teknisi sesuai keahlian dan ketersediaan
         $teknisis = Teknisi::where('keahlian', $keahlian)
             ->whereIn('ketersediaan', $durasiDiizinkan)
             ->orderBy('ketersediaan', 'asc')
@@ -146,24 +95,63 @@ class TeknisiController extends Controller
         ));
     }
 
-    // USER - MENYIMPAN TEKNISI PILIHAN
+    // USER - Menyimpan teknisi pilihan
     public function simpanPilihan(Request $request)
     {
-        // Kontak tidak perlu diminta lagi karena sudah ada di laporan
         $request->validate([
             'teknisi_id' => 'required|exists:teknisis,id',
             'laporan_id' => 'required|exists:laporan_masalah,id',
         ]);
 
-        // Memastikan laporan benar-benar milik user login
         $laporan = LaporanMasalah::with('kategori')
             ->where('id', $request->laporan_id)
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
+        [$kategori, $target, $keahlian, $durasiDiizinkan] =
+            $this->kriteriaTeknisi($laporan);
+
+        $teknisi = Teknisi::where('id', $request->teknisi_id)
+            ->where('keahlian', $keahlian)
+            ->whereIn('ketersediaan', $durasiDiizinkan)
+            ->firstOrFail();
+
+        $laporan->update([
+            'teknisi_id' => $teknisi->id,
+        ]);
+
+        return view('teknisi.feedback', [
+            'teknisi'     => $teknisi,
+            'kontak_user' => $laporan->kontak_user,
+            'kategori'    => $kategori,
+            'target'      => $target,
+        ]);
+    }
+
+    // Validasi data tambah dan edit teknisi
+    private function validasiTeknisi(Request $request)
+    {
+        return $request->validate([
+            'nama_teknisi'    => 'required|string|max:255',
+            'keahlian'        => 'required|in:Hardware,Network,DB',
+            'kontak_internal' => 'bail|required|string|regex:/^[0-9]+$/D|min:10|max:255',
+            'ketersediaan'    => 'required|integer|in:6,24,48',
+        ], [
+            'kontak_internal.regex' => 'Kontak hanya boleh berisi angka.',
+            'kontak_internal.min'   => 'Kontak harus terdiri dari minimal 10 digit.',
+        ]);
+    }
+
+    // Menentukan kriteria teknisi berdasarkan laporan
+    private function kriteriaTeknisi($laporan)
+    {
         $kategori = $laporan->kategori->nama_kategori;
 
-        // Pemetaan kategori dengan keahlian teknisi
+        $target = (int) filter_var(
+            $laporan->prioritas,
+            FILTER_SANITIZE_NUMBER_INT
+        );
+
         $mappingKeahlian = [
             'Hardware' => 'Hardware',
             'Network'  => 'Network',
@@ -176,13 +164,6 @@ class TeknisiController extends Controller
             abort(422, 'Kategori masalah tidak memiliki pemetaan teknisi.');
         }
 
-        // Mengambil prioritas dari laporan
-        $target = (int) filter_var(
-            $laporan->prioritas,
-            FILTER_SANITIZE_NUMBER_INT
-        );
-
-        // Aturan ketersediaan teknisi
         $durasiDiizinkan = match ($target) {
             6       => [6],
             24      => [6, 24],
@@ -190,25 +171,6 @@ class TeknisiController extends Controller
             default => [],
         };
 
-        // Memastikan teknisi pilihan benar-benar sesuai
-        $teknisi = Teknisi::where('id', $request->teknisi_id)
-            ->where('keahlian', $keahlian)
-            ->whereIn('ketersediaan', $durasiDiizinkan)
-            ->firstOrFail();
-
-        // Menyimpan teknisi pilihan
-        // Kontak tetap menggunakan kontak dari formulir laporan
-        // Status laporan tidak diubah
-        $laporan->update([
-            'teknisi_id' => $teknisi->id,
-        ]);
-
-        // Menampilkan halaman konfirmasi pilihan teknisi
-        return view('teknisi.feedback', [
-            'teknisi'     => $teknisi,
-            'kontak_user' => $laporan->kontak_user,
-            'kategori'    => $kategori,
-            'target'      => $target,
-        ]);
+        return [$kategori, $target, $keahlian, $durasiDiizinkan];
     }
 }

@@ -130,20 +130,20 @@
                 <div class="main-content">
 
                     <!-- NOTIFIKASI SUKSES -->
-                    @if (session('success'))
+                    @if (session('success') && !request()->routeIs('admin.teknisi.index'))
                         <div class="alert success">
                             {{ session('success') }}
                         </div>
                     @endif
 
                     <!-- NOTIFIKASI ERROR -->
-                    @if ($errors->any())
+                    @if ($errors->any() && !request()->routeIs('admin.teknisi.create', 'admin.teknisi.edit'))
                         <div class="alert error">
-                            <ul style="margin: 0; padding-left: 20px;">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
+                        <ul style="margin: 0; padding-left: 20px;">
+                        @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                        </ul>
                         </div>
                     @endif
 
