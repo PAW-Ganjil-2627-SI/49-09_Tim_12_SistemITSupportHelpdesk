@@ -274,3 +274,200 @@ HALAMAN KELOLA PANDUAN
         flex-wrap: wrap;
     }
 }
+
+/* ========================================
+   FORM TAMBAH DAN EDIT PANDUAN
+======================================== */
+
+.guide-admin-form {
+    width: 100%;
+    max-width: none;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* Breadcrumb */
+
+.guide-admin-form .guide-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.guide-admin-form .guide-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.guide-admin-form .guide-breadcrumb a:hover {
+    color: #1d385c;
+}
+
+.guide-admin-form .guide-breadcrumb [aria-current="page"] {
+    color: #1d385c;
+    font-weight: 700;
+}
+
+
+/* Header */
+
+.guide-admin-form .guide-form-header {
+    margin-bottom: 24px;
+}
+
+.guide-admin-form .guide-form-header h2 {
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+}
+
+.guide-admin-form .guide-form-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* Form Card */
+
+.guide-admin-form .guide-form-card {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.guide-admin-form .data-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.guide-admin-form .form-group {
+    margin: 0;
+}
+
+.guide-admin-form .form-group:nth-of-type(3),
+.guide-admin-form .form-group:nth-of-type(4) {
+    grid-column: 1 / -1;
+}
+
+
+/* Label dan Input */
+
+.guide-admin-form .form-group label {
+    display: block;
+    color: #1d385c;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 0 8px;
+}
+
+.guide-admin-form .form-group input,
+.guide-admin-form .form-group select,
+.guide-admin-form .form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #a8b8cc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.guide-admin-form .form-group input,
+.guide-admin-form .form-group select {
+    height: 42px;
+}
+
+.guide-admin-form .form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.guide-admin-form .form-group input:focus,
+.guide-admin-form .form-group select:focus,
+.guide-admin-form .form-group textarea:focus {
+    border-color: #1d385c;
+    box-shadow: 0 0 0 3px rgba(29, 56, 92, 0.08);
+}
+
+.guide-admin-form .form-group input::placeholder,
+.guide-admin-form .form-group textarea::placeholder {
+    color: #64748b;
+}
+
+
+/* Pesan Validasi */
+
+.guide-admin-form .form-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* Tombol Aksi */
+
+.guide-admin-form .guide-form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 18px;
+    margin-top: 5px;
+    border-top: 1px solid #dce3ed;
+}
+
+.guide-admin-form .guide-form-actions .btn {
+    min-width: 90px;
+    height: 40px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.guide-admin-form .guide-cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.guide-admin-form .guide-cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+.guide-admin-form .guide-save-btn {
+    background: #1d385c;
+    color: #ffffff;
+}
+
+.guide-admin-form .guide-save-btn:hover {
+    background: #163055;
+}
+
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .guide-admin-form .data-form {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-admin-form .guide-form-card {
+        padding: 17px;
+    }
+
+    .guide-admin-form .guide-form-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
