@@ -512,3 +512,250 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ===================================
+   HALAMAN PILIH TEKNISI
+=================================== */
+
+.technician-choice-page {
+    max-width: 960px;
+    width: 100%;
+    margin: 0;
+}
+
+/* Header */
+
+.technician-choice-page .technician-header {
+    display: block;
+    margin-bottom: 24px;
+}
+
+/* Breadcrumb */
+
+.technician-choice-page .technician-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-choice-page .technician-breadcrumb a {
+    color: #1d385c;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.technician-choice-page .technician-breadcrumb a:hover {
+    color: #2563eb;
+}
+
+.technician-choice-page .technician-breadcrumb span {
+    color: #64748b;
+}
+
+/* Card Utama */
+
+.technician-choice-panel {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(29, 56, 92, 0.04);
+}
+
+/* Informasi Laporan */
+
+.technician-report-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.technician-report-info p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 4px;
+}
+
+.technician-report-info strong {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d385c;
+}
+
+/* Header Daftar Teknisi */
+
+.technician-choice-header {
+    margin-bottom: 16px;
+}
+
+.technician-choice-header h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d385c;
+    margin: 0 0 4px;
+}
+
+.technician-choice-header p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Daftar Pilihan Teknisi */
+
+.technician-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.technician-choice-page .technician-choice-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin: 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.technician-choice-option:hover {
+    border-color: #1d385c;
+    background: #f8fafc;
+}
+
+/* Radio Button */
+
+.technician-choice-option input[type="radio"] {
+    display: block;
+    appearance: auto;
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #1d385c;
+    cursor: pointer;
+}
+
+/* Card Ketika Dipilih */
+
+.technician-choice-option:has(input:checked) {
+    border-color: #1d385c;
+    background: #eff6ff;
+}
+
+/* Informasi Teknisi */
+
+.technician-choice-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.technician-choice-page .technician-choice-detail strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d385c;
+}
+
+.technician-choice-page .technician-choice-detail p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+    margin: 4px 0 0;
+}
+
+/* Badge Keahlian */
+
+.technician-choice-page .technician-choice-option .technician-skill {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/* Tombol Konfirmasi */
+
+.technician-choice-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.technician-choice-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1d385c;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.technician-choice-page .btn:hover {
+    background: #142b49;
+}
+
+/* Error */
+
+.technician-choice-error {
+    color: #b91c1c;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* Empty State */
+
+.technician-choice-empty {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.technician-choice-empty h3 {
+    font-size: 18px;
+    color: #1d385c;
+    margin: 0 0 8px;
+}
+
+.technician-choice-empty p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .technician-choice-panel {
+        padding: 18px;
+    }
+
+    .technician-report-info {
+        grid-template-columns: 1fr;
+    }
+
+    .technician-choice-option {
+        flex-wrap: wrap;
+    }
+}
