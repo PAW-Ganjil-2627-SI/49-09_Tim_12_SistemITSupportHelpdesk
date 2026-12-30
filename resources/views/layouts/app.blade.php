@@ -130,7 +130,7 @@
                 <div class="main-content">
 
                     <!-- NOTIFIKASI SUKSES -->
-                    @if (session('success') && !request()->routeIs('admin.teknisi.index', 'admin.artikel.index'))
+                    @if (session('success') && !request()->routeIs('admin.teknisi.index', 'admin.artikel.index', 'admin.laporan.index'))
                         <div class="alert success">
                             {{ session('success') }}
                         </div>

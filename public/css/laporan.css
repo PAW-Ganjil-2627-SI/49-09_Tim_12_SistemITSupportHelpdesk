@@ -1,0 +1,678 @@
+/* ========================================
+   HALAMAN DETAIL LAPORAN ADMIN
+======================================== */
+
+.report-admin-page {
+    width: 100%;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* Header */
+
+.report-admin-page .report-header {
+    margin-bottom: 20px;
+}
+
+.report-admin-page .report-header h2 {
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+}
+
+.report-admin-page .report-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* Card Ringkasan Laporan */
+
+.report-admin-page .report-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.report-admin-page .report-stat-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.05);
+}
+
+.report-admin-page .stat-num {
+    color: #1d385c;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.report-admin-page .stat-label {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.report-admin-page .report-stat-progress .stat-num {
+    color: #d97706;
+}
+
+.report-admin-page .report-stat-success .stat-num {
+    color: #16a34a;
+}
+
+
+/* Panel Daftar Laporan */
+
+.report-admin-page .report-panel {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.report-admin-page .report-list-header {
+    margin-bottom: 18px;
+}
+
+.report-admin-page .report-list-header h3 {
+    color: #1d385c;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.report-admin-page .report-list-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* Pencarian dan Filter */
+
+.report-admin-page .report-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.report-admin-page .report-filter input,
+.report-admin-page .report-filter select {
+    height: 40px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #334155;
+    background: #ffffff;
+}
+
+.report-admin-page .report-filter input {
+    flex: 1;
+    min-width: 0;
+}
+
+.report-admin-page .report-filter select {
+    min-width: 150px;
+}
+
+.report-admin-page .report-filter input:focus,
+.report-admin-page .report-filter select:focus {
+    outline: none;
+    border-color: #1d385c;
+}
+
+.report-admin-page .report-search-btn,
+.report-admin-page .report-reset-btn {
+    height: 40px;
+    min-width: 70px;
+}
+
+.report-admin-page .report-reset-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.report-admin-page .report-reset-btn:hover {
+    background: #cbd5e1;
+}
+
+
+/* Tabel Laporan */
+
+.report-admin-page table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.report-admin-page table th,
+.report-admin-page table td {
+    padding: 12px 10px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.report-admin-page table thead th {
+    background: #eaf0f6;
+    color: #1d385c;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.report-admin-page table tbody td {
+    color: #334155;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.report-admin-page table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-admin-page .report-description {
+    max-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+.report-admin-page .table-responsive {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+
+/* Badge Kategori */
+
+.report-admin-page .report-category {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    padding: 5px 10px;
+    background: #e2e8f0;
+    color: #334155;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-admin-page .category-hardware {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.report-admin-page .category-network {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.report-admin-page .category-software {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+
+/* Badge Status */
+
+.report-admin-page .report-status {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 110px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.report-admin-page .report-status.status-progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.report-admin-page .report-status.status-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Tombol Aksi */
+
+.report-admin-page .report-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.report-admin-page .report-actions form {
+    margin: 0;
+}
+
+.report-admin-page .report-actions .btn {
+    width: 76px;
+    height: 34px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-admin-page .report-edit-btn {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.report-admin-page .report-edit-btn:hover {
+    background: #bfdbfe;
+}
+
+.report-admin-page .report-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.report-admin-page .report-delete-btn:hover {
+    background: #fecaca;
+}
+
+
+/* Pagination */
+
+.report-admin-page .report-pagination {
+    margin-top: 18px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .report-admin-page .report-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-admin-page .report-panel {
+        padding: 15px;
+    }
+
+    .report-admin-page .report-filter {
+        flex-wrap: wrap;
+    }
+
+    .report-admin-page .report-filter input {
+        flex-basis: 100%;
+    }
+}
+
+/* ========================================
+   HALAMAN EDIT LAPORAN
+======================================== */
+
+.report-edit-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* Breadcrumb */
+
+.report-edit-page .report-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.report-edit-page .report-breadcrumb a {
+    color: #64748b;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.report-edit-page .report-breadcrumb a:hover {
+    color: #1d385c;
+}
+
+.report-edit-page .report-breadcrumb [aria-current="page"] {
+    color: #1d385c;
+    font-weight: 700;
+}
+
+
+/* Header */
+
+.report-edit-page .report-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.report-edit-page .report-detail-header h2 {
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+}
+
+.report-edit-page .report-detail-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* ID Laporan */
+
+.report-edit-page .report-detail-number {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    padding: 12px 18px;
+    background: #eaf0f6;
+    border-radius: 8px;
+}
+
+.report-edit-page .report-detail-number span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.report-edit-page .report-detail-number strong {
+    color: #1d385c;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+
+/* Card Informasi */
+
+.report-edit-page .report-detail-card {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.05);
+}
+
+.report-edit-page .report-detail-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.report-edit-page .report-detail-card-header h3 {
+    color: #1d385c;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+
+/* Informasi Laporan dan Teknisi */
+
+.report-edit-page .report-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.report-edit-page .report-detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.report-edit-page .report-detail-label {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.report-edit-page .report-detail-value {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+
+/* Deskripsi Masalah */
+
+.report-edit-page .report-description-section {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.report-edit-page .report-description-section .report-detail-value {
+    margin: 6px 0 18px;
+}
+
+.report-edit-page .report-description-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 8px;
+    min-height: 60px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* Badge Kategori dan Keahlian */
+
+.report-edit-page .report-category {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-edit-page .category-hardware {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.report-edit-page .category-network {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.report-edit-page .category-software,
+.report-edit-page .category-db {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+
+/* Badge Ketersediaan */
+
+.report-edit-page .report-availability {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.report-edit-page .availability-6 {
+    background: #ecfccb;
+    color: #3f6212;
+}
+
+.report-edit-page .availability-24 {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.report-edit-page .availability-48 {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+
+/* Badge Status */
+
+.report-edit-page .report-status {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 110px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.report-edit-page .report-status.status-progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.report-edit-page .report-status.status-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Form Perubahan Status */
+
+.report-edit-page .report-status-field {
+    width: 100%;
+    max-width: 350px;
+    margin-bottom: 0;
+}
+
+.report-edit-page .report-status-field label {
+    display: block;
+    color: #1d385c;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.report-edit-page .report-status-field select {
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #a8b8cc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.report-edit-page .report-status-field select:focus {
+    border-color: #1d385c;
+    box-shadow: 0 0 0 3px rgba(29, 56, 92, 0.08);
+}
+
+.report-edit-page .form-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+/* Tombol Aksi */
+
+.report-edit-page .report-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 18px;
+    margin-top: 20px;
+    border-top: 1px solid #dce3ed;
+}
+
+.report-edit-page .report-form-actions .btn {
+    min-width: 90px;
+    height: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.report-edit-page .report-cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.report-edit-page .report-cancel-btn:hover {
+    background: #cbd5e1;
+}
+
+.report-edit-page .report-save-btn {
+    background: #1d385c;
+    color: #ffffff;
+}
+
+.report-edit-page .report-save-btn:hover {
+    background: #163055;
+}
+
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .report-edit-page .report-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-edit-page .report-detail-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .report-edit-page .report-detail-card {
+        padding: 17px;
+    }
+
+    .report-edit-page .report-form-actions {
+        flex-wrap: wrap;
+    }
+}
