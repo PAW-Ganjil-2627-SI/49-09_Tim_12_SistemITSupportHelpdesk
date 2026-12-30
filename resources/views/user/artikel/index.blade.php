@@ -3,115 +3,99 @@
 
 @section('content')
 
-<div class="guide-page">
+<link rel="stylesheet" href="{{ asset('css/artikel.css') }}">
 
+<div class="guide-page guide-list-page guide-user-page">
+
+    {{-- Header --}}
     <div class="guide-header">
-        <div>
-            <h2>Panduan IT Support</h2>
-            <p>Temukan panduan untuk membantu mengatasi kendala perangkat, jaringan, dan aplikasi.</p>
-        </div>
+        <h2>Panduan IT Support</h2>
+        <p>Temukan panduan untuk membantu mengatasi kendala perangkat, jaringan, dan aplikasi.</p>
     </div>
-
-    <form class="guide-filter" method="GET" action="{{ route('user.artikel.index') }}">
-
-        <input
-            type="search"
-            name="cari"
-            placeholder="Cari panduan yang kamu butuhkan..."
-            value="{{ $cari ?? '' }}"
-        >
-
-        <select name="kategori">
-            <option value="SEMUA">Semua Kategori</option>
-
-            @foreach(['HARDWARE', 'NETWORK', 'SOFTWARE'] as $kategoriItem)
-                <option
-                    value="{{ $kategoriItem }}"
-                    {{ strtoupper($kategori ?? 'SEMUA') === $kategoriItem ? 'selected' : '' }}
-                >
-                    {{ $kategoriItem }}
-                </option>
-            @endforeach
-        </select>
-
-        <button type="submit" class="btn">Cari</button>
-
-        <a href="{{ route('user.artikel.index') }}" class="btn btn-secondary">
-            Reset
-        </a>
-
-    </form>
 
     <section class="panel guide-panel">
 
-        <div class="table-header">
+        {{-- Header Daftar Panduan --}}
+        <div class="table-header guide-list-header">
             <div>
                 <h3>Daftar Panduan</h3>
-                <p>Pilih panduan untuk melihat langkah penyelesaiannya.</p>
+                <p>{{ $artikels->count() }} panduan ditampilkan</p>
             </div>
-
-            <span class="guide-count">
-                {{ $artikels->count() }} Panduan
-            </span>
         </div>
 
-        @forelse($artikels as $artikel)
+        {{-- Pencarian dan Filter --}}
+        <form class="guide-filter" method="GET" action="{{ route('user.artikel.index') }}">
 
-            <div class="guide-card">
+            <input type="search"
+                   name="cari"
+                   placeholder="Cari panduan yang kamu butuhkan..."
+                   aria-label="Cari panduan"
+                   value="{{ $cari ?? '' }}">
 
-                <div class="guide-card-content">
+            <select name="kategori" aria-label="Kategori panduan">
+                <option value="SEMUA">Semua Kategori</option>
 
-                    @php
-                        $kategori = strtoupper(trim($artikel->kategori));
+                @foreach (['HARDWARE', 'NETWORK', 'SOFTWARE'] as $kategoriItem)
+                    <option value="{{ $kategoriItem }}"
+                        @selected(strtoupper($kategori ?? 'SEMUA') === $kategoriItem)>
+                        {{ ucfirst(strtolower($kategoriItem)) }}
+                    </option>
+                @endforeach
+            </select>
 
-                        $icon = match($kategori) {
-                            'NETWORK' => 'fa-wifi',
-                            'HARDWARE' => 'fa-laptop',
-                            'SOFTWARE' => 'fa-gear',
-                            default => 'fa-book-open',
-                        };
-                    @endphp
+            <button type="submit" class="btn guide-search-btn">
+                Cari
+            </button>
 
-                    <div class="guide-category-icon">
-                        <i class="fa-solid {{ $icon }}"></i>
-                    </div>
+            <a href="{{ route('user.artikel.index') }}" class="btn guide-reset-btn">
+                Reset
+            </a>
+
+        </form>
+
+        {{-- Daftar Panduan --}}
+        <div class="guide-list">
+
+            @forelse ($artikels as $artikel)
+
+                @php
+                    $kategoriItem = strtolower(trim($artikel->kategori));
+                @endphp
+
+                <div class="guide-card">
 
                     <div class="guide-information">
 
-                        <span class="guide-category">
-                            {{ $kategori }}
+                        <span class="guide-category category-{{ $kategoriItem }}">
+                            {{ ucfirst($kategoriItem) }}
                         </span>
 
                         <h3>{{ $artikel->judul }}</h3>
 
-                        <p>
-                            {{ Str::limit($artikel->deskripsi, 120) }}
-                        </p>
+                        <p>{{ Str::limit($artikel->deskripsi, 120) }}</p>
+
+                    </div>
+
+                    <div class="guide-actions">
+
+                        <a href="{{ route('user.artikel.show', $artikel->id) }}"
+                        class="btn guide-read-btn">
+                            Baca Panduan
+                        </a>
 
                     </div>
 
                 </div>
 
-                <div class="guide-actions">
-                    <a
-                        href="{{ route('user.artikel.show', $artikel->id) }}"
-                        class="btn btn-sm"
-                    >
-                        Baca Panduan →
-                    </a>
+            @empty
+
+                <div class="guide-empty">
+                    <p>Tidak ada panduan yang ditemukan.</p>
                 </div>
 
-            </div>
+            @endforelse
 
-        @empty
-
-            <div class="empty-state">
-                <i class="fa-solid fa-book-open"></i>
-                <p>Belum ada panduan yang tersedia.</p>
-                <span>Silakan kembali lagi setelah admin menambahkan panduan.</span>
-            </div>
-
-        @endforelse
+        </div>
 
     </section>
 

@@ -3,147 +3,127 @@
 
 @section('content')
 
-<div class="guide-page">
+<link rel="stylesheet" href="{{ asset('css/artikel.css') }}">
 
+<div class="guide-page guide-list-page">
+
+    {{-- Header --}}
     <div class="guide-header">
-        <div>
-            <h2>Kelola Panduan IT Support</h2>
-            <p>Kelola panduan penyelesaian masalah perangkat, jaringan, dan aplikasi.</p>
-        </div>
-
-        <a href="{{ route('admin.artikel.create') }}" class="btn">
-            <i class="fa-solid fa-plus"></i>
-            Tambah Panduan
-        </a>
+        <h2>Kelola Panduan</h2>
+        <p>Kelola panduan penyelesaian masalah perangkat, jaringan, dan aplikasi.</p>
     </div>
 
-    <form class="guide-filter" method="GET" action="{{ route('admin.artikel.index') }}">
-
-        <input
-            type="search"
-            name="cari"
-            placeholder="Cari judul atau deskripsi panduan..."
-            value="{{ $cari ?? '' }}"
-        >
-
-        <select name="kategori">
-            <option value="SEMUA">Semua Kategori</option>
-
-            @foreach(['HARDWARE', 'NETWORK', 'SOFTWARE'] as $kategoriItem)
-                <option
-                    value="{{ $kategoriItem }}"
-                    {{ strtoupper($kategori ?? 'SEMUA') === $kategoriItem ? 'selected' : '' }}
-                >
-                    {{ $kategoriItem }}
-                </option>
-            @endforeach
-        </select>
-
-        <button type="submit" class="btn">
-            Cari
-        </button>
-
-        <a href="{{ route('admin.artikel.index') }}" class="btn btn-secondary">
-            Reset
-        </a>
-
-    </form>
+    {{-- Notifikasi Sukses --}}
+    @if (session('success'))
+        <div class="alert success">
+            {{ session('success') }}
+        </div>
+    @endif
 
     <section class="panel guide-panel">
 
-        <div class="table-header">
+        {{-- Total Panduan --}}
+        <div class="table-header guide-list-header">
             <div>
-                <h3>Daftar Panduan</h3>
-                <p>Daftar panduan yang dapat dibaca oleh pengguna.</p>
+                <h3>Total Panduan</h3>
+                <p>{{ $artikels->count() }} panduan ditampilkan</p>
             </div>
 
-            <span class="guide-count">
-                {{ $artikels->count() }} Panduan
-            </span>
+            <a href="{{ route('admin.artikel.create') }}" class="btn guide-add-btn">
+                Tambah Panduan
+            </a>
         </div>
 
-        @forelse($artikels as $artikel)
+        {{-- Pencarian dan Filter --}}
+        <form class="guide-filter" method="GET" action="{{ route('admin.artikel.index') }}">
 
-            @php
-                $kategoriItem = strtoupper(trim($artikel->kategori));
+            <input type="search"
+                   name="cari"
+                   placeholder="Cari judul atau deskripsi panduan..."
+                   aria-label="Cari panduan"
+                   value="{{ $cari ?? '' }}">
 
-                $icon = match($kategoriItem) {
-                    'NETWORK' => 'fa-wifi',
-                    'HARDWARE' => 'fa-laptop',
-                    'SOFTWARE' => 'fa-gear',
-                    default => 'fa-book-open',
-                };
-            @endphp
+            <select name="kategori" aria-label="Kategori panduan">
+                <option value="SEMUA">Semua Kategori</option>
 
-            <div class="guide-card">
+                @foreach (['HARDWARE', 'NETWORK', 'SOFTWARE'] as $kategoriItem)
+                    <option value="{{ $kategoriItem }}"
+                        @selected(strtoupper($kategori ?? 'SEMUA') === $kategoriItem)>
+                        {{ ucfirst(strtolower($kategoriItem)) }}
+                    </option>
+                @endforeach
+            </select>
 
-                <div class="guide-card-content">
+            <button type="submit" class="btn guide-search-btn">Cari</button>
 
-                    <div class="guide-category-icon">
-                        <i class="fa-solid {{ $icon }}"></i>
-                    </div>
+            <a href="{{ route('admin.artikel.index') }}" class="btn guide-reset-btn">
+                Reset
+            </a>
+
+        </form>
+
+        {{-- Daftar Panduan --}}
+        <div class="guide-list">
+
+            @forelse ($artikels as $artikel)
+
+                @php
+                    $kategoriItem = strtolower(trim($artikel->kategori));
+                @endphp
+
+                <div class="guide-card">
 
                     <div class="guide-information">
 
-                        <span class="guide-category">
-                            {{ $kategoriItem }}
+                        <span class="guide-category category-{{ $kategoriItem }}">
+                            {{ ucfirst($kategoriItem) }}
                         </span>
 
                         <h3>{{ $artikel->judul }}</h3>
 
-                        <p>
-                            {{ Str::limit($artikel->deskripsi, 120) }}
-                        </p>
+                        <p>{{ Str::limit($artikel->deskripsi, 120) }}</p>
+
+                    </div>
+
+                    {{-- Tombol Aksi --}}
+                    <div class="guide-actions">
+
+                        <a href="{{ route('admin.artikel.show', $artikel->id) }}"
+                           class="btn btn-sm guide-view-btn">
+                            Lihat
+                        </a>
+
+                        <a href="{{ route('admin.artikel.edit', $artikel->id) }}"
+                           class="btn btn-sm guide-edit-btn">
+                            Edit
+                        </a>
+
+                        <form action="{{ route('admin.artikel.destroy', $artikel->id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Yakin ingin menghapus panduan ini?')">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn btn-sm guide-delete-btn">
+                                Hapus
+                            </button>
+
+                        </form>
 
                     </div>
 
                 </div>
 
-                <div class="guide-actions">
+            @empty
 
-                    <a
-                        href="{{ route('admin.artikel.show', $artikel->id) }}"
-                        class="btn btn-sm"
-                    >
-                        <i class="fa-solid fa-eye"></i>
-                        Lihat
-                    </a>
-
-                    <a
-                        href="{{ route('admin.artikel.edit', $artikel->id) }}"
-                        class="btn btn-sm btn-secondary"
-                    >
-                        <i class="fa-solid fa-pen"></i>
-                        Edit
-                    </a>
-
-                    <form
-                        action="{{ route('admin.artikel.destroy', $artikel->id) }}"
-                        method="POST"
-                        onsubmit="return confirm('Yakin ingin menghapus panduan ini?')"
-                    >
-                        @csrf
-                        @method('DELETE')
-
-                        <button type="submit" class="btn btn-sm btn-danger">
-                            <i class="fa-solid fa-trash"></i>
-                            Hapus
-                        </button>
-                    </form>
-
+                <div class="guide-empty">
+                    <p>Tidak ada panduan yang ditemukan.</p>
                 </div>
 
-            </div>
+            @endforelse
 
-        @empty
-
-            <div class="empty-state">
-                <i class="fa-solid fa-book-open"></i>
-                <p>Belum ada panduan yang tersedia.</p>
-                <span>Silakan tambahkan panduan baru melalui tombol Tambah Panduan.</span>
-            </div>
-
-        @endforelse
+        </div>
 
     </section>
 

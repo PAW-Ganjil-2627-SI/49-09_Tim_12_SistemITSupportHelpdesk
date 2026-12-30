@@ -7,10 +7,7 @@ use Illuminate\Http\Request;
 
 class ArtikelController extends Controller
 {
-    /**
-     * Menampilkan daftar panduan.
-     * Admin dan user memiliki halaman daftar masing-masing.
-     */
+    // Menampilkan daftar panduan berdasarkan role pengguna
     public function index(Request $request)
     {
         $cari = $request->input('cari');
@@ -35,52 +32,30 @@ class ArtikelController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        if (auth()->user()->role === 'admin') {
-            return view('admin.artikel.index', compact(
-                'artikels',
-                'cari',
-                'kategori'
-            ));
-        }
+        $halaman = auth()->user()->role === 'admin'
+            ? 'admin.artikel.index'
+            : 'user.artikel.index';
 
-        return view('user.artikel.index', compact(
-            'artikels',
-            'cari',
-            'kategori'
-        ));
+        return view($halaman, compact('artikels', 'cari', 'kategori'));
     }
 
-    /**
-     * Menampilkan form tambah panduan untuk admin.
-     */
+    // ADMIN - Menampilkan form tambah panduan
     public function create()
     {
         return view('admin.artikel.create');
     }
 
-    /**
-     * Menyimpan panduan baru.
-     */
+    // ADMIN - Menyimpan panduan baru
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'kategori' => 'required|in:NETWORK,HARDWARE,SOFTWARE',
-            'judul' => 'required|string|max:255',
-            'deskripsi' => 'required|string',
-            'langkah' => 'required|string',
-        ]);
-
-        Artikel::create($validated);
+        Artikel::create($this->validasiArtikel($request));
 
         return redirect()
             ->route('admin.artikel.index')
             ->with('success', 'Panduan berhasil ditambahkan.');
     }
 
-    /**
-     * Menampilkan detail panduan.
-     * Admin dan user menggunakan halaman detail yang sama.
-     */
+    // Menampilkan detail panduan untuk admin dan user
     public function show(string $id)
     {
         $artikel = Artikel::findOrFail($id);
@@ -88,9 +63,7 @@ class ArtikelController extends Controller
         return view('artikel.show', compact('artikel'));
     }
 
-    /**
-     * Menampilkan form edit panduan untuk admin.
-     */
+    // ADMIN - Menampilkan form edit panduan
     public function edit(string $id)
     {
         $artikel = Artikel::findOrFail($id);
@@ -98,20 +71,12 @@ class ArtikelController extends Controller
         return view('admin.artikel.edit', compact('artikel'));
     }
 
-    /**
-     * Memperbarui data panduan.
-     */
+    // ADMIN - Memperbarui panduan
     public function update(Request $request, string $id)
     {
-        $validated = $request->validate([
-            'kategori' => 'required|in:NETWORK,HARDWARE,SOFTWARE',
-            'judul' => 'required|string|max:255',
-            'deskripsi' => 'required|string',
-            'langkah' => 'required|string',
-        ]);
+        $validated = $this->validasiArtikel($request);
 
         $artikel = Artikel::findOrFail($id);
-
         $artikel->update($validated);
 
         return redirect()
@@ -119,17 +84,25 @@ class ArtikelController extends Controller
             ->with('success', 'Panduan berhasil diperbarui.');
     }
 
-    /**
-     * Menghapus panduan.
-     */
+    // ADMIN - Menghapus panduan
     public function destroy(string $id)
     {
         $artikel = Artikel::findOrFail($id);
-
         $artikel->delete();
 
         return redirect()
             ->route('admin.artikel.index')
             ->with('success', 'Panduan berhasil dihapus.');
+    }
+
+    // Validasi data tambah dan edit panduan
+    private function validasiArtikel(Request $request): array
+    {
+        return $request->validate([
+            'kategori' => 'required|in:NETWORK,HARDWARE,SOFTWARE',
+            'judul' => 'required|string|max:255',
+            'deskripsi' => 'required|string',
+            'langkah' => 'required|string',
+        ]);
     }
 }
