@@ -5,7 +5,7 @@
 
 <link rel="stylesheet" href="{{ asset('css/artikel.css') }}">
 
-<div class="guide-page guide-admin-page">
+<div class="guide-page guide-list-page">
 
     {{-- Header --}}
     <div class="guide-header">

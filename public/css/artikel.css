@@ -2,19 +2,19 @@
 HALAMAN KELOLA PANDUAN
 ======================================== */
 
-.guide-admin-page {
+.guide-list-page {
     width: 100%;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 /* Header */
 
-.guide-admin-page .guide-header {
+.guide-list-page .guide-header {
     display: block;
     margin-bottom: 20px;
 }
 
-.guide-admin-page .guide-header h2 {
+.guide-list-page .guide-header h2 {
     color: #1d385c;
     font-size: 26px;
     font-weight: 600;
@@ -23,7 +23,7 @@ HALAMAN KELOLA PANDUAN
     margin-bottom: 8px;
 }
 
-.guide-admin-page .guide-header p {
+.guide-list-page .guide-header p {
     color: #64748b;
     font-size: 14px;
 }
@@ -31,28 +31,28 @@ HALAMAN KELOLA PANDUAN
 
 /* Panel Daftar Panduan */
 
-.guide-admin-page .guide-panel {
+.guide-list-page .guide-panel {
     background: #ffffff;
     border: 1px solid #dce3ed;
     border-radius: 12px;
     padding: 20px;
 }
 
-.guide-admin-page .guide-list-header {
+.guide-list-page .guide-list-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
 }
 
-.guide-admin-page .guide-list-header h3 {
+.guide-list-page .guide-list-header h3 {
     font-size: 17px;
     font-weight: 700;
     color: #1d385c;
     margin-bottom: 5px;
 }
 
-.guide-admin-page .guide-list-header p {
+.guide-list-page .guide-list-header p {
     font-size: 13px;
     color: #64748b;
 }
@@ -60,21 +60,21 @@ HALAMAN KELOLA PANDUAN
 
 /* Tombol Tambah Panduan */
 
-.guide-admin-page .guide-add-btn {
+.guide-list-page .guide-add-btn {
     background: #1d385c;
     color: #ffffff;
     padding: 10px 17px;
     border-radius: 8px;
 }
 
-.guide-admin-page .guide-add-btn:hover {
+.guide-list-page .guide-add-btn:hover {
     background: #163055;
 }
 
 
 /* Pencarian dan Filter */
 
-.guide-admin-page .guide-filter {
+.guide-list-page .guide-filter {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -84,8 +84,8 @@ HALAMAN KELOLA PANDUAN
     margin-bottom: 18px;
 }
 
-.guide-admin-page .guide-filter input,
-.guide-admin-page .guide-filter select {
+.guide-list-page .guide-filter input,
+.guide-list-page .guide-filter select {
     height: 40px;
     padding: 10px 12px;
     border: 1px solid #cbd5e1;
@@ -95,40 +95,40 @@ HALAMAN KELOLA PANDUAN
     background: #ffffff;
 }
 
-.guide-admin-page .guide-filter input {
+.guide-list-page .guide-filter input {
     flex: 1;
     min-width: 0;
 }
 
-.guide-admin-page .guide-filter select {
+.guide-list-page .guide-filter select {
     min-width: 150px;
 }
 
-.guide-admin-page .guide-filter input:focus,
-.guide-admin-page .guide-filter select:focus {
+.guide-list-page .guide-filter input:focus,
+.guide-list-page .guide-filter select:focus {
     outline: none;
     border-color: #1d385c;
 }
 
-.guide-admin-page .guide-search-btn,
-.guide-admin-page .guide-reset-btn {
+.guide-list-page .guide-search-btn,
+.guide-list-page .guide-reset-btn {
     height: 40px;
     min-width: 70px;
 }
 
-.guide-admin-page .guide-reset-btn {
+.guide-list-page .guide-reset-btn {
     background: #e2e8f0;
     color: #334155;
 }
 
-.guide-admin-page .guide-reset-btn:hover {
+.guide-list-page .guide-reset-btn:hover {
     background: #cbd5e1;
 }
 
 
 /* Daftar Panduan */
 
-.guide-admin-page .guide-card {
+.guide-list-page .guide-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -137,24 +137,24 @@ HALAMAN KELOLA PANDUAN
     border-bottom: 1px solid #edf0f4;
 }
 
-.guide-admin-page .guide-card:last-child {
+.guide-list-page .guide-card:last-child {
     border-bottom: none;
 }
 
-.guide-admin-page .guide-information {
+.guide-list-page .guide-information {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.guide-admin-page .guide-information h3 {
+.guide-list-page .guide-information h3 {
     font-size: 15px;
     font-weight: 600;
     color: #1e293b;
     margin-bottom: 5px;
 }
 
-.guide-admin-page .guide-information p {
+.guide-list-page .guide-information p {
     font-size: 13px;
     color: #64748b;
     line-height: 1.6;
@@ -163,7 +163,7 @@ HALAMAN KELOLA PANDUAN
 
 /* Badge Kategori */
 
-.guide-admin-page .guide-category {
+.guide-list-page .guide-category {
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -175,17 +175,17 @@ HALAMAN KELOLA PANDUAN
     margin-bottom: 8px;
 }
 
-.guide-admin-page .category-hardware {
+.guide-list-page .category-hardware {
     background: #dbeafe;
     color: #1d4ed8;
 }
 
-.guide-admin-page .category-network {
+.guide-list-page .category-network {
     background: #ccfbf1;
     color: #0f766e;
 }
 
-.guide-admin-page .category-software {
+.guide-list-page .category-software {
     background: #ede9fe;
     color: #6d28d9;
 }
@@ -193,18 +193,18 @@ HALAMAN KELOLA PANDUAN
 
 /* Tombol Aksi */
 
-.guide-admin-page .guide-actions {
+.guide-list-page .guide-actions {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 0;
 }
 
-.guide-admin-page .guide-actions form {
+.guide-list-page .guide-actions form {
     margin: 0;
 }
 
-.guide-admin-page .guide-actions .btn {
+.guide-list-page .guide-actions .btn {
     width: 76px;
     height: 34px;
     padding: 6px 10px;
@@ -213,37 +213,37 @@ HALAMAN KELOLA PANDUAN
     font-weight: 600;
 }
 
-.guide-admin-page .guide-view-btn {
+.guide-list-page .guide-view-btn {
     background: #e2e8f0;
     color: #334155;
 }
 
-.guide-admin-page .guide-view-btn:hover {
+.guide-list-page .guide-view-btn:hover {
     background: #cbd5e1;
 }
 
-.guide-admin-page .guide-edit-btn {
+.guide-list-page .guide-edit-btn {
     background: #dbeafe;
     color: #1e40af;
 }
 
-.guide-admin-page .guide-edit-btn:hover {
+.guide-list-page .guide-edit-btn:hover {
     background: #bfdbfe;
 }
 
-.guide-admin-page .guide-delete-btn {
+.guide-list-page .guide-delete-btn {
     background: #fee2e2;
     color: #b91c1c;
 }
 
-.guide-admin-page .guide-delete-btn:hover {
+.guide-list-page .guide-delete-btn:hover {
     background: #fecaca;
 }
 
 
 /* Kondisi Data Kosong */
 
-.guide-admin-page .guide-empty {
+.guide-list-page .guide-empty {
     padding: 35px 15px;
     text-align: center;
     color: #64748b;
@@ -253,24 +253,24 @@ HALAMAN KELOLA PANDUAN
 /* Responsive */
 
 @media (max-width: 750px) {
-    .guide-admin-page .guide-panel {
+    .guide-list-page .guide-panel {
         padding: 15px;
     }
 
-    .guide-admin-page .guide-filter {
+    .guide-list-page .guide-filter {
         flex-wrap: wrap;
     }
 
-    .guide-admin-page .guide-filter input {
+    .guide-list-page .guide-filter input {
         flex-basis: 100%;
     }
 
-    .guide-admin-page .guide-card {
+    .guide-list-page .guide-card {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .guide-admin-page .guide-actions {
+    .guide-list-page .guide-actions {
         flex-wrap: wrap;
     }
 }
@@ -651,4 +651,20 @@ HALAMAN KELOLA PANDUAN
     .guide-detail-page .article-steps-content {
         padding: 15px;
     }
+}
+
+/* Tombol Baca Panduan - User */
+
+.guide-user-page .guide-actions .guide-read-btn {
+    width: auto;
+    min-width: 120px;
+    height: 34px;
+    padding: 6px 14px;
+    background: #1d385c;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.guide-user-page .guide-read-btn:hover {
+    background: #163055;
 }
