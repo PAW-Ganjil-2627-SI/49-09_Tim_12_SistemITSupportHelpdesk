@@ -13,6 +13,13 @@
         <p>Kelola panduan penyelesaian masalah perangkat, jaringan, dan aplikasi.</p>
     </div>
 
+    {{-- Notifikasi Sukses --}}
+    @if (session('success'))
+        <div class="alert success">
+            {{ session('success') }}
+        </div>
+    @endif
+
     <section class="panel guide-panel">
 
         {{-- Total Panduan --}}
