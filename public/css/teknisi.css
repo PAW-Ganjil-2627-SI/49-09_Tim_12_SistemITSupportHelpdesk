@@ -1,0 +1,274 @@
+/* ========================================
+   MODUL TEKNISI
+   ======================================== */
+
+/* Typography */
+.technician-page {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1e293b;
+}
+
+/* ========================================
+   HEADER HALAMAN
+   ======================================== */
+
+.technician-page .technician-header {
+    margin-bottom: 20px;
+}
+
+.technician-page .technician-header h2 {
+    margin: 0 0 6px;
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.4px;
+    text-transform: none;
+}
+
+.technician-page .technician-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   PANEL DAFTAR TEKNISI
+   ======================================== */
+
+.technician-page .technician-panel {
+    margin-top: 0;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+/* Header tabel */
+.technician-page .technician-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+/* Informasi jumlah teknisi */
+.technician-page .technician-list-header .technician-count {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.technician-page .technician-count strong {
+    color: #1d385c;
+    font-weight: 600;
+}
+
+/* ========================================
+   TOMBOL TAMBAH TEKNISI
+   ======================================== */
+
+.technician-page .technician-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background: #1d385c;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.technician-page .technician-add-btn:hover {
+    background: #142b49;
+    color: #ffffff;
+}
+
+/* ========================================
+   TABEL TEKNISI
+   ======================================== */
+
+.technician-page .table-responsive {
+    overflow-x: auto;
+}
+
+.technician-page table {
+    width: 100%;
+}
+
+.technician-page table th,
+.technician-page table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+/* Header tabel */
+.technician-page table th {
+    background: #eef2f7;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* Kolom nomor */
+.technician-page table th:first-child,
+.technician-page table td:first-child {
+    width: 48px;
+}
+
+/* Nama teknisi */
+.technician-page .technician-name {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* ========================================
+   BADGE KEAHLIAN
+   ======================================== */
+
+.technician-page .technician-skill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Hardware */
+.technician-page .skill-hardware {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Network */
+.technician-page .skill-network {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+/* Software / Database */
+.technician-page .skill-db,
+.technician-page .skill-software {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+/* ========================================
+   BADGE KETERSEDIAAN
+   ======================================== */
+
+.technician-page .technician-availability {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: #eef2f7;
+    color: #334155;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ========================================
+   TOMBOL AKSI
+   ======================================== */
+
+.technician-page .technician-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.technician-page .technician-actions form {
+    margin: 0;
+}
+
+.technician-page .technician-edit-btn,
+.technician-page .technician-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 76px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* Tombol edit */
+.technician-page .technician-edit-btn {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.technician-page .technician-edit-btn:hover {
+    background: #bfdbfe;
+    color: #1e3a8a;
+}
+
+/* Tombol hapus */
+.technician-page .technician-delete-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.technician-page .technician-delete-btn:hover {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+/* Konsistensi font tombol */
+.technician-page button,
+.technician-page .btn {
+    font-family: inherit;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.technician-page .empty {
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 768px) {
+    .technician-page .technician-panel {
+        padding: 16px;
+    }
+
+    .technician-page .technician-list-header {
+        gap: 12px;
+    }
+
+    .technician-page table {
+        min-width: 760px;
+    }
+}
