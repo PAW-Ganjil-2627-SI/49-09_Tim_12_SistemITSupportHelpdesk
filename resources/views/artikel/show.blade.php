@@ -3,39 +3,36 @@
 
 @section('content')
 
+<link rel="stylesheet" href="{{ asset('css/artikel.css') }}">
+
 @php
-    $kategori = strtoupper(trim($artikel->kategori));
+    $kategori = strtolower(trim($artikel->kategori));
+    $isAdmin = auth()->user()->role === 'admin';
 
-    $icon = match($kategori) {
-        'NETWORK'  => 'fa-wifi',
-        'HARDWARE' => 'fa-laptop',
-        'SOFTWARE' => 'fa-gear',
-        default    => 'fa-book-open',
-    };
-
-    $backUrl = auth()->user()->role === 'admin'
+    $backUrl = $isAdmin
         ? route('admin.artikel.index')
         : route('user.artikel.index');
 @endphp
 
-<div class="article-detail-wrapper">
+<div class="article-detail-wrapper guide-detail-page">
 
-    <a href="{{ $backUrl }}" class="article-back-link">
-        <i class="fa-solid fa-arrow-left"></i>
-        Kembali ke Daftar Panduan
-    </a>
+    {{-- Breadcrumb --}}
+    <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ $backUrl }}">
+            {{ $isAdmin ? 'Kelola Panduan' : 'Panduan' }}
+        </a>
+
+        <span aria-hidden="true">&gt;</span>
+        <span aria-current="page">Detail Panduan</span>
+    </nav>
 
     <article class="article-detail-card">
 
         {{-- Informasi Panduan --}}
         <div class="article-detail-header">
 
-            <div class="article-category-icon">
-                <i class="fa-solid {{ $icon }}"></i>
-            </div>
-
-            <span class="badge badge-{{ strtolower($kategori) }}">
-                {{ $kategori }}
+            <span class="guide-category category-{{ $kategori }}">
+                {{ ucfirst($kategori) }}
             </span>
 
             <h1>{{ $artikel->judul }}</h1>
@@ -52,16 +49,7 @@
         <section class="article-steps">
 
             <div class="article-section-heading">
-
-                <div class="article-section-icon">
-                    <i class="fa-solid fa-list-check"></i>
-                </div>
-
-                <div>
-                    <h2>Langkah Penyelesaian</h2>
-                    <p>Ikuti panduan berikut untuk mengatasi masalah secara bertahap.</p>
-                </div>
-
+                <h2>Langkah Penyelesaian</h2>
             </div>
 
             <div class="article-steps-content">
@@ -73,12 +61,9 @@
         {{-- Catatan Bantuan --}}
         <div class="article-tip-box">
 
-            <div class="article-tip-icon">
-                <i class="fa-solid fa-lightbulb"></i>
-            </div>
-
             <div>
                 <h3>Catatan Bantuan</h3>
+
                 <p>
                     Ikuti setiap langkah secara berurutan.
                     Jika masalah belum terselesaikan, silakan buat laporan

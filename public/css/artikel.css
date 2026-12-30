@@ -471,3 +471,184 @@ HALAMAN KELOLA PANDUAN
         flex-wrap: wrap;
     }
 }
+
+/* ========================================
+   HALAMAN DETAIL PANDUAN
+======================================== */
+
+.guide-detail-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* Breadcrumb */
+
+.guide-detail-page .guide-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.guide-detail-page .guide-breadcrumb a {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 400;
+}
+
+.guide-detail-page .guide-breadcrumb a:hover {
+    color: #1d385c;
+}
+
+.guide-detail-page .guide-breadcrumb [aria-current="page"] {
+    color: #1d385c;
+    font-weight: 700;
+}
+
+
+/* Card Detail Panduan */
+
+.guide-detail-page .article-detail-card {
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+}
+
+.guide-detail-page .article-detail-header {
+    display: block;
+}
+
+.guide-detail-page .article-detail-header h1 {
+    color: #1d385c;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 12px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.guide-detail-page .article-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+
+/* Badge Kategori */
+
+.guide-detail-page .guide-category {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.guide-detail-page .category-hardware {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.guide-detail-page .category-network {
+    background: #ccfbf1;
+    color: #0f766e;
+}
+
+.guide-detail-page .category-software {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.guide-detail-page .category-account {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+
+/* Garis Pemisah */
+
+.guide-detail-page .article-divider {
+    height: 1px;
+    background: #dce3ed;
+    margin: 24px 0;
+}
+
+
+/* Langkah Penyelesaian */
+
+.guide-detail-page .article-steps {
+    margin-bottom: 24px;
+}
+
+.guide-detail-page .article-section-heading {
+    margin-bottom: 14px;
+}
+
+.guide-detail-page .article-section-heading h2 {
+    color: #1d385c;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.guide-detail-page .article-steps-content {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+
+/* Catatan Bantuan */
+
+.guide-detail-page .article-tip-box {
+    display: block;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 16px 20px;
+}
+
+.guide-detail-page .article-tip-box h3 {
+    color: #1d385c;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.guide-detail-page .article-tip-box p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .guide-detail-page .article-detail-card {
+        padding: 17px;
+    }
+
+    .guide-detail-page .article-detail-header h1 {
+        font-size: 22px;
+    }
+
+    .guide-detail-page .article-steps-content {
+        padding: 15px;
+    }
+}
