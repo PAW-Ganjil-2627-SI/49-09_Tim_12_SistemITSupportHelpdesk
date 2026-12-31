@@ -6,6 +6,8 @@ use App\Models\Teknisi;
 use App\Models\LaporanMasalah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 
 class TeknisiController extends Controller
 {
@@ -70,14 +72,10 @@ class TeknisiController extends Controller
     // USER - Menampilkan pilihan teknisi
     public function pilih(Request $request)
     {
-        $request->validate([
-            'laporan_id' => 'required|integer|exists:laporan_masalah,id',
-        ]);
-
-        $laporan = LaporanMasalah::with('kategori')
-            ->where('id', $request->query('laporan_id'))
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+        $laporan = $this->laporanDraft($request);
+        if (!$laporan) {
+            return $this->draftTidakTersedia();
+        }
 
         [$kategori, $target, $keahlian, $durasiDiizinkan] =
             $this->kriteriaTeknisi($laporan);
@@ -87,8 +85,10 @@ class TeknisiController extends Controller
             ->orderBy('ketersediaan', 'asc')
             ->get();
 
+        $draftId = $request->input('draft_id');
+
         return view('teknisi.pilih', compact(
-            'laporan',
+            'draftId',
             'teknisis',
             'kategori',
             'target'
@@ -98,33 +98,74 @@ class TeknisiController extends Controller
     // USER - Menyimpan teknisi pilihan
     public function simpanPilihan(Request $request)
     {
-        $request->validate([
-            'teknisi_id' => 'required|exists:teknisis,id',
-            'laporan_id' => 'required|exists:laporan_masalah,id',
-        ]);
+        $laporan = $this->laporanDraft($request);
+        if (!$laporan) {
+            return $this->draftTidakTersedia();
+        }
 
-        $laporan = LaporanMasalah::with('kategori')
-            ->where('id', $request->laporan_id)
-            ->where('user_id', Auth::id())
-            ->firstOrFail();
+        $data = $request->validate([
+            'teknisi_id' => 'required|integer|exists:teknisis,id',
+        ]);
 
         [$kategori, $target, $keahlian, $durasiDiizinkan] =
             $this->kriteriaTeknisi($laporan);
 
-        $teknisi = Teknisi::where('id', $request->teknisi_id)
-            ->where('keahlian', $keahlian)
-            ->whereIn('ketersediaan', $durasiDiizinkan)
-            ->firstOrFail();
+        DB::transaction(function () use ($laporan, $data, $keahlian, $durasiDiizinkan) {
+            $teknisi = Teknisi::where('id', $data['teknisi_id'])
+                ->where('keahlian', $keahlian)
+                ->whereIn('ketersediaan', $durasiDiizinkan)
+                ->lockForUpdate()
+                ->firstOrFail();
 
-        $laporan->update([
-            'teknisi_id' => $teknisi->id,
-        ]);
+            $laporan->teknisi()->associate($teknisi);
+            $laporan->save();
+        });
+
+        $request->session()->forget('laporan_draft');
 
         return view('teknisi.feedback', [
-            'teknisi'     => $teknisi,
+            'teknisi'     => $laporan->teknisi,
             'kontak_user' => $laporan->kontak_user,
             'kategori'    => $kategori,
             'target'      => $target,
+        ]);
+    }
+
+    private function laporanDraft(Request $request): ?LaporanMasalah
+    {
+        $draft = $request->session()->get('laporan_draft');
+        if (!is_array($draft) || !isset($draft['id'], $draft['user_id'], $draft['expires_at'], $draft['data'])) {
+            return null;
+        }
+
+        // Permintaan dari tab lama tidak boleh menghapus draft yang lebih baru.
+        if ($draft['id'] !== $request->input('draft_id') || $draft['user_id'] !== Auth::id()) {
+            return null;
+        }
+
+        if ($draft['expires_at'] <= now()->timestamp || !is_array($draft['data'])) {
+            $request->session()->forget('laporan_draft');
+            return null;
+        }
+
+        $validator = Validator::make($draft['data'], LaporanMasalahController::aturanLaporan());
+        if ($validator->fails()) {
+            $request->session()->forget('laporan_draft');
+            return null;
+        }
+
+        $laporan = new LaporanMasalah($validator->validated());
+        $laporan->user_id = Auth::id();
+        $laporan->judul = 'Laporan: ' . $laporan->kategori->nama_kategori;
+        $laporan->status = 'On Progress';
+
+        return $laporan;
+    }
+
+    private function draftTidakTersedia()
+    {
+        return redirect()->route('user.laporan.create')->withErrors([
+            'draft' => 'Draft laporan tidak tersedia atau sudah kedaluwarsa. Silakan isi kembali formulir laporan.',
         ]);
     }
 

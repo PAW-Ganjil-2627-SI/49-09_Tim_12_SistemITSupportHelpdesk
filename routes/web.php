@@ -46,12 +46,12 @@ Route::middleware(['auth', 'role:admin'])
     ->name('admin.')
     ->group(function () {
 
-        // Dashboard lama diarahkan ke Detail Laporan
+        // Dashboard lama diarahkan ke Kelola Laporan Masalah
         Route::get('/dashboard', function () {
             return redirect()->route('admin.laporan.index');
         })->name('dashboard');
 
-        // Detail Laporan
+        // Kelola Laporan Masalah
         Route::get('/laporan', [LaporanMasalahController::class, 'index'])
             ->name('laporan.index');
 
@@ -130,14 +130,17 @@ Route::middleware(['auth', 'role:user'])
             ->name('laporan.create');
 
         Route::post('/laporan/simpan', [LaporanMasalahController::class, 'store'])
+            ->block()
             ->name('laporan.store');
 
 
         // Pilih Teknisi
         Route::get('/teknisi/pilih', [TeknisiController::class, 'pilih'])
+            ->block()
             ->name('teknisi.pilih');
 
         Route::post('/teknisi/pilih', [TeknisiController::class, 'simpanPilihan'])
+            ->block()
             ->name('teknisi.pilih.store');
 
 

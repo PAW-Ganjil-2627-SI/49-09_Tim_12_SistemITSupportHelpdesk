@@ -31,7 +31,7 @@ class AuthController extends Controller
         )) {
             $request->session()->regenerate();
 
-            // Admin langsung masuk ke halaman Detail Laporan
+            // Admin langsung masuk ke halaman Kelola Laporan Masalah
             if (Auth::user()->role === 'admin') {
                 return redirect()->route('admin.laporan.index');
             }

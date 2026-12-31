@@ -290,7 +290,90 @@
 /* Pagination */
 
 .report-admin-page .report-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 18px;
+    color: #64748b;
+    font-size: 13px;
+    container-type: inline-size;
+}
+
+.report-admin-page .report-page-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+}
+
+.report-admin-page .report-page-links > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 6px;
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.report-admin-page .report-page-links svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.report-admin-page .report-page-links a:hover {
+    background: #eaf0f6;
+    color: #1d385c;
+}
+
+.report-admin-page .report-page-links a:focus-visible {
+    outline: 2px solid #1d385c;
+    outline-offset: 2px;
+}
+
+.report-admin-page .report-page-links [aria-current="page"] {
+    background: #1d385c;
+    border-color: #1d385c;
+    color: #fff;
+}
+
+.report-admin-page .report-page-links [aria-disabled="true"] {
+    background: #f8fafc;
+    color: #94a3b8;
+}
+
+.report-admin-page .report-page-links .report-page-gap {
+    min-width: 0;
+    border: none;
+}
+
+@container (max-width: 460px) {
+    .report-admin-page .report-page-links {
+        width: 100%;
+    }
+
+    .report-admin-page .report-page-summary {
+        width: 100%;
+        text-align: center;
+    }
+
+    .report-admin-page .report-page-links .report-page-distant,
+    .report-admin-page .report-page-links .report-page-gap {
+        display: none;
+    }
 }
 
 
