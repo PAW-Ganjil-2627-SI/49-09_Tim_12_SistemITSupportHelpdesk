@@ -19,7 +19,7 @@
     {{-- Breadcrumb --}}
     <nav class="guide-breadcrumb" aria-label="Breadcrumb">
         <a href="{{ $backUrl }}">
-            {{ $isAdmin ? 'Kelola Panduan' : 'Panduan' }}
+            {{ $isAdmin ? 'Kelola Panduan' : 'Panduan IT Support' }}
         </a>
 
         <span aria-hidden="true">&gt;</span>

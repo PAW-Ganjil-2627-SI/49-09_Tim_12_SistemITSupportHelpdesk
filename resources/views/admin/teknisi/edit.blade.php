@@ -10,7 +10,7 @@
     {{-- Header dan Breadcrumb --}}
     <div class="technician-form-header">
         <nav class="technician-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('admin.teknisi.index') }}">Data Teknisi</a>
+            <a href="{{ route('admin.teknisi.index') }}">Kelola Data Teknisi</a>
             <span aria-hidden="true">&gt;</span>
             <span aria-current="page">Edit Teknisi</span>
         </nav>

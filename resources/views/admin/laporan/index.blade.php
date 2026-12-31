@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Detail Laporan')
+@section('title', 'Kelola Laporan Masalah')
 
 @section('content')
 
@@ -9,7 +9,7 @@
 
     {{-- Header --}}
     <div class="report-header">
-        <h2>Detail Laporan</h2>
+        <h2>Kelola Laporan Masalah</h2>
         <p>Kelola laporan masalah IT, penugasan teknisi, dan status penyelesaian laporan.</p>
     </div>
 
