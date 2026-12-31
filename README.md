@@ -1,246 +1,233 @@
-# Sistem IT Support & Helpdesk
+# Sistem IT Support Helpdesk
 
-A Laravel web application developed as a university group project to organize IT issue reports, technician selection, and troubleshooting guides. Users submit problems and select eligible support staff, while administrators manage reports, technician records, and knowledge-base content.
+**Tugas Besar Pemrograman Aplikasi Web (PAW) · Tim 12 · SI-49-09**
 
-This documentation describes the Laravel application in the repository root, using its routes, controllers, models, migrations, and seeders as the source of truth.
+## 1. Deskripsi Project
 
-## Main Features
+Sistem IT Support Helpdesk membantu pengguna melaporkan gangguan perangkat keras, jaringan, dan aplikasi melalui satu layanan berbasis web. Pengguna dapat membaca panduan penanganan masalah atau mengirim laporan dan memilih teknisi yang sesuai dengan kebutuhan mereka.
 
-- **Authentication and roles:** registration, login, remember-me login, logout, and separate `admin` and `user` routes. New registrations receive the `user` role.
-- **Issue reporting:** users submit a Hardware, Network, or Software problem with a description, contact details, and a priority of `6 Jam`, `24 Jam`, or `48 Jam`.
-- **Technician selection:** eligible technicians are filtered by expertise and availability; the selected technician is saved to the user's report.
-- **Report administration:** administrators can search reports by reporter, category, or title; filter by status; view paginated results and report counts; edit or delete reports; and switch status between `On Progress` and `Selesai`.
-- **Technician administration:** administrators can create, view, update, and delete technician records.
-- **Troubleshooting guides:** administrators maintain articles, while both roles can search, filter, and read guides.
+Administrator dapat memantau status laporan, mengelola data teknisi, dan memperbarui panduan. Dengan informasi yang terpusat, administrator dapat melihat siapa yang menangani setiap laporan dan masalah mana yang masih memerlukan tindak lanjut.
 
-## Modules
+## 2. Anggota Kelompok dan Pembagian Modul
 
-### Kategori Masalah IT
+| Posisi | Nama Lengkap | NIM | Modul Individual |
+| --- | --- | --- | --- |
+| Individu A | Meli Aulia | 102022500048 | Modul Kategori Masalah IT |
+| Individu B | Mytha Ananda | 102022500148 | Modul Teknisi / Support Staff |
+| Individu C | Adelia Nagisa Antasia Br Ginting | 102022500139 | Modul Knowledge Base / FAQ |
 
-The `KategoriMasalah` model stores category names, descriptions, and priority values in `kategori_masalah`. The report form uses three categories: **Hardware**, **Network**, and **Software**. Users choose the priority for each report separately.
+## 3. Teknologi yang Digunakan
 
-`KategoriController` and category management views contain search, create/update, and delete logic. However, category management routes are **not registered in `routes/web.php`**, so these screens are not currently available through the application's routed interface. Initial categories are supplied by `KategoriMasalahSeeder`.
+| Teknologi | Penggunaan |
+| --- | --- |
+| PHP dan Laravel | PHP `^8.3` dan Laravel `^13.17` sesuai [composer.json](composer.json). Versi Laravel yang terkunci di [composer.lock](composer.lock) adalah 13.43.0. |
+| MySQL dan Eloquent ORM | Penyimpanan data dan relasi antarmodel. Laravel menggunakan migration untuk membuat tabel dan seeder untuk mengisi data awal. |
+| Blade, HTML, CSS, dan JavaScript | Tampilan aplikasi menggunakan Blade dan CSS di `public/css`. JavaScript menangani interaksi formulir, termasuk tombol tampilkan kata sandi. |
+| Font Awesome 6.5.2 | Ikon pada halaman autentikasi dan sidebar, dimuat melalui CDN. |
+| Composer dan PHPUnit | Composer mengelola dependensi PHP. PHPUnit 12.5.45 menjalankan pengujian otomatis. |
 
-### Teknisi / Support Staff
+## 4. Modul Individual
 
-The `Teknisi` model stores a technician's name, expertise, internal contact, and availability in hours. Administrators manage these records at `/admin/teknisi`.
+### 4.1 Modul Kategori Masalah IT
 
-After submitting a report, a user selects a technician whose expertise matches the report category:
+> Dokumentasi modul ini akan dilengkapi oleh Meli Aulia.
 
-| Report category | Technician expertise |
+### 4.2 Modul Teknisi / Support Staff
+
+Administrator mengelola data teknisi melalui menu **Kelola Teknisi** di `/admin/teknisi`. Setiap teknisi memiliki nama, keahlian, nomor kontak internal, dan ketersediaan penanganan selama 6, 24, atau 48 jam.
+
+**Pengelolaan data teknisi (CRUD)**
+
+| Operasi | Tindakan administrator |
+| --- | --- |
+| Create | Menambahkan teknisi melalui tombol **Tambah Teknisi**. |
+| Read | Melihat jumlah teknisi dan daftar lengkap beserta keahlian, kontak, dan ketersediaannya. |
+| Update | Mengubah data teknisi melalui tombol **Edit**. |
+| Delete | Menghapus data melalui tombol **Hapus** setelah menyetujui dialog konfirmasi. |
+
+Semua kolom wajib diisi. Nomor kontak harus terdiri dari 10–255 digit. Jika administrator menghapus teknisi yang sudah menangani laporan, laporan tetap tersimpan dan kolom teknisi pada daftar laporan menampilkan **Belum dipilih**.
+
+**Pemilihan teknisi**
+
+Setelah pengguna mengisi formulir **Laporkan Masalah**, sistem menyimpan data sementara sebagai draf dalam sesi dan membuka halaman **Pilih Teknisi**. Sistem menyaring teknisi berdasarkan dua kriteria berikut.
+
+| Kategori masalah | Keahlian teknisi |
 | --- | --- |
 | Hardware | Hardware |
 | Network | Network |
-| Software | DB |
+| Software | DB, ditampilkan sebagai **Software / DB** |
 
-Availability is matched against the report's requested priority:
-
-| Report priority | Eligible availability values |
+| Prioritas penanganan | Ketersediaan teknisi yang memenuhi syarat |
 | --- | --- |
-| 6 Jam | 6 hours |
-| 24 Jam | 6 or 24 hours |
-| 48 Jam | 6, 24, or 48 hours |
+| 6 Jam | 6 jam |
+| 24 Jam | 6 atau 24 jam |
+| 48 Jam | 6, 24, atau 48 jam |
 
-The application checks report ownership and technician eligibility when saving a selection, then displays a confirmation page. Technicians are managed records; the current authentication roles are `admin` and `user`.
+Pilihan diurutkan dari durasi terpendek. Sebagai contoh, untuk masalah **Network** dengan prioritas **24 Jam**, pengguna dapat memilih teknisi Network dengan ketersediaan 6 atau 24 jam. Jika tidak ada teknisi yang sesuai, pengguna dapat kembali ke formulir laporan.
 
-### Knowledge Base / FAQ
+**Konfirmasi dan penyimpanan laporan**
 
-This module is implemented as **Panduan** articles through `ArtikelController` and the `Artikel` model. Each article contains a category, title, description, and troubleshooting steps. Supported article categories are `NETWORK`, `HARDWARE`, and `SOFTWARE`.
+**Setiap laporan baru wajib memiliki teknisi yang dipilih pengguna saat disimpan ke database.** Mengisi formulir saja belum menghasilkan laporan di database.
 
-Administrators create, edit, delete, and read articles at `/admin/artikel`. Users access guides at `/user/artikel`. Both lists support title/description search and category filtering. There is no separate question-and-answer FAQ model or FAQ workflow.
+1. Pengguna memilih satu teknisi dan menekan **Konfirmasi Pilihan**.
+2. Sistem memeriksa kepemilikan dan masa berlaku draf, memvalidasi ulang data laporan, serta memastikan teknisi masih memenuhi kriteria keahlian dan ketersediaan.
+3. Jika valid, sistem menyimpan laporan beserta `teknisi_id` dalam satu transaksi dengan status **On Progress**, lalu menghapus draf dari sesi.
+4. Halaman konfirmasi menampilkan kategori, prioritas, nama dan keahlian teknisi, serta kontak teknisi dan pengguna. Tombol **Selesai** mengarahkan pengguna kembali ke formulir laporan.
 
-### Laporan Masalah
+Jika pengguna meninggalkan halaman sebelum konfirmasi atau memilih teknisi yang tidak sesuai, sistem tidak menyimpan laporan. Jika draf hilang, kedaluwarsa, atau sudah digunakan, sistem mengarahkan pengguna kembali ke formulir dengan pesan penjelasan.
 
-`LaporanMasalah` connects a report to its user, category, and optional technician. New reports receive an automatically generated title and the status `On Progress`. Administrators manage reports at `/admin/laporan` and can mark them `Selesai`.
+Implementasi utama tersedia di [TeknisiController](app/Http/Controllers/TeknisiController.php), [LaporanMasalahController](app/Http/Controllers/LaporanMasalahController.php), dan [halaman pemilihan teknisi](resources/views/teknisi/pilih.blade.php).
 
-## Tech Stack
+### 4.3 Modul Knowledge Base / FAQ
 
-| Layer | Technology used in the repository |
-| --- | --- |
-| Backend | PHP `^8.3`, Laravel `^13.17` |
-| Views | Blade templates, HTML, JavaScript |
-| Styling | Custom CSS in `public/css`; Font Awesome loaded by the main layout |
-| Frontend tooling | Vite `^8.0.0`, Laravel Vite Plugin `^3.1`, Tailwind CSS `^4.0.0` |
-| Database | MySQL, Eloquent ORM, Laravel migrations and seeders |
-| Authentication | Laravel session authentication and custom role middleware |
-| Development tools | Composer, npm, Laravel Pint, PHPUnit `^12.5.12` |
+> Dokumentasi modul ini akan dilengkapi oleh Adelia Nagisa Antasia Br Ginting.
 
-The active application layouts load custom CSS directly from `public/css`. The repository also includes Vite entry points in `resources/css` and `resources/js`.
+## 5. Fitur Pendukung dan Integrasi Sistem
 
-## Installation
+### 5.1 Laporan Masalah IT
 
-### 1. Prerequisites
+> Dokumentasi fitur ini akan dilengkapi oleh Meli Aulia.
 
-Install PHP 8.3 or a compatible newer version, Composer, MySQL, Git, and Node.js/npm compatible with the dependencies in `package.json`. Enable PHP's MySQL PDO driver (`pdo_mysql`) and the extensions required by Composer dependencies. Laragon can provide the local PHP and MySQL environment on Windows.
+### 5.2 Authentication dan Hak Akses
 
-Use MySQL for this application: migrations use `ALTER TABLE ... MODIFY ... ENUM`, and report category ordering uses `FIELD(...)`. The current code is not portable to SQLite without changes.
+> Dokumentasi fitur ini akan dilengkapi oleh Meli Aulia.
 
-### 2. Get the project and install dependencies
+## 6. Panduan Instalasi
 
-```sh
-git clone https://github.com/mythaananda/WAD-AISD-MYTHA-102022500148.git
-cd WAD-AISD-MYTHA-102022500148
+Panduan ini menggunakan Windows dan terminal bawaan Laragon (CMD/Cmder). Buka **Terminal** dari jendela Laragon dan jalankan perintah berikut.
+
+### Langkah 1 — Siapkan lingkungan lokal
+
+Pastikan Git, PHP 8.3 yang kompatibel dengan `composer.json`, Composer, dan MySQL tersedia. Aktifkan ekstensi PHP `pdo_mysql` untuk aplikasi dan `pdo_sqlite` untuk pengujian otomatis. Jalankan MySQL melalui Laragon.
+
+```cmd
+git --version
+php -v
+composer -V
+mysql --version
+```
+
+Jika Composer belum tersedia, instal melalui [Composer untuk Windows](https://getcomposer.org/download/) dan pilih executable PHP yang digunakan Laragon. Buka kembali terminal setelah instalasi.
+
+### Langkah 2 — Clone repository dan instal dependensi
+
+```cmd
+cd /d C:\laragon\www
+git clone https://github.com/PAW-Ganjil-2627-SI/49-09_Tim_12_SistemITSupportHelpdesk.git
+cd 49-09_Tim_12_SistemITSupportHelpdesk
 composer install
-npm install --ignore-scripts
 ```
 
-Run the following commands from this root directory, where `artisan` and `composer.json` are located.
+Jalankan langkah berikutnya dari folder project yang berisi `artisan` dan `composer.json`.
 
-### 3. Configure `.env`
+**`npm install` dan `npm run build` tidak diperlukan untuk menjalankan halaman utama aplikasi.** Layout aktif memuat CSS dari `public/css` dan JavaScript dari template Blade. Vite dan Tailwind CSS tersedia untuk pengembangan aset di `resources/css` dan `resources/js`.
 
-For a new checkout, copy the example configuration:
+### Langkah 3 — Konfigurasi environment dan application key
 
-```sh
-cp .env.example .env
+Salin contoh konfigurasi untuk instalasi baru. Jika file `.env` sudah ada, sesuaikan isinya tanpa menimpa file tersebut.
+
+```cmd
+copy .env.example .env
 ```
 
-On Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-If `.env` already exists, update it instead of overwriting it. Configure the following values for your local environment:
+Atur koneksi ke MySQL lokal di `.env`. Ganti placeholder nama pengguna dan kata sandi sesuai instalasi MySQL Anda. Jika akun lokal tidak memakai kata sandi, kosongkan nilai `DB_PASSWORD`.
 
 ```dotenv
-APP_NAME="Sistem IT Support & Helpdesk"
+APP_NAME="Sistem IT Support Helpdesk"
 APP_ENV=local
-APP_KEY=
-APP_DEBUG=true
 APP_URL=http://localhost:8000
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=it_helpdesk
-DB_USERNAME=root
-DB_PASSWORD=
+DB_DATABASE=it_helpdesk_tim12
+DB_USERNAME=<nama_pengguna_mysql>
+DB_PASSWORD=<kata_sandi_mysql>
 
 SESSION_DRIVER=database
 CACHE_STORE=database
 QUEUE_CONNECTION=database
-MAIL_MAILER=log
 ```
 
-Replace the database credentials with those for your MySQL installation. The empty password shown above matches `.env.example` and should only be used if your local database is configured that way. Keep `.env` out of version control.
+Buat kunci aplikasi untuk instalasi baru dan bersihkan cache konfigurasi. Simpan `.env` secara lokal di luar version control.
 
-Generate the application key and clear any cached configuration:
-
-```sh
+```cmd
 php artisan key:generate
 php artisan config:clear
 ```
 
-### 4. Create the database and run migrations
+### Langkah 4 — Buat database dan jalankan migration
 
-Start MySQL and create the database through your SQL client or database administration tool:
+Gunakan MySQL karena migration memakai sintaks `ALTER TABLE ... MODIFY ... ENUM` dan aplikasi menggunakan fungsi `FIELD()` untuk mengurutkan kategori. Jalankan SQL berikut melalui klien MySQL atau pengelola database Laragon.
 
 ```sql
-CREATE DATABASE IF NOT EXISTS it_helpdesk
+CREATE DATABASE it_helpdesk_tim12
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 ```
 
-Run the migrations:
+Jika menggunakan nama database lain, sesuaikan `DB_DATABASE` di `.env`. Setelah itu, buat tabel aplikasi dan isi data awal.
 
-```sh
+```cmd
 php artisan migrate
-```
-
-Migrations create the application tables (`users`, `kategori_masalah`, `teknisis`, `artikel`, and `laporan_masalah`) along with Laravel's session, cache, queue, and supporting tables. Later migrations add roles, availability, contact information, report priority, and technician relationships, and update the permitted report statuses.
-
-### 5. Seed initial data
-
-```sh
 php artisan db:seed
 ```
 
-`DatabaseSeeder` creates the demo accounts and calls the following seeders:
+> **Peringatan:** `php artisan migrate:fresh --seed` menghapus seluruh tabel pada database yang sedang digunakan sebelum membuat ulang tabel dan mengisi data awal. Gunakan hanya pada database baru atau database pengujian yang boleh dikosongkan. Untuk instalasi biasa, gunakan dua perintah di atas.
 
-| Seeder | Initial data |
-| --- | --- |
-| `KategoriMasalahSeeder` | Hardware (`24 Jam`), Software (`48 Jam`), and Network (`6 Jam`) |
-| `TeknisiSeeder` | Nine technicians covering Hardware, Network, and DB, each with 6-, 24-, and 48-hour availability options |
+### Langkah 5 — Jalankan aplikasi
 
-The category seeder skips insertion if any category already exists. The technician seeder creates missing records by technician name. Demo accounts are created only when their email addresses do not already exist; rerunning the seeder does not reset existing passwords.
-
-Individual seeders can also be run:
-
-```sh
-php artisan db:seed --class=KategoriMasalahSeeder
-php artisan db:seed --class=TeknisiSeeder
-```
-
-No article or report seeder is included. Add guides through an administrator account and submit reports through a user account.
-
-### 6. Build assets and run Laravel
-
-```sh
-npm run build
+```cmd
 php artisan serve
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Guests are redirected to `/login`. After login, administrators go to `/admin/laporan`, and users go to `/user/laporan/tambah`.
+Buka [http://localhost:8000](http://localhost:8000). Pengunjung yang belum login diarahkan ke halaman **Login**. Setelah login, administrator masuk ke **Kelola Laporan Masalah** dan pengguna masuk ke **Laporkan Masalah**.
 
-When developing Vite-managed assets, run `npm run dev` in a separate terminal alongside `php artisan serve`.
+## 7. Data Awal dan Akun Demo
 
-## Demo Accounts
+[DatabaseSeeder](database/seeders/DatabaseSeeder.php) menyiapkan dua akun demo dan menjalankan empat seeder modul. Berikut jumlah data pada database baru setelah seeding.
 
-These accounts are defined in `database/seeders/DatabaseSeeder.php` and become available after seeding:
+| Data | Jumlah | Keterangan |
+| --- | ---: | --- |
+| Kategori Masalah IT | 3 | Hardware, Network, dan Software. |
+| Teknisi | 9 | Tiga teknisi per keahlian, masing-masing dengan ketersediaan 6, 24, dan 48 jam. |
+| Artikel Knowledge Base / FAQ | 4 | Panduan reset kata sandi, koneksi WiFi, printer, dan aplikasi yang tidak bisa dibuka. |
+| Laporan Masalah IT | 5 | Tiga laporan **On Progress** dan dua laporan **Selesai**, semuanya memiliki teknisi. |
+| Pengguna | 2 | Satu administrator dan satu pengguna demo. |
 
-| Role | Name | Email | Password |
+**Akun demo untuk penggunaan lokal**
+
+| Peran | Nama | Email | Kata sandi |
 | --- | --- | --- | --- |
-| Admin | Admin | `admin@helpdesk.com` | `password` |
-| User | User Demo | `user@helpdesk.com` | `password` |
+| Administrator | Admin | `admin@helpdesk.com` | `password` |
+| Pengguna | User Demo | `user@helpdesk.com` | `password` |
 
-Use these credentials for local demonstrations only. Newly registered users must supply a password of at least eight characters containing uppercase and lowercase letters, a number, and a symbol, with matching confirmation.
+Akun ini disediakan oleh seeder untuk demonstrasi lokal. Menjalankan seeder kembali tidak mereset kata sandi akun yang sudah ada.
 
-## Team and Project Structure
+## 8. Pengujian Sistem
 
-The configured course repository identifies this project as **SI-49-09, Tim 12**. Member names, student IDs, and individual module assignments are not documented in the inspected application files, so no member roster is assumed here.
+### Pengujian instalasi dari clone baru
 
-The implementation follows Laravel's MVC structure:
+Pengujian dilakukan pada **31 Desember 2026** menggunakan branch `main` commit [`e8e1f5f`](https://github.com/PAW-Ganjil-2627-SI/49-09_Tim_12_SistemITSupportHelpdesk/commit/e8e1f5f) dengan PHP 8.3.30 dan MySQL 8.4.3.
 
-```text
-app/
-  Http/
-    Controllers/       Authentication, reports, categories, technicians, articles
-    Middleware/        RoleMiddleware for admin/user access
-  Models/              User, KategoriMasalah, Teknisi, Artikel, LaporanMasalah
-bootstrap/
-  app.php              Application setup, routing, and middleware registration
-config/                Application, database, session, and service configuration
-database/
-  factories/           User factory
-  migrations/          Database schema and subsequent changes
-  seeders/             Demo accounts, categories, and technicians
-public/
-  css/                 Application and authentication styles
-  images/              Login/register illustration
-resources/
-  css/                 Vite CSS entry point
-  js/                  Vite JavaScript entry point
-  views/
-    admin/             Report, technician, article, and category views
-    auth/              Login and registration
-    user/              Report form, article list, and category view
-    artikel/           Article views, including the shared detail page
-    kategori/          Additional category views
-    teknisi/           Technician selection and confirmation views
-    layouts/           Shared application and authentication layouts
-routes/
-  web.php              Active web routes and role-based access groups
-  console.php          Console routes
-storage/               Logs, sessions, compiled views, and application files
-tests/                 Existing example feature and unit tests
+| Tahap | Hasil |
+| --- | --- |
+| Instalasi dependensi | `composer install` berhasil. |
+| Konfigurasi database | Koneksi ke database MySQL baru berhasil. |
+| Migration | Seluruh 13 migration berhasil dijalankan. |
+| Seeder | Keempat seeder modul berhasil dijalankan. Jumlah data dan akun demo sesuai dengan tabel pada bagian 7. |
+| Pembuatan ulang database | Pengujian `php artisan migrate:fresh --seed` berhasil. Perhatikan peringatan pada bagian 6 sebelum menjalankan perintah ini. |
+| Aplikasi | Website dari hasil clone baru berhasil dijalankan. |
+
+### Pengujian otomatis
+
+Jalankan PHPUnit melalui Artisan dari folder project.
+
+```cmd
+php artisan config:clear
+php artisan test
 ```
 
-| Functional area | Main controller | Main model |
-| --- | --- | --- |
-| Authentication | `AuthController` | `User` |
-| Kategori Masalah IT | `KategoriController` | `KategoriMasalah` |
-| Teknisi / Support Staff | `TeknisiController` | `Teknisi` |
-| Knowledge Base / FAQ | `ArtikelController` | `Artikel` |
-| Laporan Masalah | `LaporanMasalahController` | `LaporanMasalah` |
+[Konfigurasi PHPUnit](phpunit.xml) menggunakan SQLite dalam memori (`:memory:`) serta sesi dan cache berbasis array. Pastikan variabel lingkungan pada terminal tidak menimpa konfigurasi pengujian dengan koneksi database utama.
 
-Use `routes/web.php` to determine which screens are currently accessible; the presence of a Blade file alone does not mean that it has an active route.
+[Feature test](tests/Feature/ExampleTest.php) memeriksa bahwa pengunjung yang belum login diarahkan dari `/` ke halaman Login. [Unit test](tests/Unit/ExampleTest.php) masih berupa contoh bawaan. Cakupan pengujian otomatis saat ini terbatas pada kedua tes tersebut. Pengujian instalasi di atas dilakukan secara terpisah.
