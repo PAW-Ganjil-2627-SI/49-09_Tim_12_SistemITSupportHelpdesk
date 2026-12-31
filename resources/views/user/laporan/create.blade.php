@@ -1,141 +1,179 @@
 @extends('layouts.app')
-@section('title', 'Laporkan Masalah IT')
+@section('title', 'Laporkan Masalah')
 
 @section('content')
 
-<div class="user-report-page">
+<link rel="stylesheet" href="{{ asset('css/laporan.css') }}">
+
+<div class="user-report-page report-create-page">
 
     {{-- Header halaman --}}
     <div class="user-report-header">
-        <h1>Ada Kendala IT? Kami Siap Membantu!</h1>
+        <h2>Laporkan Masalah</h2>
         <p>
-            Ceritakan kendala IT yang kamu alami melalui formulir berikut.
-            Tim IT Support akan segera menindaklanjuti laporanmu.
+            Ceritakan kendala IT yang kamu alami agar tim IT Support
+            dapat membantu.
         </p>
     </div>
 
     {{-- Panduan pengisian --}}
     <div class="report-guidance">
-        <div class="guidance-heading">
-            <strong>Wajib Dibaca Sebelum Mengirim Laporan</strong>
-        </div>
 
-        <p>
-            Agar kami dapat memahami dan menangani kendalamu dengan lebih baik:
-        </p>
+        <h3>Panduan Pengisian Laporan</h3>
 
-        <ul>
+        <ol>
             <li>Pilih kategori masalah yang paling sesuai.</li>
             <li>Pilih prioritas waktu penanganan yang kamu inginkan.</li>
-            <li>Ceritakan kendala yang kamu alami secara jelas dan lengkap.</li>
-            <li>Masukkan kontak aktif yang bisa dihubungi.</li>
-            <li>Pastikan informasi yang diberikan sudah sesuai sebelum mengirim laporan.</li>
-        </ul>
+            <li>Jelaskan kendala yang kamu alami secara jelas dan lengkap.</li>
+            <li>Masukkan nomor kontak aktif yang dapat dihubungi.</li>
+            <li>Pastikan seluruh informasi sudah benar sebelum mengirim laporan.</li>
+        </ol>
+
     </div>
 
     {{-- Formulir laporan --}}
-    <form
-        action="{{ route('user.laporan.store') }}"
-        method="POST"
-        class="user-report-form"
-    >
-        @csrf
+    <section class="report-create-card">
 
-        {{-- Kategori Masalah --}}
-        <div class="form-group">
-            <label for="kategori_masalah_id">Kategori Masalah</label>
+        <form
+            action="{{ route('user.laporan.store') }}"
+            method="POST"
+            class="user-report-form"
+        >
 
-            <select
-                name="kategori_masalah_id"
-                id="kategori_masalah_id"
-                required
-            >
-                <option value="">Pilih kategori masalah</option>
+            @csrf
 
-                @foreach($kategori as $item)
-                    <option
-                        value="{{ $item->id }}"
-                        {{ old('kategori_masalah_id') == $item->id ? 'selected' : '' }}
-                    >
-                        {{ $item->nama_kategori }}
+            {{-- Kategori Masalah --}}
+            <div class="form-group">
+
+                <label for="kategori_masalah_id">
+                    Kategori Masalah
+                </label>
+
+                <select
+                    name="kategori_masalah_id"
+                    id="kategori_masalah_id"
+                    required
+                >
+
+                    <option value="">
+                        Pilih kategori masalah
                     </option>
-                @endforeach
-            </select>
 
-            @error('kategori_masalah_id')
-                <small class="form-error">{{ $message }}</small>
-            @enderror
-        </div>
+                    @foreach($kategori as $item)
 
-        {{-- Prioritas Penanganan --}}
-        <div class="form-group">
-            <label for="prioritas">Prioritas Penanganan</label>
+                        <option
+                            value="{{ $item->id }}"
+                            @selected(old('kategori_masalah_id') == $item->id)
+                        >
+                            {{ $item->nama_kategori }}
+                        </option>
 
-            <select name="prioritas" id="prioritas" required>
-                <option value="">Pilih prioritas penanganan</option>
+                    @endforeach
 
-                <option value="6 Jam" {{ old('prioritas') == '6 Jam' ? 'selected' : '' }}>
-                    6 Jam
-                </option>
+                </select>
 
-                <option value="24 Jam" {{ old('prioritas') == '24 Jam' ? 'selected' : '' }}>
-                    24 Jam
-                </option>
+                @error('kategori_masalah_id')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
 
-                <option value="48 Jam" {{ old('prioritas') == '48 Jam' ? 'selected' : '' }}>
-                    48 Jam
-                </option>
-            </select>
+            </div>
 
-            @error('prioritas')
-                <small class="form-error">{{ $message }}</small>
-            @enderror
-        </div>
+            {{-- Prioritas Penanganan --}}
+            <div class="form-group">
 
-        {{-- Detail Masalah --}}
-        <div class="form-group">
-            <label for="deskripsi">Detail Masalah</label>
+                <label for="prioritas">
+                    Prioritas Penanganan
+                </label>
 
-            <textarea
-                name="deskripsi"
-                id="deskripsi"
-                rows="5"
-                placeholder="Ceritakan kendala yang kamu alami secara lengkap. Contoh: Laptop saya tidak dapat terhubung ke Wi-Fi sejak pagi..."
-                required
-            >{{ old('deskripsi') }}</textarea>
+                <select
+                    name="prioritas"
+                    id="prioritas"
+                    required
+                >
 
-            @error('deskripsi')
-                <small class="form-error">{{ $message }}</small>
-            @enderror
-        </div>
+                    <option value="">
+                        Pilih prioritas penanganan
+                    </option>
 
-        {{-- Kontak User --}}
-        <div class="form-group">
-            <label for="kontak_user">Kontak yang Bisa Dihubungi</label>
+                    @foreach(['6 Jam', '24 Jam', '48 Jam'] as $prioritas)
 
-            <input
-                type="text"
-                name="kontak_user"
-                id="kontak_user"
-                value="{{ old('kontak_user') }}"
-                placeholder="Contoh: 081234567890"
-                maxlength="255"
-                required
-            >
+                        <option
+                            value="{{ $prioritas }}"
+                            @selected(old('prioritas') === $prioritas)
+                        >
+                            {{ $prioritas }}
+                        </option>
 
-            @error('kontak_user')
-                <small class="form-error">{{ $message }}</small>
-            @enderror
-        </div>
+                    @endforeach
 
-        {{-- Tombol Kirim --}}
-        <div class="report-submit">
-            <button type="submit" class="btn-submit-report">
-                Kirim Laporan <span aria-hidden="true">→</span>
-            </button>
-        </div>
+                </select>
 
-    </form>
+                @error('prioritas')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+
+            </div>
+
+            {{-- Detail Masalah --}}
+            <div class="form-group report-full-width">
+
+                <label for="deskripsi">
+                    Detail Masalah
+                </label>
+
+                <textarea
+                    name="deskripsi"
+                    id="deskripsi"
+                    rows="5"
+                    placeholder="Ceritakan kendala IT yang kamu alami secara lengkap..."
+                    required
+                >{{ old('deskripsi') }}</textarea>
+
+                @error('deskripsi')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+
+            </div>
+
+            {{-- Kontak User --}}
+            <div class="form-group report-full-width">
+
+                <label for="kontak_user">
+                    Kontak yang Bisa Dihubungi
+                </label>
+
+                <input
+                    type="text"
+                    name="kontak_user"
+                    id="kontak_user"
+                    value="{{ old('kontak_user') }}"
+                    placeholder="Contoh: 081234567890"
+                    inputmode="numeric"
+                    maxlength="255"
+                    required
+                >
+
+                @error('kontak_user')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+
+            </div>
+
+            {{-- Tombol Kirim --}}
+            <div class="report-submit">
+
+                <button
+                    type="submit"
+                    class="btn btn-submit-report"
+                >
+                    Kirim Laporan
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
 
 </div>
 

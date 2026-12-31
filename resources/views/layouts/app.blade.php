@@ -137,7 +137,11 @@
                     @endif
 
                     <!-- NOTIFIKASI ERROR -->
-                    @if ($errors->any() && !request()->routeIs('admin.teknisi.create', 'admin.teknisi.edit'))
+                    @if ($errors->any() && !request()->routeIs(
+                    'admin.teknisi.create',
+                    'admin.teknisi.edit',
+                    'user.laporan.create'
+                    ))
                         <div class="alert error">
                         <ul style="margin: 0; padding-left: 20px;">
                         @foreach ($errors->all() as $error)

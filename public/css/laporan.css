@@ -676,3 +676,203 @@
         flex-wrap: wrap;
     }
 }
+
+/* ========================================
+   USER - LAPORKAN MASALAH
+======================================== */
+
+.report-create-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+.report-create-page .user-report-header {
+    margin-bottom: 24px;
+}
+
+.report-create-page .user-report-header h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1d385c;
+    margin: 0 0 8px;
+}
+
+.report-create-page .user-report-header p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Panduan pengisian */
+
+.report-create-page .report-guidance {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.report-create-page .report-guidance h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d385c;
+    margin: 0 0 12px;
+}
+
+.report-create-page .report-guidance ol {
+    list-style: decimal;
+    padding-left: 20px;
+    margin: 0;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.report-create-page .report-guidance li {
+    padding-left: 4px;
+    margin-bottom: 4px;
+}
+
+/* Card formulir */
+
+.report-create-page .report-create-card {
+    background: #ffffff;
+    border: 1px solid #dce3ed;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 2px 8px rgba(29, 56, 92, 0.04);
+}
+
+.report-create-page .user-report-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.report-create-page .form-group {
+    margin: 0;
+    min-width: 0;
+}
+
+.report-create-page .report-full-width {
+    grid-column: 1 / -1;
+}
+
+/* Label formulir */
+
+.report-create-page .form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d385c;
+    margin-bottom: 8px;
+}
+
+/* Input, dropdown dan textarea */
+
+.report-create-page .form-group input,
+.report-create-page .form-group select,
+.report-create-page .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.report-create-page .form-group input,
+.report-create-page .form-group select {
+    height: 44px;
+}
+
+.report-create-page .form-group textarea {
+    height: auto;
+    min-height: 130px;
+    resize: vertical;
+}
+
+.report-create-page .form-group input:focus,
+.report-create-page .form-group select:focus,
+.report-create-page .form-group textarea:focus {
+    border-color: #1d385c;
+    box-shadow: 0 0 0 3px rgba(29, 56, 92, 0.08);
+}
+
+.report-create-page input::placeholder,
+.report-create-page textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Pesan validasi */
+
+.report-create-page .form-error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* Tombol kirim */
+
+.report-create-page .report-submit {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin: 0;
+}
+
+.report-create-page .btn-submit-report {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 140px;
+    padding: 12px 22px;
+    background: #1d385c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0;
+    transition: background 0.2s;
+}
+
+.report-create-page .btn-submit-report:hover {
+    background: #142b49;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .report-create-page .user-report-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .report-create-page .report-create-card {
+        padding: 18px;
+    }
+
+    .report-create-page .report-guidance {
+        padding: 18px;
+    }
+
+    .report-create-page .btn-submit-report {
+        width: 100%;
+    }
+}
