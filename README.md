@@ -30,7 +30,35 @@ Administrator dapat memantau status laporan, mengelola data teknisi, dan memperb
 
 ### 4.1 Modul Kategori Masalah IT
 
-> Dokumentasi modul ini akan dilengkapi oleh Meli Aulia.
+Modul Kategori Masalah IT digunakan untuk mengelompokkan jenis gangguan teknologi informasi yang dilaporkan oleh pengguna. Kategori ini membantu sistem mengidentifikasi jenis permasalahan dan menjadi dasar dalam proses pemilihan teknisi yang sesuai.
+
+**Jenis kategori masalah**
+
+Sistem menyediakan tiga kategori utama masalah IT, yaitu:
+
+| Kategori | Deskripsi |
+| --- | --- |
+| Hardware | Masalah yang berkaitan dengan perangkat keras, seperti komputer, laptop, monitor, dan perangkat lainnya. |
+| Network | Masalah yang berkaitan dengan jaringan, seperti koneksi internet dan jaringan WiFi. |
+| Software | Masalah yang berkaitan dengan perangkat lunak, aplikasi, dan sistem informasi. |
+
+**Integrasi kategori dengan pemilihan teknisi**
+
+Kategori masalah terintegrasi dengan Modul Teknisi / Support Staff. Ketika pengguna membuat laporan, sistem menggunakan kategori yang dipilih untuk menyaring teknisi berdasarkan keahlian yang dimiliki.
+
+| Kategori Masalah | Keahlian Teknisi |
+| --- | --- |
+| Hardware | Hardware |
+| Network | Network |
+| Software | DB (ditampilkan sebagai Software / DB) |
+
+Dengan adanya pengelompokan kategori, pengguna dapat memilih teknisi yang memiliki keahlian sesuai dengan permasalahan yang dialami.
+
+**Pengelolaan data kategori**
+
+Data kategori awal disediakan melalui `KategoriMasalahSeeder`. Sistem menggunakan tiga kategori utama, yaitu Hardware, Network, dan Software.
+
+Modul ini terintegrasi dengan proses pelaporan masalah dan pemilihan teknisi sehingga kategori yang dipilih pengguna menjadi salah satu dasar penentuan teknisi yang sesuai.
 
 ### 4.2 Modul Teknisi / Support Staff
 
@@ -86,11 +114,93 @@ Implementasi utama tersedia di [TeknisiController](app/Http/Controllers/TeknisiC
 
 ### 5.1 Laporan Masalah IT
 
-> Dokumentasi fitur ini akan dilengkapi oleh Meli Aulia.
+Fitur Laporan Masalah IT digunakan oleh pengguna untuk melaporkan gangguan teknologi informasi yang dialami. Fitur ini membantu proses pencatatan masalah dan menghubungkan pengguna dengan teknisi yang memiliki keahlian sesuai.
+
+**Proses pelaporan masalah**
+
+Pengguna dapat membuat laporan melalui menu **Laporkan Masalah** dengan tahapan berikut:
+
+1. Pengguna membuka halaman Laporkan Masalah.
+2. Pengguna mengisi formulir laporan yang berisi kategori masalah, prioritas penanganan, detail permasalahan, dan nomor kontak.
+3. Setelah formulir diisi, sistem menyimpan informasi laporan sementara sebagai draf dalam sesi.
+4. Sistem mengarahkan pengguna ke halaman Pilih Teknisi.
+5. Sistem menampilkan daftar teknisi berdasarkan kategori masalah dan prioritas penanganan.
+6. Pengguna memilih teknisi yang tersedia dan sesuai dengan kebutuhan laporan.
+7. Pengguna menekan tombol **Konfirmasi Pilihan** untuk menyimpan laporan.
+8. Sistem melakukan validasi ulang terhadap data laporan dan teknisi yang dipilih.
+9. Jika seluruh data valid, sistem menyimpan laporan ke database dengan status **On Progress**.
+
+**Ketentuan penyimpanan laporan**
+
+Pengisian formulir belum langsung menghasilkan laporan di database. Laporan baru disimpan setelah pengguna memilih teknisi dan melakukan konfirmasi.
+
+Sistem juga memeriksa masa berlaku draf, kepemilikan draf, serta kesesuaian keahlian dan ketersediaan teknisi sebelum menyimpan laporan.
+
+Apabila pengguna meninggalkan halaman sebelum konfirmasi atau teknisi yang dipilih tidak memenuhi persyaratan, laporan tidak akan disimpan ke database.
+
+**Status laporan**
+
+Setiap laporan memiliki status penanganan untuk membantu administrator memantau perkembangan penyelesaian masalah.
+
+| Status | Deskripsi |
+| --- | --- |
+| On Progress | Laporan sudah tersimpan dan sedang dalam proses penanganan. |
+| Selesai | Laporan telah selesai ditangani. |
+
+**Integrasi dengan modul lain**
+
+Fitur Laporan Masalah IT terintegrasi dengan Modul Kategori Masalah IT dan Modul Teknisi / Support Staff. Kategori dan prioritas yang dipilih pengguna digunakan untuk menentukan teknisi yang sesuai sebelum laporan disimpan.
+
+Administrator juga dapat memantau laporan yang masuk dan status penanganannya melalui sistem IT Support Helpdesk.
 
 ### 5.2 Authentication dan Hak Akses
 
-> Dokumentasi fitur ini akan dilengkapi oleh Meli Aulia.
+Fitur Authentication digunakan untuk mengatur proses masuk dan keluar pengguna dari sistem IT Support Helpdesk. Sistem menyediakan autentikasi menggunakan email dan kata sandi serta membedakan akses berdasarkan peran pengguna.
+
+**Fitur Authentication**
+
+Berikut merupakan fitur autentikasi yang tersedia:
+
+| Fitur | Deskripsi |
+| --- | --- |
+| Login | Pengguna memasukkan email dan kata sandi untuk masuk ke dalam sistem. |
+| Validasi Login | Sistem melakukan pemeriksaan terhadap informasi akun yang dimasukkan. |
+| Logout | Pengguna dapat keluar dari sistem untuk mengakhiri sesi login. |
+| Password Visibility | Pengguna dapat menampilkan atau menyembunyikan kata sandi melalui tombol pada formulir autentikasi. |
+
+**Pembagian hak akses pengguna**
+
+Sistem memiliki dua jenis peran pengguna, yaitu Administrator dan User.
+
+| Hak Akses | Administrator | User |
+| --- | :---: | :---: |
+| Login | Ya | Ya |
+| Logout | Ya | Ya |
+| Melaporkan masalah IT | Tidak | Ya |
+| Memilih teknisi | Tidak | Ya |
+| Melihat dan mengelola laporan masalah | Ya | Tidak |
+| Mengelola data teknisi | Ya | Tidak |
+| Mengelola artikel Knowledge Base / FAQ | Ya | Tidak |
+
+**Pengalihan halaman berdasarkan peran**
+
+Setelah berhasil melakukan login, sistem mengarahkan pengguna ke halaman sesuai dengan perannya.
+
+- **Administrator:** diarahkan ke halaman Kelola Laporan Masalah untuk memantau dan mengelola laporan yang masuk.
+- **User:** diarahkan ke halaman Laporkan Masalah untuk membuat laporan gangguan IT.
+
+Dengan adanya pembagian hak akses, setiap pengguna dapat menggunakan fitur sesuai dengan peran dan tanggung jawabnya.
+
+**Akun demo**
+
+Untuk kebutuhan demonstrasi dan pengujian lokal, sistem menyediakan dua akun demo melalui proses seeding.
+
+| Peran | Email | Kata Sandi |
+| --- | --- | --- |
+| Administrator | `admin@helpdesk.com` | `password` |
+| User | `user@helpdesk.com` | `password` |
+
+Akun demo dibuat melalui `DatabaseSeeder` dan dapat digunakan untuk mencoba fitur sistem sesuai dengan masing-masing peran.
 
 ## 6. Panduan Instalasi
 
