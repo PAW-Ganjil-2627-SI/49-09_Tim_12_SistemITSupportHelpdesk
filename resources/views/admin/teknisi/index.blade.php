@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Data Teknisi')
+@section('title', 'Kelola Data Teknisi')
 
 @section('content')
 
@@ -10,7 +10,7 @@
     {{-- Header Halaman --}}
     <div class="technician-header">
         <div>
-            <h2>Data Teknisi</h2>
+            <h2>Kelola Data Teknisi</h2>
             <p>Kelola informasi teknisi, keahlian, dan ketersediaan untuk menangani laporan masalah IT.</p>
         </div>
     </div>

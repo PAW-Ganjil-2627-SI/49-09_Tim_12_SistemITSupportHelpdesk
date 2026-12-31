@@ -9,7 +9,7 @@
 
     {{-- Breadcrumb --}}
     <nav class="report-breadcrumb" aria-label="Breadcrumb">
-        <a href="{{ route('admin.laporan.index') }}">Detail Laporan</a>
+        <a href="{{ route('admin.laporan.index') }}">Kelola Laporan Masalah</a>
         <span aria-hidden="true">&gt;</span>
         <span aria-current="page">Edit Laporan</span>
     </nav>

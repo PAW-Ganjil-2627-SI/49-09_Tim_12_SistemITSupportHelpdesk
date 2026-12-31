@@ -339,16 +339,38 @@ a {
 
 .sidebar-profile {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: center;
+    gap: 10px;
     margin-bottom: 14px;
     padding: 0 5px;
+}
+
+.sidebar-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #315684;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-profile-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .sidebar-profile strong {
     color: #fff;
     font-size: 13px;
-    overflow-wrap: anywhere;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .sidebar-profile span {
@@ -361,7 +383,11 @@ a {
     width: 100%;
 }
 
-.logout-button {
+.sidebar .logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     padding: 10px 14px;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -373,7 +399,7 @@ a {
     transition: var(--transition);
 }
 
-.logout-button:hover {
+.sidebar .logout-button:hover {
     background: var(--danger);
     border-color: var(--danger);
     color: #fff;

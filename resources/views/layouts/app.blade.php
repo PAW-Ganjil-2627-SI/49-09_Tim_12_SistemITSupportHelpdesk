@@ -16,20 +16,26 @@
 
         @php
             $role = Auth::user()->role;
+            $initials = \Illuminate\Support\Str::of(Auth::user()->name)
+                ->squish()
+                ->explode(' ')
+                ->take(2)
+                ->map(fn ($word) => mb_substr($word, 0, 1))
+                ->implode('');
 
             // Menu Admin
             if ($role === 'admin') {
                 $menu = [
                     [
-                        'label' => 'Detail Laporan',
+                        'label' => 'Kelola Laporan',
                         'route' => 'admin.laporan.index',
                     ],
                     [
-                        'label' => 'Data Teknisi',
+                        'label' => 'Kelola Teknisi',
                         'route' => 'admin.teknisi.index',
                     ],
                     [
-                        'label' => 'Tambah Panduan',
+                        'label' => 'Kelola Panduan',
                         'route' => 'admin.artikel.index',
                     ],
                 ];
@@ -43,7 +49,7 @@
                         'route' => 'user.laporan.create',
                     ],
                     [
-                        'label' => 'Panduan',
+                        'label' => 'Panduan IT Support',
                         'route' => 'user.artikel.index',
                     ],
                 ];
@@ -104,8 +110,11 @@
                 <div class="sidebar-bottom">
 
                     <div class="sidebar-profile">
-                        <strong>{{ Auth::user()->name }}</strong>
-                        <span>{{ ucfirst($role) }}</span>
+                        <div class="sidebar-avatar" aria-hidden="true">{{ mb_substr(mb_strtoupper($initials), 0, 2) }}</div>
+                        <div class="sidebar-profile-info">
+                            <strong>{{ Auth::user()->name }}</strong>
+                            <span>{{ $role === 'admin' ? 'Administrator' : 'Pengguna' }}</span>
+                        </div>
                     </div>
 
                     <form
@@ -116,7 +125,8 @@
                         @csrf
 
                         <button type="submit" class="logout-button">
-                            Logout
+                            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                            Keluar
                         </button>
                     </form>
 
