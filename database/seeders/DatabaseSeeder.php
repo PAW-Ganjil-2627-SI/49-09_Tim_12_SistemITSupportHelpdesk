@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
             KategoriMasalahSeeder::class,
             TeknisiSeeder::class,
             ArtikelSeeder::class,
+            LaporanMasalahSeeder::class,
         ]);
     }
 }
