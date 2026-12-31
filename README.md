@@ -108,7 +108,54 @@ Implementasi utama tersedia di [TeknisiController](app/Http/Controllers/TeknisiC
 
 ### 4.3 Modul Knowledge Base / FAQ
 
-> Dokumentasi modul ini akan dilengkapi oleh Adelia Nagisa Antasia Br Ginting.
+Modul Knowledge Base / FAQ digunakan untuk menyediakan kumpulan artikel solusi teknis dan panduan penanganan gangguan IT secara mandiri. Modul ini membantu pengguna menemukan informasi serta langkah penyelesaian masalah sebelum mengajukan laporan kepada tim IT Support.
+
+**Pengelolaan artikel panduan (CRUD)**
+
+Administrator dapat mengelola artikel melalui menu Kelola Panduan. Pengelolaan tersebut mencakup:
+
+| Operasi | Tindakan administrator |
+| --- | --- |
+| Create | Menambahkan artikel panduan atau solusi teknis baru. |
+| Read | Melihat daftar dan detail artikel yang tersedia. |
+| Update | Memperbarui informasi dan isi artikel melalui fitur Edit. |
+| Delete | Menghapus artikel yang sudah tidak relevan melalui konfirmasi penghapusan. |
+
+**Kategori artikel panduan**
+
+| Kategori | Cakupan |
+| --- | --- |
+| Hardware | Panduan penanganan gangguan perangkat keras. |
+| Network | Panduan penanganan gangguan jaringan dan koneksi internet. |
+| Software | Panduan penanganan gangguan aplikasi dan perangkat lunak. |
+
+**Akses panduan oleh pengguna**
+
+Pengguna dapat mengakses menu panduan IT Support untuk melihat daftar artikel yang tersedia dan membaca informasi penyelesaian masalah secara mandiri.
+
+Alur penggunaan modul:
+
+1. Pengguna membuka menu panduan IT Support.
+2. Pengguna memilih artikel yang sesuai dengan gangguan yang dialami.
+3. Pengguna membaca detail artikel dan mengikuti langkah penyelesaian masalah.
+4. Jika masalah belum dapat diselesaikan secara mandiri, pengguna dapat membuka menu Laporkan Masalah untuk mendapatkan bantuan teknisi.
+
+**Hak akses modul**
+
+Administrator memiliki hak akses untuk menambahkan, melihat, memperbarui, dan menghapus artikel. Pengguna hanya memiliki hak akses untuk melihat dan membaca artikel yang tersedia.
+
+**Data awal**
+
+ArtikelSeeder menyediakan empat artikel panduan awal yang mencakup:
+
+- Panduan reset kata sandi.
+- Penanganan gangguan koneksi WiFi.
+- Penanganan masalah printer.
+- Penanganan aplikasi yang tidak dapat dibuka.
+
+Modul Knowledge Base / FAQ berperan sebagai fasilitas bantuan mandiri yang terintegrasi dengan sistem pelaporan masalah IT.
+
+Implementasi utama tersedia di [ArtikelController](app/Http/Controllers/ArtikelController.php) dan [ArtikelSeeder](database/seeders/ArtikelSeeder.php).
 
 ## 5. Fitur Pendukung dan Integrasi Sistem
 
