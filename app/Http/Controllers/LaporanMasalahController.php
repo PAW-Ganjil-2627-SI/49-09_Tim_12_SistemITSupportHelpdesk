@@ -89,31 +89,47 @@ class LaporanMasalahController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'kategori_masalah_id' => [
-                'required',
-                Rule::exists('kategori_masalah', 'id')
-                    ->whereIn('nama_kategori', [
-                        'Hardware',
-                        'Network',
-                        'Software'
-                    ]),
-            ],
+    'kategori_masalah_id' => [
+        'required',
+        Rule::exists('kategori_masalah', 'id')
+            ->whereIn('nama_kategori', [
+                'Hardware',
+                'Network',
+                'Software'
+            ]),
+    ],
 
-            'prioritas' => [
-                'required',
-                Rule::in(['6 Jam', '24 Jam', '48 Jam']),
-            ],
+    'prioritas' => [
+        'required',
+        Rule::in(['6 Jam', '24 Jam', '48 Jam']),
+    ],
 
-            'deskripsi' => 'required|string|min:10',
-            'kontak_user' => 'required|string|max:255',
-        ]);
+    'deskripsi' => 'required|string|min:10',
 
-        // Memastikan kategori yang dipilih termasuk kategori resmi
-        $kategori = KategoriMasalah::whereIn('nama_kategori', [
-            'Hardware',
-            'Network',
-            'Software'
-        ])->findOrFail($request->kategori_masalah_id);
+    'kontak_user' => [
+        'bail',
+        'required',
+        'string',
+        'regex:/^[0-9]+$/D',
+        'min:10',
+        'max:255',
+    ],
+
+], [
+    'kategori_masalah_id.required' => 'Kategori masalah wajib dipilih.',
+    'kategori_masalah_id.exists' => 'Kategori masalah tidak valid.',
+
+    'prioritas.required' => 'Prioritas penanganan wajib dipilih.',
+    'prioritas.in' => 'Prioritas penanganan tidak valid.',
+
+    'deskripsi.required' => 'Detail masalah wajib diisi.',
+    'deskripsi.min' => 'Detail masalah minimal 10 karakter.',
+
+    'kontak_user.required' => 'Nomor kontak wajib diisi.',
+    'kontak_user.regex' => 'Nomor kontak hanya boleh berisi angka.',
+    'kontak_user.min' => 'Nomor kontak minimal 10 digit.',
+    'kontak_user.max' => 'Nomor kontak melebihi batas karakter.',
+]);
 
         // Membuat laporan baru dengan prioritas pilihan user
         $laporan = LaporanMasalah::create([
