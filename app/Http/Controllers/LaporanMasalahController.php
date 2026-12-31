@@ -6,6 +6,7 @@ use App\Models\LaporanMasalah;
 use App\Models\KategoriMasalah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class LaporanMasalahController extends Controller
@@ -85,68 +86,65 @@ class LaporanMasalahController extends Controller
         return view('user.laporan.create', compact('kategori'));
     }
 
-    // Menyimpan laporan baru
+    public static function aturanLaporan(): array
+    {
+        return [
+            'kategori_masalah_id' => [
+                'required',
+                Rule::exists('kategori_masalah', 'id')
+                    ->whereIn('nama_kategori', [
+                        'Hardware',
+                        'Network',
+                        'Software'
+                    ]),
+            ],
+
+            'prioritas' => [
+                'required',
+                Rule::in(['6 Jam', '24 Jam', '48 Jam']),
+            ],
+
+            'deskripsi' => 'required|string|min:10',
+
+            'kontak_user' => [
+                'bail',
+                'required',
+                'string',
+                'regex:/^[0-9]+$/D',
+                'min:10',
+                'max:255',
+            ],
+        ];
+    }
+
+    // Simpan draft sampai pengguna mengonfirmasi pilihan teknisi.
     public function store(Request $request)
     {
-        $request->validate([
-    'kategori_masalah_id' => [
-        'required',
-        Rule::exists('kategori_masalah', 'id')
-            ->whereIn('nama_kategori', [
-                'Hardware',
-                'Network',
-                'Software'
-            ]),
-    ],
+        $data = $request->validate(self::aturanLaporan(), [
+            'kategori_masalah_id.required' => 'Kategori masalah wajib dipilih.',
+            'kategori_masalah_id.exists' => 'Kategori masalah tidak valid.',
 
-    'prioritas' => [
-        'required',
-        Rule::in(['6 Jam', '24 Jam', '48 Jam']),
-    ],
+            'prioritas.required' => 'Prioritas penanganan wajib dipilih.',
+            'prioritas.in' => 'Prioritas penanganan tidak valid.',
 
-    'deskripsi' => 'required|string|min:10',
+            'deskripsi.required' => 'Detail masalah wajib diisi.',
+            'deskripsi.min' => 'Detail masalah minimal 10 karakter.',
 
-    'kontak_user' => [
-        'bail',
-        'required',
-        'string',
-        'regex:/^[0-9]+$/D',
-        'min:10',
-        'max:255',
-    ],
-
-], [
-    'kategori_masalah_id.required' => 'Kategori masalah wajib dipilih.',
-    'kategori_masalah_id.exists' => 'Kategori masalah tidak valid.',
-
-    'prioritas.required' => 'Prioritas penanganan wajib dipilih.',
-    'prioritas.in' => 'Prioritas penanganan tidak valid.',
-
-    'deskripsi.required' => 'Detail masalah wajib diisi.',
-    'deskripsi.min' => 'Detail masalah minimal 10 karakter.',
-
-    'kontak_user.required' => 'Nomor kontak wajib diisi.',
-    'kontak_user.regex' => 'Nomor kontak hanya boleh berisi angka.',
-    'kontak_user.min' => 'Nomor kontak minimal 10 digit.',
-    'kontak_user.max' => 'Nomor kontak melebihi batas karakter.',
-]);
-
-        // Membuat laporan baru dengan prioritas pilihan user
-        $laporan = LaporanMasalah::create([
-            'user_id' => Auth::id(),
-            'kategori_masalah_id' => $kategori->id,
-            'prioritas' => $request->prioritas,
-            'judul' => 'Laporan: ' . $kategori->nama_kategori,
-            'deskripsi' => $request->deskripsi,
-            'kontak_user' => $request->kontak_user,
-            'status' => 'On Progress',
+            'kontak_user.required' => 'Nomor kontak wajib diisi.',
+            'kontak_user.regex' => 'Nomor kontak hanya boleh berisi angka.',
+            'kontak_user.min' => 'Nomor kontak minimal 10 digit.',
+            'kontak_user.max' => 'Nomor kontak melebihi batas karakter.',
         ]);
 
-        // Setelah laporan dibuat, user diarahkan untuk memilih teknisi
-        return redirect()->route(
-            'user.teknisi.pilih',
-            ['laporan_id' => $laporan->id]
-        );
+        $draftId = (string) Str::uuid();
+        $request->session()->put('laporan_draft', [
+            'id' => $draftId,
+            'user_id' => Auth::id(),
+            'expires_at' => now()->addMinutes(config('session.lifetime'))->timestamp,
+            'data' => $data,
+        ]);
+
+        return redirect()->route('user.teknisi.pilih', ['draft_id' => $draftId]);
     }
 
     // Menampilkan halaman detail/edit laporan untuk admin

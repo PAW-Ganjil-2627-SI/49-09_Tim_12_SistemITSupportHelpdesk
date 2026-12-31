@@ -180,7 +180,7 @@
 
         {{-- Pagination --}}
         <div class="report-pagination">
-            {{ $laporan->links() }}
+            {{ $laporan->onEachSide(1)->links('admin.laporan.pagination') }}
         </div>
 
     </section>

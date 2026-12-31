@@ -44,7 +44,7 @@
             <form action="{{ route('user.teknisi.pilih.store') }}" method="POST">
                 @csrf
 
-                <input type="hidden" name="laporan_id" value="{{ $laporan->id }}">
+                <input type="hidden" name="draft_id" value="{{ $draftId }}">
 
                 <div class="technician-choice-list">
                     @foreach ($teknisis as $teknisi)

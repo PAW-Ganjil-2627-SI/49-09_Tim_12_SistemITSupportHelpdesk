@@ -34,6 +34,10 @@
     {{-- Formulir laporan --}}
     <section class="report-create-card">
 
+        @error('draft')
+            <p class="form-error" role="alert">{{ $message }}</p>
+        @enderror
+
         <form
             action="{{ route('user.laporan.store') }}"
             method="POST"
